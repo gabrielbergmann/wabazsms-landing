@@ -1,20 +1,45 @@
-/* Mundo visual "Cartão do chip" (redesign de 03/12/2026, PRODUCT.md e DESIGN.md).
-   Os nomes seguem os do app para os componentes continuarem legíveis, mas os valores são do
-   site: chão branco de impressão de cartão, tinta preta e acento laranja-tijolo para texto.
-   O app mantém os tokens dele; mudar aqui não muda lá. */
+/* Paleta do site alinhada ao app (revisão de 03/12/2026, DESIGN.md): chão claro, tinta
+   escura nos blocos grandes e o verde do app (#0f7a52) só como destaque. Os nomes seguem os
+   do app para os componentes continuarem legíveis; o app mantém os tokens dele. */
+
+/* Tokens de texto, borda e destaque num chão claro. `.claro` repõe estes valores dentro de um
+   bloco escuro (por exemplo, a janela do app no hero). */
+:root,
+.claro {
+  --cor-texto: #131311;
+  --cor-texto-2: #4a4b45;
+  --cor-texto-3: #64655e;
+  --cor-borda: #d6d7d0;
+  --cor-borda-forte: #b9bab2;
+  --cor-destaque: #0f7a52;
+  --cor-destaque-hover: #0b6544;
+  --cor-destaque-forte: #0b5a3c;
+  --cor-destaque-suave: #e9f5ee;
+  --cor-destaque-borda: #c6e6d4;
+  /* Texto sobre um fundo `bg-texto` (botão secundário no hover, pílulas). */
+  --cor-inverso: #fff;
+}
+
+/* Bloco escuro (hero, Gold, regras, chamada final, cabeçalho das páginas): a tinta vira o
+   fundo e os tokens de texto se invertem só dentro dele. */
+.escuro {
+  --cor-texto: #fff;
+  --cor-texto-2: #b9b8b1;
+  --cor-texto-3: #8b8a84;
+  --cor-borda: #ffffff26;
+  --cor-borda-forte: #ffffff40;
+  --cor-destaque: #3ecf8e;
+  --cor-destaque-hover: #6fdcab;
+  --cor-destaque-forte: #6fdcab;
+  --cor-inverso: #131311;
+  color: var(--cor-texto);
+}
+
 :root {
   --cor-fundo: #f3f4f1;
   --cor-superficie: #fff;
   --cor-superficie-2: #ebece7;
   --cor-superficie-3: #e1e2dc;
-  --cor-borda: #d6d7d0;
-  --cor-borda-forte: #b9bab2;
-  --cor-texto: #131311;
-  --cor-texto-2: #4a4b45;
-  --cor-texto-3: #64655e;
-  --cor-destaque: #b23a0e;
-  --cor-destaque-hover: #8f2d08;
-  --cor-destaque-suave: #ffe6da;
   --cor-perigo: #c0392f;
   --cor-perigo-suave: #fceeed;
   --cor-alerta: #8a5700;
@@ -30,13 +55,15 @@
   --fonte-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 }
 
-/* Material do cartão: só o site usa. */
+/* Material do site. */
 :root {
-  /* Plástico laranja-sinal: cobre regiões inteiras; texto sobre ele é sempre tinta preta. */
-  --cor-plastico: #ff5b1f;
-  --cor-plastico-sombra: #e04a12;
-  /* Texto secundário sobre o plástico (5,1:1). */
-  --cor-tinta-plastico: #3d1606;
+  /* Verde do app: botões, ícones e marcadores. Texto branco sobre ele (5,35:1). */
+  --cor-acento: #0f7a52;
+  --cor-acento-escuro: #0b6544;
+  /* Verde para texto e marcadores sobre a tinta (9,3:1). */
+  --cor-acento-claro: #3ecf8e;
+  /* Tinta: fundo dos blocos escuros e dos painéis de terminal. */
+  --cor-noite: #131311;
   /* Contatos do chip: marcam os níveis. */
   --cor-ouro: #c8a04a;
   --cor-ouro-escuro: #8c6a1f;
@@ -44,14 +71,8 @@
   --cor-prata-escuro: #6c7076;
   --cor-bronze: #b0703f;
   --cor-bronze-escuro: #7a4520;
-  /* Raspadinha: prata lisa, sem listra. */
-  --cor-raspadinha: #c4c7cb;
-  --cor-destaque-forte: #8f2d08;
-  --cor-destaque-borda: #f3b79c;
-  --cor-noite: #131311;
   --sombra-cartao: 0 8px 20px -12px #13131133;
   --sombra-elevada: 0 30px 60px -28px #1313114d;
-  --sombra-plastico: 0 40px 80px -36px #8f2d0880;
   --raio-bloco: 28px;
   /* Chanfro do recorte do chip: sempre maior que o raio do bloco. */
   --chanfro: 2.75rem;
@@ -62,4 +83,8 @@
   :root {
     --chanfro: 4rem;
   }
+}
+
+.claro {
+  color: var(--cor-texto);
 }

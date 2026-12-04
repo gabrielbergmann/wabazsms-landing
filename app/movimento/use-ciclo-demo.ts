@@ -37,14 +37,22 @@ export function avancarDemo(estado: EstadoDemo): EstadoDemo {
   return { indice: (estado.indice + 1) % ETAPAS_DEMO.length, segundo: 0 };
 }
 
-/** Segundos restantes da janela: corre do número até o código e para quando ele chega. */
-export function janelaRestante(estado: EstadoDemo, janelaSegundos: number): number {
+/**
+ * Segundos restantes da janela: corre do número até o código e para quando ele chega.
+ * `escalaAguardando` acelera a espera pelo SMS (cada segundo da demo vale tantos segundos da
+ * janela), para o relógio bater com os horários da linha do tempo.
+ */
+export function janelaRestante(
+  estado: EstadoDemo,
+  janelaSegundos: number,
+  escalaAguardando = 1,
+): number {
   const etapa = etapaDoEstado(estado);
   if (etapa === 'nivel') return janelaSegundos;
   if (etapa === 'numero') return janelaSegundos - estado.segundo;
-  const ateCodigo = DURACAO_ETAPAS.numero + DURACAO_ETAPAS.aguardando;
-  if (etapa === 'aguardando') return janelaSegundos - DURACAO_ETAPAS.numero - estado.segundo;
-  return janelaSegundos - ateCodigo;
+  const antesDoSms = janelaSegundos - DURACAO_ETAPAS.numero;
+  if (etapa === 'aguardando') return antesDoSms - Math.round(estado.segundo * escalaAguardando);
+  return antesDoSms - Math.round(DURACAO_ETAPAS.aguardando * escalaAguardando);
 }
 
 export function formatarRelogio(segundos: number): string {

@@ -1,13 +1,13 @@
 import type { CabecalhoDePagina } from '~/conteudo/tipos';
 
 /**
- * Topo das páginas internas, com o único h1 da página: uma faixa de plástico laranja com o
- * recorte do chip no canto, a mesma matéria do cartão da Início.
+ * Topo das páginas internas, com o único h1 da página: um bloco escuro com o recorte do chip
+ * no canto, a mesma matéria do hero da Início.
  */
 export function CabecalhoPagina({ titulo, destaque, introducao }: CabecalhoDePagina) {
   return (
     <section aria-labelledby="titulo-pagina" className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="recorte-chip relative mx-auto max-w-7xl overflow-hidden rounded-bloco bg-plastico">
+      <div className="escuro recorte-chip relative mx-auto max-w-7xl overflow-hidden rounded-bloco bg-noite">
         <svg
           aria-hidden="true"
           viewBox="0 0 120 96"
@@ -34,7 +34,7 @@ export function CabecalhoPagina({ titulo, destaque, introducao }: CabecalhoDePag
               </>
             ) : null}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-tinta-plastico">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-texto-2">
             {introducao}
           </p>
         </div>

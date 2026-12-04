@@ -12,7 +12,7 @@ const deslocamentos = ['ml-0', 'ml-3 sm:ml-6', 'ml-1 sm:ml-2', 'ml-4 sm:ml-8'] a
 
 const classesEstado = {
   entregue:
-    'rounded-full bg-plastico px-2 py-0.5 font-mono text-[11px] font-semibold whitespace-nowrap text-texto',
+    'rounded-full bg-acento px-2 py-0.5 font-mono text-[11px] font-semibold whitespace-nowrap text-branco',
   aguardando:
     'rounded-full border border-texto/25 px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-texto-2',
   devolvido:
@@ -78,7 +78,7 @@ export function JeitoAntigo({ sobretitulo, titulo, subtitulo, antes, depois }: P
             <div className="flex items-center justify-between border-b border-borda px-1 py-3">
               <MarcaLogo />
               <span className="flex items-center gap-1.5 rounded-full bg-texto px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-branco sm:text-xs">
-                <span className="size-1.5 rounded-full bg-plastico" />
+                <span className="size-1.5 rounded-full bg-acento-claro" />
                 {depois.resumo}
               </span>
             </div>
@@ -97,7 +97,7 @@ export function JeitoAntigo({ sobretitulo, titulo, subtitulo, antes, depois }: P
           <ul className="mt-8 space-y-3.5">
             {depois.itens.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] font-medium text-texto">
-                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-plastico text-texto">
+                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-acento text-branco">
                   <Check aria-hidden="true" className="size-3" strokeWidth={3} />
                 </span>
                 {item}

@@ -57,7 +57,7 @@ describe.each(paginas)('página %s', (caminho) => {
 });
 
 describe('conteúdo das páginas', () => {
-  it('Início abre com o código na tela e a regra de cobrança no h1, na ordem da revisão de copy', () => {
+  it('Início abre com o código na tela e a regra de cobrança no h1, na ordem da spec 002', () => {
     renderizarEm('/');
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent('Código na tela.');
@@ -71,7 +71,9 @@ describe('conteúdo das páginas', () => {
       'titulo-jeito-antigo',
       'titulo-passos',
       'titulo-niveis',
+      'titulo-bms',
       'titulo-ativacao-waba',
+      'titulo-landing',
       'titulo-regras',
       'titulo-perguntas',
       'titulo-chamada-final',
@@ -82,11 +84,13 @@ describe('conteúdo das páginas', () => {
     ).toHaveAttribute('href', '/niveis');
   });
 
-  it('Início mostra preços dos níveis, regras e perguntas de objeção, sem a landing', () => {
+  it('Início mostra preços dos níveis e da landing, BMs, regras e perguntas de objeção', () => {
     renderizarEm('/');
     const texto = textoDaPagina().replace(/\s/g, ' ');
     for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).toContain(preco);
-    expect(texto).not.toContain('72 horas');
+    for (const preco of ['R$ 15,00', 'R$ 20,00', 'R$ 25,00']) expect(texto).toContain(preco);
+    expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
+    expect(screen.getByRole('heading', { level: 2, name: /Conecte as BMs/ })).toBeInTheDocument();
     expect(texto).toContain(conteudoGlobal.avisoPreco);
     expect(texto).toContain('Código entregue é venda concluída.');
     expect(texto).toContain('não é devolvido em dinheiro');

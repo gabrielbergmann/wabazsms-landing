@@ -40,13 +40,13 @@ export function EquipeApi({ sobretitulo, titulo, itens, codigo }: Propriedades) 
           className={`overflow-hidden rounded-bloco bg-noite shadow-elevada ${atrasoRevelar(1)}`}
         >
           <figcaption className="flex items-center gap-2 border-b border-branco/10 px-5 py-3 font-mono text-xs text-borda-forte">
-            <span aria-hidden="true" className="size-2 rounded-full bg-plastico" />
+            <span aria-hidden="true" className="size-2 rounded-full bg-acento-claro" />
             {codigo.titulo}
           </figcaption>
           <pre className="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-relaxed text-superficie-3">
             <code>{codigo.linhas.join('\n')}</code>
           </pre>
-          <p className="border-t border-branco/10 px-5 py-3 font-mono text-xs text-plastico">
+          <p className="border-t border-branco/10 px-5 py-3 font-mono text-xs text-acento-claro">
             {codigo.evento}
           </p>
         </figure>

@@ -45,13 +45,13 @@ export function AtivacaoWaba({
         >
           <div aria-hidden="true" className="flex items-center gap-3">
             <span className="flex items-center gap-2 rounded-cartao border border-borda bg-fundo px-3 py-2 text-sm font-semibold whitespace-nowrap">
-              <span className="inline-flex size-7 items-center justify-center rounded-padrao bg-plastico text-texto">
+              <span className="inline-flex size-7 items-center justify-center rounded-padrao bg-acento text-branco">
                 <MessageSquareText className="size-4" />
               </span>
               {origem}
             </span>
             <span className="relative h-0 flex-1 border-t-2 border-dashed border-borda-forte">
-              <span className="absolute -top-1 size-2 rounded-full bg-plastico motion-safe:animate-viajar" />
+              <span className="absolute -top-1 size-2 rounded-full bg-acento motion-safe:animate-viajar" />
             </span>
             <span className="flex items-center gap-2 rounded-cartao border border-borda bg-fundo px-3 py-2 text-sm font-semibold whitespace-nowrap">
               <span className="inline-flex size-7 items-center justify-center rounded-padrao bg-noite text-branco">
@@ -73,7 +73,7 @@ export function AtivacaoWaba({
                 ) : null}
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-plastico text-texto transition-[scale,opacity] duration-500 ease-saida group-data-[revelar=oculto]/fluxo:scale-50 group-data-[revelar=oculto]/fluxo:opacity-0 ${atrasosEtapa[indice] ?? ''}`}
+                  className={`relative z-10 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-acento text-branco transition-[scale,opacity] duration-500 ease-saida group-data-[revelar=oculto]/fluxo:scale-50 group-data-[revelar=oculto]/fluxo:opacity-0 ${atrasosEtapa[indice] ?? ''}`}
                 >
                   <Check className="size-3.5" strokeWidth={3} />
                 </span>

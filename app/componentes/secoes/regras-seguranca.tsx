@@ -20,7 +20,7 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
       />
       <ol
         data-revelar=""
-        className="recorte-chip mt-16 grid overflow-hidden rounded-bloco bg-plastico px-2 sm:grid-cols-2 sm:px-4 [&>li]:border-texto/20 max-sm:[&>li+li]:border-t sm:[&>li:nth-child(n+3)]:border-t sm:[&>li:nth-child(even)]:border-l"
+        className="escuro recorte-chip mt-16 grid overflow-hidden rounded-bloco bg-noite px-2 sm:grid-cols-2 sm:px-4 [&>li]:border-texto/20 max-sm:[&>li+li]:border-t sm:[&>li:nth-child(n+3)]:border-t sm:[&>li:nth-child(even)]:border-l"
       >
         {regras.regras.map((regra) => (
           <li key={regra.numero} className="p-7 sm:p-9">
@@ -28,7 +28,7 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
               <h3 className="text-xl font-extrabold tracking-[-0.02em] [font-stretch:112%] sm:text-2xl">
                 {regra.titulo}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-tinta-plastico">{regra.texto}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-texto-2">{regra.texto}</p>
             </div>
           </li>
         ))}
@@ -45,7 +45,7 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
                   className="grid gap-1 border-b border-borda py-4 sm:grid-cols-[12.5rem_1fr] sm:gap-6"
                 >
                   <dt className="flex items-center gap-2.5 font-semibold">
-                    <span aria-hidden="true" className="size-2 shrink-0 bg-plastico" />
+                    <span aria-hidden="true" className="size-2 shrink-0 bg-acento-claro" />
                     {item.titulo}
                   </dt>
                   <dd className="text-[15px] leading-relaxed text-texto-2">{item.texto}</dd>
@@ -62,8 +62,8 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
               <span className="font-mono text-xs text-borda-forte">
                 {seguranca.registro.titulo}
               </span>
-              <span className="flex items-center gap-1.5 font-mono text-[11px] text-plastico">
-                <span className="size-1.5 rounded-full bg-plastico motion-safe:animate-pulsar" />
+              <span className="flex items-center gap-1.5 font-mono text-[11px] text-acento-claro">
+                <span className="size-1.5 rounded-full bg-acento-claro motion-safe:animate-pulsar" />
                 {seguranca.registro.status}
               </span>
             </div>
@@ -79,7 +79,7 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
                   <span className="text-borda-forte">{linha.hora}</span>
                   <span className="text-branco">{linha.acao}</span>
                   <span className="text-borda-forte">{linha.autor}</span>
-                  <span className="text-plastico">{linha.valor}</span>
+                  <span className="text-acento-claro">{linha.valor}</span>
                 </li>
               ))}
             </ol>

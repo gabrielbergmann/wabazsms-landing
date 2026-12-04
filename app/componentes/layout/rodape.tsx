@@ -4,12 +4,14 @@ import { useConsentimento } from '~/componentes/consentimento/contexto-consentim
 import { registrarEvento } from '~/analytics/eventos';
 import { linksApp } from '~/configuracao/links-app';
 import { MarcaLogo } from '~/componentes/ui/marca-logo';
+import { dadosEmpresa, linkWhatsapp } from '~/conteudo/marca';
 
 const { rodape } = conteudoGlobal;
 const classeLink = 'text-sm text-texto-2 transition-colors hover:text-texto';
 
 export function Rodape() {
   const { disponivel, abrirPreferencias } = useConsentimento();
+  const whatsapp = linkWhatsapp();
 
   return (
     <footer className="border-t border-borda bg-superficie">
@@ -19,6 +21,17 @@ export function Rodape() {
             <MarcaLogo />
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-texto-2">{rodape.descricao}</p>
+          <ul className="mt-4 space-y-1.5 text-xs text-texto-2">
+            {rodape.confianca.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-acento"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {rodape.grupos.map((grupo) => (
@@ -57,6 +70,13 @@ export function Rodape() {
                 {conteudoGlobal.chamadaCriarConta}
               </a>
             </li>
+            {whatsapp ? (
+              <li>
+                <a href={whatsapp} className={classeLink} rel="noopener noreferrer" target="_blank">
+                  {rodape.whatsapp}
+                </a>
+              </li>
+            ) : null}
             <li>
               <a
                 href={linksApp.login}
@@ -73,7 +93,12 @@ export function Rodape() {
       </div>
       <div className="border-t border-borda">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5 text-xs text-texto-2 sm:flex-row sm:justify-between sm:px-8">
-          <p>{rodape.direitos}</p>
+          <p>
+            {rodape.direitos}
+            {dadosEmpresa.cnpj
+              ? ` ${dadosEmpresa.razaoSocial}, ${rodape.rotuloCnpj} ${dadosEmpresa.cnpj}.`
+              : null}
+          </p>
           <p>{rodape.independencia}</p>
         </div>
       </div>

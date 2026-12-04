@@ -35,6 +35,13 @@ export const conteudoGlobal = {
       },
     ],
     tituloConta: 'Conta',
+    whatsapp: 'Fale com a gente no WhatsApp',
+    rotuloCnpj: 'CNPJ',
+    confianca: [
+      'Pix processado pelo Mercado Pago',
+      // REVISAR ANTES DE PUBLICAR: P10 — a conexão da BM e a ativação na WABA dependem do App Review da Meta (DP-12)
+      'BM conectada pelo cadastro oficial da Meta (Embedded Signup)',
+    ],
     preferenciasCookies: 'Preferências de cookies',
     direitos: `© ${marca.empresa}. ${marca.produto} é um produto da ${marca.empresa}.`,
     independencia: `O ${marca.produto} não é um produto da Meta nem do WhatsApp.`,

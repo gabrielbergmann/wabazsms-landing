@@ -54,7 +54,7 @@ export function LandingVerificacao({
             </div>
           </MolduraJanela>
           <p className="relative z-10 mt-3 ml-auto flex w-fit items-center gap-2 rounded-full bg-texto px-3 py-1.5 text-xs font-medium text-branco sm:-mt-5 lg:mr-6">
-            <span className="size-2 rounded-full bg-plastico" />
+            <span className="size-2 rounded-full bg-acento-claro" />
             {mockup.status}
             <span className="flex items-center gap-1 text-borda">
               <Clock3 className="size-3" />

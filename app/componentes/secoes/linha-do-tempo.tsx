@@ -64,7 +64,7 @@ export function LinhaDoTempo({ sobretitulo, titulo, subtitulo, etapas, finais }:
                 )}
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 mt-0.5 size-[23px] rounded-full border-[5px] ${ultima ? 'border-texto bg-branco' : 'border-fundo bg-plastico'}`}
+                  className={`relative z-10 mt-0.5 size-[23px] rounded-full border-[5px] ${ultima ? 'border-texto bg-branco' : 'border-fundo bg-acento'}`}
                 />
                 <div>
                   <p className="flex flex-wrap items-baseline gap-x-3">

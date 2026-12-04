@@ -3,12 +3,12 @@
 export const classesBotao = {
   base: 'group/botao inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-padrao border font-semibold tracking-[-0.005em] transition-[translate,background-color,border-color,box-shadow,color] duration-200 ease-saida motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 active:duration-75',
   variante: {
-    // Tinta preta: a ação principal em qualquer chão, inclusive sobre o plástico laranja.
+    // Verde do app: a ação principal em qualquer chão, claro ou escuro.
     destaque:
-      'border-texto bg-texto text-branco shadow-cartao hover:border-destaque-forte hover:bg-destaque-forte',
+      'border-acento bg-acento text-branco shadow-cartao hover:border-acento-escuro hover:bg-acento-escuro',
     primario:
-      'border-texto bg-texto text-branco shadow-cartao hover:border-destaque-forte hover:bg-destaque-forte',
-    secundario: 'border-texto bg-transparent text-texto hover:bg-texto hover:text-branco',
+      'border-acento bg-acento text-branco shadow-cartao hover:border-acento-escuro hover:bg-acento-escuro',
+    secundario: 'border-texto bg-transparent text-texto hover:bg-texto hover:text-inverso',
     fantasma:
       'border-transparent bg-transparent text-texto-2 hover:bg-superficie-3 hover:text-texto',
     claro: 'border-branco bg-branco text-texto shadow-elevada hover:bg-fundo',

@@ -5,8 +5,10 @@ import { AtivacaoWaba } from '~/componentes/secoes/ativacao-waba';
 import { CartoesNiveis } from '~/componentes/secoes/cartoes-niveis';
 import { ChamadaFinal } from '~/componentes/secoes/chamada-final';
 import { FaixaFatos } from '~/componentes/secoes/faixa-fatos';
+import { GestaoBms } from '~/componentes/secoes/gestao-bms';
 import { Hero } from '~/componentes/secoes/hero';
 import { JeitoAntigo } from '~/componentes/secoes/jeito-antigo';
+import { LandingVerificacao } from '~/componentes/secoes/landing-verificacao';
 import { Passos } from '~/componentes/secoes/passos';
 import { PerguntasObjecoes } from '~/componentes/secoes/perguntas-objecoes';
 import { RegrasSeguranca } from '~/componentes/secoes/regras-seguranca';
@@ -17,6 +19,8 @@ import { conteudoSecaoNiveis, dadosNiveis } from '~/conteudo/niveis';
 import { perguntasResumo } from '~/conteudo/perguntas-frequentes';
 import {
   conteudoAtivacaoWaba,
+  conteudoGestaoBms,
+  conteudoLandingVerificacao,
   conteudoPassos,
   conteudoRegras,
   conteudoSeguranca,
@@ -31,9 +35,9 @@ export const meta: Route.MetaFunction = () => [
 
 const niveis = conteudoSecaoNiveis;
 
-// Ordem da Início: a promessa e a demonstração, a regra de cobrança, os níveis, a WABA, a
-// equipe (compacta, junto das regras), as objeções e a chamada final. A landing de
-// verificação é uma segunda oferta e fica em Como funciona (revisão de copy de 03/12/2026).
+// Ordem da Início (spec 002, RF01 e ADR-012): a promessa e a demonstração, a regra de
+// cobrança, os níveis, as três frentes de quem opera BM (BMs conectadas, ativação na WABA e
+// site de verificação), a equipe junto das regras, as objeções e a chamada final.
 export default function PaginaInicio() {
   return (
     <>
@@ -67,7 +71,9 @@ export default function PaginaInicio() {
           </Link>
         </p>
       </Secao>
+      <GestaoBms {...conteudoGestaoBms} />
       <AtivacaoWaba {...conteudoAtivacaoWaba} />
+      <LandingVerificacao {...conteudoLandingVerificacao} />
       <RegrasSeguranca regras={conteudoRegras} seguranca={conteudoSeguranca} />
       <PerguntasObjecoes {...conteudoInicio.perguntas} perguntas={perguntasResumo} />
       <ChamadaFinal />

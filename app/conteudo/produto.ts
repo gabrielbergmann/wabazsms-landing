@@ -19,7 +19,7 @@ export const conteudoPassos = {
     {
       id: 'recarga',
       titulo: 'Recarregue por Pix',
-      texto: `De ${minimo} a ${maximo} por recarga. O saldo entra quando o pagamento é confirmado e não expira.`,
+      texto: `De ${minimo} a ${maximo} por recarga, pelo Mercado Pago. O saldo entra quando o pagamento é confirmado e não expira.`,
     },
     {
       id: 'nivel',
@@ -48,12 +48,71 @@ export const conteudoPassos = {
   },
 } as const;
 
+export type QualidadeWaba = 'Alta' | 'Média' | 'Baixa';
+
+export const conteudoGestaoBms = {
+  // REVISAR ANTES DE PUBLICAR: P10 — conexão pelo Embedded Signup e sincronização dependem do App Review da Meta (DP-12)
+  titulo: 'Conecte as BMs. Veja WABAs, números e limites num painel só.',
+  texto:
+    'Cada BM entra pelo Embedded Signup, o cadastro oficial da Meta, sem você compartilhar senha. O WabazSMS traz as WABAs, os números, a qualidade e o limite de mensagens de cada uma, e avisa quando uma BM pede reautorização.',
+  itens: [
+    'Sem número para terminar o Embedded Signup? Compre um no WabazSMS e veja o código na tela durante o fluxo.',
+    'Sincronização com a Meta a cada 6 horas e sempre que você pedir.',
+    'BM que pede reautorização fica marcada e não recebe ativações até ser reautorizada.',
+  ],
+  // Maquete com nomes e números fictícios (não são empresas reais).
+  mockup: {
+    rotulo:
+      'Tela de BMs conectadas no app: duas BMs com WABAs, limite de mensagens, qualidade e números, e uma terceira BM marcada para reautorizar.',
+    endereco: 'app.sms.cronn.dev/meta/bms',
+    titulo: 'BMs conectadas',
+    resumo: '3 BMs · 4 WABAs',
+    acao: 'Conectar BM',
+    colunas: { waba: 'WABA', limite: 'Limite / 24 h', qualidade: 'Qualidade', numeros: 'Números' },
+    bms: [
+      {
+        nome: 'Sua Agência',
+        status: 'Conectada',
+        atencao: false,
+        detalhe: 'Sincronizada há 18 min',
+        wabas: [
+          { nome: 'Atendimento', limite: '100 mil', qualidade: 'Alta', numeros: '5' },
+          { nome: 'Campanhas', limite: '10 mil', qualidade: 'Média', numeros: '3' },
+        ],
+      },
+      {
+        nome: 'Cliente Varejo',
+        status: 'Conectada',
+        atencao: false,
+        detalhe: 'Sincronizada há 2 h',
+        wabas: [
+          { nome: 'Vendas', limite: 'Ilimitado', qualidade: 'Alta', numeros: '4' },
+          { nome: 'Pós-venda', limite: '2 mil', qualidade: 'Alta', numeros: '1' },
+        ],
+      },
+      {
+        nome: 'Cliente Saúde',
+        status: 'Reautorizar',
+        atencao: true,
+        detalhe: 'Ativações pausadas até a reautorização',
+        wabas: [],
+      },
+    ] satisfies readonly {
+      nome: string;
+      status: string;
+      atencao: boolean;
+      detalhe: string;
+      wabas: readonly { nome: string; limite: string; qualidade: QualidadeWaba; numeros: string }[];
+    }[],
+  },
+} as const;
+
 export const conteudoAtivacaoWaba = {
   selo: 'Para quem tem BM',
   // REVISAR ANTES DE PUBLICAR: P10 — ativação na WABA depende da permissão whatsapp_business_messaging no App Review da Meta (DP-12)
   titulo: 'Pule o copiar e colar. O número entra na WABA já verificado.',
   texto:
-    'Conecte a BM pelo Embedded Signup da Meta. Na compra, marque “ativar na WABA” e informe o nome de exibição: o WabazSMS adiciona o número, pede o SMS à Meta, captura o código e confirma. Você não toca no código.',
+    'Conecte a BM pelo Embedded Signup, o cadastro oficial da Meta. Na compra, marque “ativar na WABA” e informe o nome de exibição: o WabazSMS adiciona o número, pede o SMS à Meta, captura o código e confirma. Você não toca no código.',
   rotuloFluxo: 'O que acontece depois de comprar',
   origem: marca.produto,
   destino: 'Meta · WABA',
@@ -66,7 +125,6 @@ export const conteudoAtivacaoWaba = {
   ],
   itens: [
     'Comprar número não exige BM. A ativação é opcional, pedido a pedido.',
-    'BMs, WABAs, números, qualidade e limites de mensagens num painel só.',
     'Se a Meta recusar uma etapa, você vê o motivo em português claro.',
   ],
 } as const;
@@ -209,4 +267,6 @@ export const conteudoChamadaFinal = {
     'Só WhatsApp, só números do Brasil',
   ],
   observacao: conteudoGlobal.avisoPreco,
+  empresa: `O ${marca.produto} é da ${marca.empresa}.`,
+  duvida: 'Dúvida antes de recarregar?',
 } as const;

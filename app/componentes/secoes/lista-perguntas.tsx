@@ -11,7 +11,7 @@ export function ListaPerguntas({ perguntas }: { perguntas: readonly Pergunta[] }
             {item.pergunta}
             <span
               aria-hidden="true"
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-borda text-texto-2 transition-[rotate,background-color,color,border-color] duration-300 ease-saida group-open:rotate-45 group-open:border-plastico group-open:bg-plastico group-open:text-texto"
+              className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-borda text-texto-2 transition-[rotate,background-color,color,border-color] duration-300 ease-saida group-open:rotate-45 group-open:border-acento group-open:bg-acento group-open:text-branco"
             >
               <Plus className="size-3.5" strokeWidth={2.5} />
             </span>

@@ -44,8 +44,8 @@ fundação; rotas, SEO, consentimento, CSP e Docker da spec 001 continuam valend
 **Dentro do escopo**
 - Nova estrutura da página Início, nesta ordem: hero com demonstração animada do pedido;
   faixa de confiança; a dor (o jeito antigo); como funciona em passos; níveis com
-  comparação e preço; ativação direto na WABA; regras e equipe; perguntas de objeção;
-  chamada final. A landing de verificação da BM fica em Como funciona (ADR-011).
+  comparação e preço; BMs conectadas; ativação direto na WABA; landing de verificação;
+  regras e equipe; perguntas de objeção; chamada final (ADR-012).
 - Reescrita das páginas Como funciona, Níveis e Perguntas frequentes no mesmo padrão visual
   e de texto. Termos e Privacidade só ganham o novo visual de cabeçalho; o texto continua
   rascunho jurídico da spec 001.
@@ -101,9 +101,9 @@ fundação; rotas, SEO, consentimento, CSP e Docker da spec 001 continuam valend
 
 **Página Início**
 - **RF01** (HU01–HU05) — A página Início DEVE apresentar, nesta ordem: hero; faixa de
-  confiança; o jeito antigo; como funciona; níveis; ativação na WABA; regras e equipe;
-  perguntas de objeção; chamada final. A landing de verificação NÃO entra na Início: ela
-  fica em Como funciona, depois da ativação na WABA (ADR-011). _(ubíquo)_
+  confiança; o jeito antigo; como funciona; níveis; BMs conectadas; ativação na WABA;
+  landing de verificação; regras e equipe; perguntas de objeção; chamada final (ADR-012).
+  _(ubíquo)_
 - **RF02** (HU01, HU05) — O hero DEVE ter um `<h1>` que diga o resultado e a regra de
   cobrança ("código na tela" e "só paga se chegar"), um subtítulo com o que o produto é e
   para quem, o botão principal "Criar conta", um botão secundário para os níveis e a
@@ -131,7 +131,7 @@ fundação; rotas, SEO, consentimento, CSP e Docker da spec 001 continuam valend
   adicionado, SMS pedido à Meta, código capturado, código confirmado, número registrado com
   PIN) e deixar claro que a ativação é opcional e que comprar número não exige BM.
   _(ubíquo)_
-- **RF11** (HU02) — A seção da landing de verificação, em Como funciona, DEVE mostrar 24 h por R$ 15,00, 48 h
+- **RF11** (HU02) — A seção da landing de verificação, na Início e em Como funciona, DEVE mostrar 24 h por R$ 15,00, 48 h
   por R$ 20,00 e 72 h por R$ 25,00 (RF-LP-02) e o aviso de que a aprovação é decisão da
   Meta (RF-LP-08). _(ubíquo)_
 - **RF12** (HU02) — A seção de regras DEVE listar: sem código, sem cobrança; código
@@ -407,6 +407,19 @@ Nenhuma nova. GA4 continua como na spec 001.
 - **Consequências:** a ordem da Início muda (RF01) e o teste de ordem foi ajustado; a
   Início não mostra mais os preços da landing. Os preços dos níveis (P03) seguem na página
   até a confirmação do DP-01.
+
+### ADR-012 — BMs e site de verificação demonstrados na Início (atende: RF01, RF10, RF11)
+- **Contexto:** depois da ADR-011, o Gabriel avaliou que conectar as BMs e os sites de
+  verificação ficaram sem destaque, e que essas frentes também vendem para quem opera BM.
+- **Decisão:** nova seção "BMs conectadas" (antes da ativação na WABA, na Início e em Como
+  funciona), com a tela do app: BMs pelo Embedded Signup, WABAs, limite de mensagens,
+  qualidade, números e uma BM pedindo reautorização (RF-META-01, 03 e 08 do PRD; DP-11 e
+  DP-22). A landing de verificação volta para a Início, depois da ativação na WABA, e
+  continua em Como funciona. Nomes da maquete são fictícios e genéricos ("Sua Agência").
+- **Motivo:** as três frentes de quem opera BM (conectar, ativar, verificar a empresa)
+  aparecem demonstradas, com a tela do produto, e não só descritas.
+- **Consequências:** a ordem do RF01 muda de novo e o teste de ordem foi ajustado. A Início
+  fica mais longa; a seção de BMs depende do App Review da Meta (P10).
 
 ## Riscos e trade-offs
 

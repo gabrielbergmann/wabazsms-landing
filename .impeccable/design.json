@@ -1,67 +1,112 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T01:01:05+00:00",
+  "generatedAt": "2026-12-04T01:37:16Z",
   "title": "Design System: WabazSMS",
   "extensions": {
     "colorMeta": {
-      "plastico": {
+      "acento": {
         "role": "primary",
-        "displayName": "Plástico Laranja-Sinal",
-        "canonical": "oklch(68.3% 0.210 38.0)",
+        "displayName": "Verde do App",
+        "canonical": "oklch(51.4% 0.110 161.0)",
         "tonalRamp": [
-          "#1c0300",
-          "#451101",
-          "#742203",
-          "#a6360a",
-          "#dc4a11",
-          "#fa7a52",
-          "#feb59e",
-          "#ffe9e2"
+          "#010f07",
+          "#062e1e",
+          "#115237",
+          "#1e7853",
+          "#509b77",
+          "#86bca0",
+          "#b6dbc7",
+          "#def5e8"
         ]
       },
-      "tinta-plastico": {
+      "acento-escuro": {
         "role": "primary",
-        "displayName": "Tinta de Plástico",
-        "canonical": "oklch(25.8% 0.067 41.6)",
+        "displayName": "Verde Escuro",
+        "canonical": "oklch(44.9% 0.095 161.6)",
         "tonalRamp": [
-          "#160603",
-          "#361e15",
-          "#59392d",
-          "#7e5647",
-          "#a57563",
-          "#c59a89",
-          "#e6c0b1",
-          "#ffe9e1"
+          "#020e08",
+          "#0d2d1f",
+          "#1d5039",
+          "#2e7656",
+          "#59997a",
+          "#8cbaa2",
+          "#badac8",
+          "#e0f4e9"
         ]
       },
-      "destaque": {
-        "role": "secondary",
-        "displayName": "Tijolo",
-        "canonical": "oklch(51.8% 0.163 37.5)",
+      "acento-claro": {
+        "role": "primary",
+        "displayName": "Verde Claro",
+        "canonical": "oklch(76.2% 0.154 159.4)",
         "tonalRamp": [
-          "#1c0300",
-          "#451102",
-          "#742204",
-          "#a23b1a",
-          "#d05732",
-          "#ee8362",
-          "#feb59e",
-          "#ffe9e3"
+          "#000f06",
+          "#002f1b",
+          "#005333",
+          "#007a4d",
+          "#27a16c",
+          "#74c198",
+          "#acdfc1",
+          "#d8f8e5"
         ]
       },
       "destaque-forte": {
         "role": "secondary",
-        "displayName": "Tijolo Queimado",
-        "canonical": "oklch(44.1% 0.139 37.8)",
+        "displayName": "Verde Forte",
+        "canonical": "oklch(41.5% 0.088 161.2)",
         "tonalRamp": [
-          "#1c0300",
-          "#451101",
-          "#6e2913",
-          "#994429",
-          "#c66041",
-          "#e5896d",
-          "#ffb49e",
-          "#ffe9e2"
+          "#030e08",
+          "#102d20",
+          "#224f3a",
+          "#357457",
+          "#5e977b",
+          "#8fb9a3",
+          "#bcd9c9",
+          "#e1f4e9"
+        ]
+      },
+      "destaque-suave": {
+        "role": "secondary",
+        "displayName": "Verde Suave",
+        "canonical": "oklch(95.9% 0.016 160.6)",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232825",
+          "#404743",
+          "#5f6963",
+          "#828c86",
+          "#a9b0ac",
+          "#cdd2cf",
+          "#ecefed"
+        ]
+      },
+      "destaque-borda": {
+        "role": "secondary",
+        "displayName": "Borda Verde",
+        "canonical": "oklch(89.7% 0.042 160.8)",
+        "tonalRamp": [
+          "#070d0a",
+          "#1e2a23",
+          "#374a40",
+          "#536d5f",
+          "#779082",
+          "#a0b3a8",
+          "#c7d5cd",
+          "#e8f1ec"
+        ]
+      },
+      "destaque-hover-escuro": {
+        "role": "secondary",
+        "displayName": "Verde de Hover no Escuro",
+        "canonical": "oklch(81.6% 0.124 162.4)",
+        "tonalRamp": [
+          "#000f07",
+          "#012f1e",
+          "#035237",
+          "#077953",
+          "#429d76",
+          "#7fbe9f",
+          "#b2ddc7",
+          "#dbf6e8"
         ]
       },
       "ouro": {
@@ -154,19 +199,19 @@
           "#feeade"
         ]
       },
-      "raspadinha": {
-        "role": "tertiary",
-        "displayName": "Raspadinha",
-        "canonical": "oklch(82.9% 0.006 255.5)",
+      "noite": {
+        "role": "neutral",
+        "displayName": "Noite",
+        "canonical": "oklch(18.6% 0.004 106.8)",
         "tonalRamp": [
-          "#0a0b0c",
-          "#242527",
-          "#404245",
-          "#5f6164",
-          "#808286",
-          "#a3a5a8",
-          "#c7c9cc",
-          "#edeff1"
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
         ]
       },
       "tinta": {
@@ -303,12 +348,74 @@
           "#c9cac4",
           "#eeefea"
         ]
+      },
+      "texto-2-escuro": {
+        "role": "neutral",
+        "displayName": "Texto 2 no Escuro",
+        "canonical": "oklch(78.1% 0.010 100.0)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272624",
+          "#464541",
+          "#676660",
+          "#8a8984",
+          "#afaeaa",
+          "#d1d1ce",
+          "#efeeec"
+        ]
+      },
+      "texto-3-escuro": {
+        "role": "neutral",
+        "displayName": "Texto 3 no Escuro",
+        "canonical": "oklch(63.2% 0.009 99.0)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272624",
+          "#464541",
+          "#676661",
+          "#8a8984",
+          "#afaeaa",
+          "#d1d1ce",
+          "#efeeed"
+        ]
+      },
+      "borda-escuro": {
+        "role": "neutral",
+        "displayName": "Borda no Escuro",
+        "canonical": "#ffffff26",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ],
+        "note": "Branco a 15% sobre a tinta."
+      },
+      "borda-forte-escuro": {
+        "role": "neutral",
+        "displayName": "Borda Forte no Escuro",
+        "canonical": "#ffffff40",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ],
+        "note": "Branco a 25% sobre a tinta."
       }
     },
     "typographyMeta": {
       "display-hero": {
         "displayName": "Display da Início",
-        "purpose": "h1 do topo da Início, em tinta sobre o plástico; 2,75rem no celular.",
+        "purpose": "h1 do topo da Início, em branco sobre a tinta; 2,75rem no celular.",
         "responsive": {
           "640px": "4.5rem",
           "1024px": "5.1rem",
@@ -404,19 +511,19 @@
       },
       "dado-codigo": {
         "displayName": "Código",
-        "purpose": "Código revelado na raspadinha (mono 2,25rem)."
+        "purpose": "Código do pedido na tela do demo, mono 700 a 2,25rem."
+      },
+      "dado-numero": {
+        "displayName": "Número",
+        "purpose": "Número do pedido no demo, mono 600; 1,125rem no celular, 1,25rem a partir de 640px."
       },
       "dado": {
         "displayName": "Dado",
-        "purpose": "Relógio da janela e número do chip a partir de 640px."
-      },
-      "dado-sm": {
-        "displayName": "Dado pequeno",
-        "purpose": "Número do chip no celular."
+        "purpose": "Relógio da janela no demo, mono 600 a 1rem; valores da linha de fatos em negrito no tamanho do texto ao redor."
       },
       "microtexto": {
         "displayName": "Microtexto",
-        "purpose": "ICCID impresso no cartão e rótulos do demo; decorativo."
+        "purpose": "Frase de marca impressa no alto do cartão da Início, decorativa e fora da árvore de acessibilidade; horários e endereço do demo em mono de 11px."
       }
     },
     "shadows": [
@@ -428,17 +535,12 @@
       {
         "name": "elevada",
         "value": "0 30px 60px -28px #1313114d",
-        "purpose": "Mockups em janela, blocos de terminal, painéis de mockup e hover dos cartões de nível brancos."
+        "purpose": "Janela do app (inclusive sobre o bloco escuro), mockups, blocos de terminal e hover dos cartões de nível brancos."
       },
       {
         "name": "pop",
         "value": "0 10px 24px -8px #1313113d, 0 0 0 1px #13131114",
         "purpose": "Banner de consentimento e link de pular para o conteúdo."
-      },
-      {
-        "name": "plastico",
-        "value": "0 40px 80px -36px #8f2d0880",
-        "purpose": "Definido em tokens.css, sem uso: blocos de plástico não têm sombra."
       }
     ],
     "motion": [
@@ -463,44 +565,44 @@
         "purpose": "Blocos abaixo da dobra; o script só marca o que está fora da tela depois da hidratação."
       },
       {
-        "name": "revelar-plastico",
+        "name": "revelar-bloco-escuro",
         "value": "clip-path polygon(0 0, 0 0, 0 var(--chanfro), 0 100%, 0 100%) → recorte do chip em 700ms curva-saida; sem opacidade nem deslocamento",
-        "purpose": "Blocos de plástico abaixo da dobra (regras, chamada final) se abrem da esquerda."
+        "purpose": "Blocos escuros com recorte do chip abaixo da dobra (regras, chamada final, Gold) se abrem da esquerda."
       },
       {
         "name": "demo-quadro-inicial",
-        "value": "o ciclo abre no quadro final (concluído); depois da pausa dele, recomeça do nível",
+        "value": "o ciclo abre no quadro final (concluído); depois da pausa dele, recomeça da criação do pedido",
         "purpose": "HTML pré-renderizado e primeira olhada já mostram o resultado."
       },
       {
         "name": "demo-etapas",
-        "value": "nível 2s, número 2s, aguardando 4s, código 2s, concluído 5s",
-        "purpose": "Ritmo do ciclo do demo."
-      },
-      {
-        "name": "chip-estala",
-        "value": "translate -12px, rotate -6deg, scale 0.95 → 0 em 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-        "purpose": "O chip se assenta quando recebe o número no demo."
-      },
-      {
-        "name": "numero-revela",
-        "value": "clip-path inset(0 100% 0 0) → inset(0) em 1000ms curva-saida",
-        "purpose": "O número do chip se imprime da esquerda para a direita."
-      },
-      {
-        "name": "raspadinha-limpa",
-        "value": "clip-path inset(0) → inset(0 0 0 100%) em 700ms curva-saida",
-        "purpose": "Assinatura: a prata se recolhe e revela o código."
+        "value": "criado 2s, número obtido 2s, aguardando código 4s, código recebido 2s, concluído 5s",
+        "purpose": "Ritmo do ciclo da tela do pedido."
       },
       {
         "name": "camadas-demo",
-        "value": "opacity e translate 6px em 500ms curva-saida",
-        "purpose": "Troca das frases de estado sob o número."
+        "value": "opacity e translate 4px em 500ms curva-saida",
+        "purpose": "Troca entre o estado de espera (com spinner) e o número ou o código."
+      },
+      {
+        "name": "estado-demo",
+        "value": "transition-colors 500ms",
+        "purpose": "Pílula de status, caixa do código (superfície 2 → verde suave), valor cobrado em verde e pontos da linha do tempo."
+      },
+      {
+        "name": "girar",
+        "value": "1,1s linear infinito",
+        "purpose": "Spinner de \"buscando número\" e \"aguardando código\" no demo."
       },
       {
         "name": "pulsar",
         "value": "2,2s ease-in-out infinito; opacidade 1→0,45, escala 1→0,85",
-        "purpose": "Ponto ativo da trilha do dinheiro e status ao vivo."
+        "purpose": "Ponto de status antes do código no demo e status ao vivo nos terminais."
+      },
+      {
+        "name": "viajar",
+        "value": "2,8s curva-saida infinito; left 0%→100% com opacidade nas pontas",
+        "purpose": "Ponto que viaja entre o app e a WABA no fluxo de ativação."
       },
       {
         "name": "cabecalho-rolado",
@@ -557,6 +659,28 @@
         "value": "4rem",
         "purpose": "Recorte do chip a partir de 640px; sempre maior que o raio de 28px."
       }
+    ],
+    "inversao": [
+      {
+        "name": "escuro",
+        "purpose": "Bloco escuro (bg-noite): texto #fff, texto 2 #b9b8b1, texto 3 #8b8a84, borda #ffffff26, borda forte #ffffff40, destaque #3ecf8e, destaque hover e forte #6fdcab, inverso #131311."
+      },
+      {
+        "name": "claro",
+        "purpose": "Repõe os tokens do chão claro dentro de um bloco escuro: texto #131311, texto 2 #4a4b45, texto 3 #64655e, borda #d6d7d0, borda forte #b9bab2, destaque #0f7a52, hover #0b6544, forte #0b5a3c, suave #e9f5ee, borda de destaque #c6e6d4, inverso #fff."
+      }
+    ],
+    "contraste": [
+      {
+        "par": "#ffffff sobre #0f7a52",
+        "razao": "5,35:1",
+        "uso": "Texto do botão principal, selo e círculos de check."
+      },
+      {
+        "par": "#3ecf8e sobre #131311",
+        "razao": "9,3:1",
+        "uso": "Verde sobre a tinta: destaque dentro do bloco escuro, terminais, números de passo."
+      }
     ]
   },
   "components": [
@@ -564,108 +688,107 @@
       "name": "Botão principal",
       "kind": "button",
       "refersTo": "button-primary-lg",
-      "description": "A ação principal (Criar conta) em tinta, em qualquer chão, inclusive sobre o plástico. Alturas de 38px, 46px e 52px.",
+      "description": "A ação principal (Criar conta) no verde do app com texto branco (5,35:1), em qualquer chão, claro ou escuro. Alturas de 38px, 46px e 52px.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Criar conta <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); height:46px; padding:0 20px; font-size:15px; background:var(--cor-texto, #131311); color:#fff; border:1px solid var(--cor-texto, #131311); box-shadow:var(--sombra-cartao, 0 8px 20px -12px #13131133); } .ds-btn-primary svg { transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background:var(--cor-destaque-forte, #8f2d08); border-color:var(--cor-destaque-forte, #8f2d08); translate:0 -1px; } .ds-btn-primary:hover svg { translate:2px 0; } .ds-btn-primary:active { translate:0 0; transition-duration:75ms; } .ds-btn-primary:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; border:1px solid transparent; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); height:46px; padding:0 20px; font-size:15px; background:var(--cor-acento, #0f7a52); border-color:var(--cor-acento, #0f7a52); color:#fff; box-shadow:var(--sombra-cartao, 0 8px 20px -12px #13131133); } .ds-btn-primary svg { transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background:var(--cor-acento-escuro, #0b6544); border-color:var(--cor-acento-escuro, #0b6544); translate:0 -1px; } .ds-btn-primary:hover svg { translate:2px 0; } .ds-btn-primary:active { translate:0 0; transition-duration:75ms; } .ds-btn-primary:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
     },
     {
       "name": "Botão secundário",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Contorno em tinta para Entrar no menu e na chamada final, a chamada secundária do topo e os níveis sem selo; preenche em tinta no hover.",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Entrar</a>",
-      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); height:46px; padding:0 20px; font-size:15px; background:transparent; color:var(--cor-texto, #131311); border:1px solid var(--cor-texto, #131311); } .ds-btn-secondary:hover { background:var(--cor-texto, #131311); color:#fff; translate:0 -1px; } .ds-btn-secondary:active { translate:0 0; transition-duration:75ms; } .ds-btn-secondary:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
+      "description": "Contorno de 1px na cor do texto que se preenche no hover; no chão claro é tinta, dentro do bloco escuro é branco.",
+      "html": "<div class=\"ds-sec-par\"><a class=\"ds-btn-secondary\" href=\"#\">Comparar níveis</a><div class=\"ds-sec-escuro\"><a class=\"ds-btn-secondary\" href=\"#\">Entrar</a></div></div>",
+      "css": ".ds-sec-par { display:flex; gap:12px; align-items:center; flex-wrap:wrap; } .ds-sec-escuro { --cor-texto:#fff; --cor-texto-2:#b9b8b1; --cor-texto-3:#8b8a84; --cor-borda:#ffffff26; --cor-borda-forte:#ffffff40; --cor-destaque:#3ecf8e; --cor-destaque-hover:#6fdcab; --cor-destaque-forte:#6fdcab; --cor-inverso:#131311; background:#131311; padding:16px; border-radius:14px; } .ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; border:1px solid transparent; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); height:46px; padding:0 20px; font-size:15px; background:transparent; border-color:var(--cor-texto, #131311); color:var(--cor-texto, #131311); } .ds-btn-secondary:hover { background:var(--cor-texto, #131311); color:var(--cor-inverso, #fff); translate:0 -1px; } .ds-btn-secondary:active { translate:0 0; transition-duration:75ms; } .ds-btn-secondary:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
     },
     {
       "name": "Botão fantasma",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Entrar no cabeçalho: sem borda, texto secundário; no hover ganha a superfície 3.",
+      "description": "O \"Entrar\" do cabeçalho: sem borda, texto secundário, superfície 3 no hover.",
       "html": "<a class=\"ds-btn-ghost\" href=\"#\">Entrar</a>",
-      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); height:38px; padding:0 14px; font-size:14px; background:transparent; color:var(--cor-texto-2, #4a4b45); border:1px solid transparent; } .ds-btn-ghost:hover { background:var(--cor-superficie-3, #e1e2dc); color:var(--cor-texto, #131311); translate:0 -1px; } .ds-btn-ghost:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; border:1px solid transparent; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); height:38px; padding:0 14px; font-size:14px; background:transparent; color:var(--cor-texto-2, #4a4b45); } .ds-btn-ghost:hover { background:var(--cor-superficie-3, #e1e2dc); color:var(--cor-texto, #131311); translate:0 -1px; } .ds-btn-ghost:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
     },
     {
       "name": "Navegação",
       "kind": "nav",
-      "refersTo": null,
-      "description": "Links do cabeçalho; a página atual fica em tinta com sublinhado de 2px em plástico.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Início</a><a class=\"ds-nav-link\" href=\"#\">Níveis</a><a class=\"ds-nav-link\" href=\"#\">Como funciona</a><a class=\"ds-nav-link\" href=\"#\">Perguntas</a></nav>",
-      "css": ".ds-nav { display:flex; gap:8px; align-items:center; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; background:var(--cor-fundo, #f3f4f1); padding:12px; } .ds-nav-link { padding:6px 12px; border-radius:10px; font-size:14px; font-weight:600; color:var(--cor-texto-2, #4a4b45); text-decoration:none; transition: color .2s; } .ds-nav-link:hover { color:var(--cor-texto, #131311); } .ds-nav-link[aria-current=page] { color:var(--cor-texto, #131311); text-decoration:underline; text-decoration-color:var(--cor-plastico, #ff5b1f); text-decoration-thickness:2px; text-underline-offset:6px; } .ds-nav-link:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
+      "description": "Links de 14px em peso 600; o link atual em tinta com sublinhado verde de 2px a 6px do texto.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Início</a><a href=\"#\">Níveis</a><a href=\"#\">Como funciona</a><a href=\"#\">Perguntas</a></nav>",
+      "css": ".ds-nav { display:flex; gap:8px; align-items:center; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-nav a { border-radius:10px; padding:6px 12px; font-size:14px; font-weight:600; color:var(--cor-texto-2, #4a4b45); text-decoration:none; transition: color .2s; } .ds-nav a:hover { color:var(--cor-texto, #131311); } .ds-nav a[aria-current=page] { color:var(--cor-texto, #131311); text-decoration:underline; text-decoration-color:var(--cor-acento, #0f7a52); text-decoration-thickness:2px; text-underline-offset:6px; } .ds-nav a:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
     },
     {
-      "name": "Selo",
+      "name": "Selo e pílulas de status",
       "kind": "chip",
-      "refersTo": "selo",
-      "description": "Pílula em tinta que marca o nível em destaque.",
-      "html": "<span class=\"ds-selo\">Prioriza a entrega</span>",
-      "css": ".ds-selo { display:inline-block; background:var(--cor-texto, #131311); color:#fff; border-radius:9999px; padding:4px 12px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-size:12px; font-weight:700; }"
+      "refersTo": "status-pedido",
+      "description": "Selo do Gold em pílula verde com texto branco; status confirmado em verde suave com texto verde forte; status antes do código em superfície 2 com ponto que pulsa.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-selo\">Prioriza a entrega</span><span class=\"ds-status ds-status-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Código recebido</span><span class=\"ds-status ds-status-espera\"><span class=\"ds-ponto\"></span>Aguardando código</span></div>",
+      "css": ".ds-chips { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-selo { border-radius:9999px; padding:4px 12px; font-size:12px; font-weight:700; background:var(--cor-acento, #0f7a52); color:#fff; } .ds-status { display:inline-flex; align-items:center; gap:6px; border-radius:9999px; padding:4px 10px; font-size:12px; font-weight:600; transition: background-color .5s, color .5s; } .ds-status-ok { background:var(--cor-destaque-suave, #e9f5ee); color:var(--cor-destaque-forte, #0b5a3c); } .ds-status-espera { background:var(--cor-superficie-2, #ebece7); color:var(--cor-texto-2, #4a4b45); } .ds-ponto { width:6px; height:6px; border-radius:9999px; background:var(--cor-texto-3, #64655e); animation: ds-pulsar 2.2s ease-in-out infinite; } @keyframes ds-pulsar { 50% { opacity:.45; scale:.85; } } @media (prefers-reduced-motion: reduce) { .ds-ponto { animation:none; } }"
     },
     {
-      "name": "Bloco de plástico com recorte do chip",
+      "name": "Bloco escuro com recorte do chip",
       "kind": "custom",
-      "refersTo": "bloco-plastico",
-      "description": "Assinatura: região inteira em plástico laranja, cantos de 28px e o canto superior direito chanfrado como um SIM; sem sombra, impresso em tinta. Topo da Início, topo das páginas internas, regras e chamada final.",
-      "html": "<section class=\"ds-plastico\"><p class=\"ds-plastico-iccid\" aria-hidden=\"true\">8955 1100 2048 3184 62F</p><h2 class=\"ds-plastico-titulo\">Número que recebe o código.</h2><p class=\"ds-plastico-texto\">Texto secundário em tinta de plástico.</p></section>",
-      "css": ".ds-plastico { max-width:720px; background:var(--cor-plastico, #ff5b1f); color:var(--cor-texto, #131311); border-radius:28px; padding:28px 48px 56px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; clip-path:polygon(0 0, calc(100% - var(--chanfro, 4rem)) 0, 100% var(--chanfro, 4rem), 100% 100%, 0 100%); } .ds-plastico-iccid { margin:0; padding-right:96px; font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.08em; color:var(--cor-tinta-plastico, #3d1606); } .ds-plastico-titulo { margin:48px 0 0; font-size:3.75rem; font-weight:800; font-stretch:125%; letter-spacing:-0.035em; line-height:0.98; text-wrap:balance; } .ds-plastico-texto { margin:24px 0 0; max-width:36rem; font-size:1.125rem; line-height:1.625; color:var(--cor-tinta-plastico, #3d1606); }"
+      "refersTo": "bloco-escuro",
+      "description": "A matéria dos blocos grandes: tinta com inversão de tokens, canto de 28px e o canto superior direito chanfrado, sem sombra.",
+      "html": "<section class=\"ds-bloco-escuro\"><h2>Código na tela. Só paga se chegar.</h2><p>O valor fica reservado na carteira e só vira cobrança quando o SMS chega.</p><a class=\"ds-bloco-cta\" href=\"#\">Criar conta <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></section>",
+      "css": ".ds-bloco-escuro { --cor-texto:#fff; --cor-texto-2:#b9b8b1; --cor-texto-3:#8b8a84; --cor-borda:#ffffff26; --cor-borda-forte:#ffffff40; --cor-destaque:#3ecf8e; --cor-destaque-hover:#6fdcab; --cor-destaque-forte:#6fdcab; --cor-inverso:#131311; max-width:640px; background:var(--cor-noite, #131311); color:var(--cor-texto); border-radius:28px; padding:48px; padding-right:96px; clip-path: polygon(0 0, calc(100% - 4rem) 0, 100% 4rem, 100% 100%, 0 100%); font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-bloco-escuro h2 { margin:0; font-size:2.4rem; font-weight:800; font-stretch:125%; letter-spacing:-0.035em; line-height:.98; text-wrap:balance; } .ds-bloco-escuro p { margin:24px 0 0; font-size:1.125rem; line-height:1.625; color:var(--cor-texto-2); } .ds-bloco-cta { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; border:1px solid transparent; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); margin-top:32px; height:52px; padding:0 24px; font-size:16px; background:var(--cor-acento, #0f7a52); border-color:var(--cor-acento, #0f7a52); color:#fff; } .ds-bloco-cta:hover { background:var(--cor-acento-escuro, #0b6544); border-color:var(--cor-acento-escuro, #0b6544); translate:0 -1px; } .ds-bloco-cta:focus-visible { outline:2px solid var(--cor-texto); outline-offset:3px; }"
     },
     {
-      "name": "Cartão de nível em destaque",
+      "name": "Cartão de nível Gold",
       "kind": "card",
       "refersTo": "cartao-nivel-destaque",
-      "description": "O nível com selo é o único cartão em plástico, com recorte do chip e sem sombra; o metal do chip marca o nível.",
-      "html": "<article class=\"ds-nivel\"><div class=\"ds-nivel-topo\"><svg class=\"ds-chip\" width=\"64\" viewBox=\"0 0 100 80\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"78\" rx=\"12\" fill=\"#c8a04a\"/><path d=\"M1 27h33m32 0h33M1 53h33m32 0h33M34 1v78m32-78v78M34 27h32v26H34z\" stroke=\"#8c6a1f\" stroke-width=\"2.5\" fill=\"none\"/></svg><span class=\"ds-nivel-selo\">Prioriza a entrega</span></div><h3 class=\"ds-nivel-nome\">Gold</h3><p class=\"ds-nivel-preco\">R$ 0,00</p><a class=\"ds-nivel-btn\" href=\"#\">Criar conta <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></article>",
-      "css": ".ds-nivel { background:var(--cor-plastico, #ff5b1f); color:var(--cor-texto, #131311); border-radius:28px; padding:32px; max-width:340px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; clip-path:polygon(0 0, calc(100% - var(--chanfro, 4rem)) 0, 100% var(--chanfro, 4rem), 100% 100%, 0 100%); transition: translate .3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nivel:hover { translate:0 -4px; } .ds-nivel-topo { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding-right:40px; } .ds-nivel-selo { background:var(--cor-texto, #131311); color:#fff; border-radius:9999px; padding:4px 12px; font-size:12px; font-weight:700; } .ds-nivel-nome { margin:28px 0 0; font-size:1.875rem; font-weight:800; letter-spacing:-0.03em; font-stretch:120%; } .ds-nivel-preco { margin:24px 0 0; font-size:3rem; font-weight:800; letter-spacing:-0.04em; font-stretch:115%; font-variant-numeric:tabular-nums; } .ds-nivel-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); margin-top:24px; width:100%; height:46px; font-size:15px; background:var(--cor-texto, #131311); color:#fff; border:1px solid var(--cor-texto, #131311); box-shadow:var(--sombra-cartao, 0 8px 20px -12px #13131133); } .ds-nivel-btn:hover { background:var(--cor-destaque-forte, #8f2d08); border-color:var(--cor-destaque-forte, #8f2d08); translate:0 -1px; } .ds-nivel-btn:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
+      "description": "O nível com selo: bloco escuro com recorte do chip, chip em ouro, selo verde, checks brancos e o botão principal verde. Sobe 4px no hover.",
+      "html": "<article class=\"ds-nivel-gold\"><div class=\"ds-nivel-topo\"><svg aria-hidden=\"true\" viewBox=\"0 0 100 80\" width=\"64\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"78\" rx=\"12\" fill=\"#c8a04a\"/><path d=\"M1 27h33m32 0h33M1 53h33m32 0h33M34 1v78m32-78v78M34 27h32v26H34z\" stroke=\"#8c6a1f\" stroke-width=\"2.5\" fill=\"none\"/></svg><span class=\"ds-nivel-selo\">Prioriza a entrega</span></div><h3>Gold</h3><p class=\"ds-nivel-preco\"><span>R$ 19,00</span> por pedido</p><ul><li><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>3 tentativas na janela</li><li><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Reserva devolvida se o código não chegar</li></ul><a class=\"ds-nivel-cta\" href=\"#\">Criar conta <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></article>",
+      "css": ".ds-nivel-gold { --cor-texto:#fff; --cor-texto-2:#b9b8b1; --cor-texto-3:#8b8a84; --cor-borda:#ffffff26; --cor-borda-forte:#ffffff40; --cor-destaque:#3ecf8e; --cor-destaque-hover:#6fdcab; --cor-destaque-forte:#6fdcab; --cor-inverso:#131311; max-width:360px; display:flex; flex-direction:column; background:var(--cor-noite, #131311); color:var(--cor-texto); border-radius:28px; padding:32px; clip-path: polygon(0 0, calc(100% - 4rem) 0, 100% 4rem, 100% 100%, 0 100%); font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; transition: translate .3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nivel-gold:hover { translate:0 -4px; } .ds-nivel-topo { display:flex; justify-content:space-between; align-items:flex-start; padding-right:16px; } .ds-nivel-selo { border-radius:9999px; padding:4px 12px; font-size:12px; font-weight:700; background:var(--cor-acento, #0f7a52); color:#fff; } .ds-nivel-gold h3 { margin:28px 0 0; font-size:1.875rem; font-weight:800; font-stretch:120%; letter-spacing:-0.03em; } .ds-nivel-frase { margin:4px 0 0; font-size:15px; color:var(--cor-texto-2); } .ds-nivel-preco { margin:24px 0 0; font-size:14px; color:var(--cor-texto-2); } .ds-nivel-preco span { font-size:3rem; font-weight:800; font-stretch:115%; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; color:var(--cor-texto); margin-right:8px; } .ds-nivel-gold ul { list-style:none; margin:20px 0 0; padding:0; display:grid; gap:12px; font-size:15px; } .ds-nivel-gold li { display:flex; gap:10px; align-items:flex-start; } .ds-nivel-gold li svg { margin-top:3px; flex-shrink:0; } .ds-nivel-cta { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; border-radius:10px; border:1px solid transparent; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-weight:600; letter-spacing:-0.005em; cursor:pointer; text-decoration:none; transition: translate .2s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s cubic-bezier(0.16, 1, 0.3, 1), color .2s cubic-bezier(0.16, 1, 0.3, 1); margin-top:24px; height:46px; padding:0 20px; font-size:15px; background:var(--cor-acento, #0f7a52); border-color:var(--cor-acento, #0f7a52); color:#fff; } .ds-nivel-cta:hover { background:var(--cor-acento-escuro, #0b6544); border-color:var(--cor-acento-escuro, #0b6544); translate:0 -1px; } .ds-nivel-cta:focus-visible { outline:2px solid var(--cor-texto); outline-offset:3px; } @media (prefers-reduced-motion: reduce) { .ds-nivel-gold, .ds-nivel-cta { transition:none; } .ds-nivel-gold:hover { translate:none; } }"
+    },
+    {
+      "name": "Tela do pedido (demo do topo)",
+      "kind": "custom",
+      "refersTo": "janela-app",
+      "description": "A tela de detalhe do pedido do app numa moldura de navegador clara, no quadro final: status, número e código com Copiar, janela e tentativa, valor cobrado e linha do tempo.",
+      "html": "<figure class=\"ds-janela\"><div class=\"ds-janela-barra\"><span class=\"ds-janela-pontos\"><i></i><i></i><i></i></span><span class=\"ds-janela-end\">app.sms.cronn.dev/pedidos/4821</span></div><div class=\"ds-pedido\"><div class=\"ds-pedido-topo\"><div><p class=\"ds-rot\">Pedido #4821</p><p class=\"ds-pedido-nivel\">Gold · <span class=\"ds-dado\">R$ 19,00</span></p></div><span class=\"ds-pill-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Concluído</span></div><div class=\"ds-caixa\"><div><p class=\"ds-rot\">Número</p><p class=\"ds-dado ds-numero\">+55 11 9●●●●-2048</p></div><span class=\"ds-copiar\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copiar</span></div><div class=\"ds-caixa ds-caixa-codigo\"><div class=\"ds-linha\"><p class=\"ds-rot\">Código</p><span class=\"ds-copiar\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copiar</span></div><p class=\"ds-dado ds-codigo\"><span>3</span><span>1</span><span>8</span><span>4</span><span>6</span><span>2</span></p></div><dl class=\"ds-meta\"><div><dt>Janela</dt><dd><span class=\"ds-dado\">17:30</span> · Tentativa 1 de 3</dd></div><div class=\"ds-dir\"><dt class=\"ds-dado\">R$ 19,00</dt><dd class=\"ds-cobrado\">cobrado da reserva</dd></div></dl><ol class=\"ds-tempo\"><li><i></i><span>Pedido criado</span><b class=\"ds-dado\">14:03:40</b></li><li><i></i><span>Código recebido</span><b class=\"ds-dado\">14:06:10</b></li><li><i></i><span>Valor cobrado</span><b class=\"ds-dado\">14:06:12</b></li></ol></div></figure>",
+      "css": ".ds-janela { margin:0; max-width:32rem; overflow:hidden; border-radius:28px; border:1px solid var(--cor-borda, #d6d7d0); background:var(--cor-superficie, #fff); color:var(--cor-texto, #131311); box-shadow:var(--sombra-elevada, 0 30px 60px -28px #1313114d); font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-janela-barra { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--cor-borda, #d6d7d0); background:#ebece7cc; } .ds-janela-pontos { display:flex; gap:6px; } .ds-janela-pontos i { width:10px; height:10px; border-radius:9999px; background:var(--cor-borda-forte, #b9bab2); } .ds-janela-end { margin:0 auto; border-radius:10px; background:#fff; padding:4px 12px; font-family:ui-monospace, 'SF Mono', Menlo, monospace; font-size:11px; color:var(--cor-texto-2, #4a4b45); box-shadow:var(--sombra-cartao, 0 8px 20px -12px #13131133); } .ds-pedido { padding:24px; } .ds-pedido p { margin:0; } .ds-rot { font-size:12px; color:var(--cor-texto-2, #4a4b45); } .ds-dado { font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; } .ds-pedido-topo { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; } .ds-pedido-nivel { margin-top:2px; font-size:18px; font-weight:600; } .ds-pill-ok { display:inline-flex; align-items:center; gap:6px; border-radius:9999px; padding:4px 10px; font-size:12px; font-weight:600; background:var(--cor-destaque-suave, #e9f5ee); color:var(--cor-destaque-forte, #0b5a3c); } .ds-caixa { margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:12px; border-radius:14px; border:1px solid var(--cor-borda, #d6d7d0); padding:12px 16px; } .ds-caixa-codigo { margin-top:12px; display:block; border-color:var(--cor-destaque-borda, #c6e6d4); background:var(--cor-destaque-suave, #e9f5ee); transition: background-color .5s, border-color .5s; } .ds-linha { display:flex; justify-content:space-between; align-items:center; } .ds-numero { margin-top:2px; font-size:1.25rem; font-weight:600; white-space:nowrap; } .ds-codigo { margin-top:4px; display:flex; gap:12px; font-size:2.25rem; font-weight:700; } .ds-copiar { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:10px; border:1px solid var(--cor-borda, #d6d7d0); background:#fff; font-size:12px; font-weight:500; color:var(--cor-texto-2, #4a4b45); } .ds-meta { margin:16px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:12px; } .ds-meta dt { color:var(--cor-texto-2, #4a4b45); } .ds-meta dd { margin:2px 0 0; color:var(--cor-texto-2, #4a4b45); } .ds-meta dd .ds-dado { font-size:1rem; font-weight:600; color:var(--cor-texto, #131311); } .ds-dir { text-align:right; } .ds-cobrado { font-size:14px; font-weight:600; color:var(--cor-destaque, #0f7a52) !important; } .ds-tempo { list-style:none; margin:20px 0 0; padding:16px 0 0; border-top:1px solid var(--cor-borda, #d6d7d0); display:grid; gap:8px; font-size:13px; } .ds-tempo li { display:flex; align-items:center; gap:12px; } .ds-tempo i { width:8px; height:8px; border-radius:9999px; background:var(--cor-acento, #0f7a52); flex-shrink:0; } .ds-tempo span { flex:1; font-weight:500; } .ds-tempo b { font-weight:400; font-size:11px; color:var(--cor-texto-2, #4a4b45); }"
     },
     {
       "name": "Linha de fatos",
       "kind": "custom",
       "refersTo": "faixa-fatos",
-      "description": "As regras do produto como impressão miúda sob o cartão: uma linha de texto de 13px, valor em mono negrito seguido do rótulo; sem fundo e sem borda.",
-      "html": "<dl class=\"ds-fatos\"><div><dd>R$ 0</dd><dt>cobrado quando o código não chega</dt></div><div><dd>3</dd><dt>níveis de garantia, pedido a pedido</dt></div></dl>",
-      "css": ".ds-fatos { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0; padding:20px 48px; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-size:13px; color:var(--cor-texto-2, #4a4b45); } .ds-fatos div { display:flex; align-items:baseline; gap:6px; } .ds-fatos dd { margin:0; font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; font-weight:700; color:var(--cor-texto, #131311); }"
-    },
-    {
-      "name": "Raspadinha",
-      "kind": "custom",
-      "refersTo": "raspadinha",
-      "description": "Componente assinatura: a prata lisa guarda a janela e se recolhe por recorte para revelar o código.",
-      "html": "<div class=\"ds-raspa\" tabindex=\"0\"><p class=\"ds-raspa-codigo\"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span></p><div class=\"ds-raspa-prata\"><span>Janela do código</span><span class=\"ds-raspa-relogio\">19:42</span></div></div>",
-      "css": ".ds-raspa { position:relative; height:80px; max-width:420px; overflow:hidden; border-radius:14px; background:#fff; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; color:var(--cor-texto, #131311); } .ds-raspa-codigo { margin:0; height:100%; display:flex; align-items:center; justify-content:center; gap:16px; font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; font-size:2.25rem; font-weight:700; } .ds-raspa-prata { position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; padding:0 20px; background:var(--cor-raspadinha, #c4c7cb); font-size:14px; font-weight:700; clip-path:inset(0 0 0 0); transition: clip-path .7s cubic-bezier(0.16, 1, 0.3, 1); } .ds-raspa-relogio { font-family:ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; font-size:1.5rem; } .ds-raspa:hover .ds-raspa-prata, .ds-raspa:focus-visible .ds-raspa-prata { clip-path:inset(0 0 0 100%); } .ds-raspa:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; }"
+      "description": "As regras do produto como impressão miúda sob o cartão: valor em mono negrito, rótulo em texto secundário, sem fundo.",
+      "html": "<dl class=\"ds-fatos\"><div><dd>R$ 0</dd><dt>cobrado quando o código não chega</dt></div><div><dd>20 min</dd><dt>de janela para o SMS chegar</dt></div></dl>",
+      "css": ".ds-fatos { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0; padding:20px 0; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; font-size:13px; color:var(--cor-texto-2, #4a4b45); } .ds-fatos div { display:flex; gap:6px; align-items:baseline; } .ds-fatos dd { margin:0; font-family:ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric:tabular-nums; font-weight:700; color:var(--cor-texto, #131311); }"
     },
     {
       "name": "Acordeão de perguntas",
       "kind": "custom",
       "refersTo": "perguntas",
-      "description": "details nativo em caixa branca de canto 14px; o mais gira 45° e se preenche em plástico ao abrir.",
+      "description": "details nativo em caixa branca de canto 14px; o mais gira 45° e se preenche em verde ao abrir.",
       "html": "<div class=\"ds-perguntas\"><details class=\"ds-pergunta\" open><summary>E se o código não chegar?<span class=\"ds-mais\" aria-hidden=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></span></summary><p>A reserva volta para a carteira.</p></details><details class=\"ds-pergunta\"><summary>Preciso de chip físico?<span class=\"ds-mais\" aria-hidden=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></span></summary><p>Não.</p></details></div>",
-      "css": ".ds-perguntas { max-width:560px; overflow:hidden; border-radius:14px; border:1px solid #13131126; background:#fff; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; color:var(--cor-texto, #131311); } .ds-pergunta { padding:0 28px; } .ds-pergunta + .ds-pergunta { border-top:1px solid var(--cor-borda, #d6d7d0); } .ds-pergunta summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:24px 0; font-size:16px; font-weight:600; transition: color .2s; } .ds-pergunta summary::-webkit-details-marker { display:none; } .ds-pergunta summary:hover { color:var(--cor-destaque-forte, #8f2d08); } .ds-pergunta summary:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; } .ds-mais { display:inline-flex; width:28px; height:28px; flex-shrink:0; align-items:center; justify-content:center; border-radius:9999px; border:1px solid var(--cor-borda, #d6d7d0); color:var(--cor-texto-2, #4a4b45); transition: rotate .3s cubic-bezier(0.16, 1, 0.3, 1), background-color .3s cubic-bezier(0.16, 1, 0.3, 1), border-color .3s cubic-bezier(0.16, 1, 0.3, 1), color .3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pergunta[open] .ds-mais { rotate:45deg; background:var(--cor-plastico, #ff5b1f); border-color:var(--cor-plastico, #ff5b1f); color:var(--cor-texto, #131311); } .ds-pergunta p { margin:-4px 0 0; padding-bottom:24px; max-width:42rem; font-size:15px; line-height:1.625; color:var(--cor-texto-2, #4a4b45); }"
+      "css": ".ds-perguntas { max-width:560px; overflow:hidden; border-radius:14px; border:1px solid #13131126; background:#fff; font-family:'Archivo Variable', Archivo, ui-sans-serif, system-ui, sans-serif; color:var(--cor-texto, #131311); } .ds-pergunta { padding:0 28px; } .ds-pergunta + .ds-pergunta { border-top:1px solid var(--cor-borda, #d6d7d0); } .ds-pergunta summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:24px 0; font-size:16px; font-weight:600; transition: color .2s; } .ds-pergunta summary::-webkit-details-marker { display:none; } .ds-pergunta summary:hover { color:var(--cor-destaque-forte, #0b5a3c); } .ds-pergunta summary:focus-visible { outline:2px solid var(--cor-texto, #131311); outline-offset:3px; } .ds-mais { display:inline-flex; width:28px; height:28px; flex-shrink:0; align-items:center; justify-content:center; border-radius:9999px; border:1px solid var(--cor-borda, #d6d7d0); color:var(--cor-texto-2, #4a4b45); transition: rotate .3s cubic-bezier(0.16, 1, 0.3, 1), background-color .3s cubic-bezier(0.16, 1, 0.3, 1), border-color .3s cubic-bezier(0.16, 1, 0.3, 1), color .3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pergunta[open] .ds-mais { rotate:45deg; background:var(--cor-acento, #0f7a52); border-color:var(--cor-acento, #0f7a52); color:#fff; } .ds-pergunta p { margin:-4px 0 0; padding-bottom:24px; max-width:42rem; font-size:15px; line-height:1.625; color:var(--cor-texto-2, #4a4b45); }"
     }
   ],
   "narrative": {
     "northStar": "O Cartão do Chip",
-    "overview": "O site é o cartão de plástico de onde se destaca um chip de operadora. Regiões inteiras da página (o topo da Início, o topo das páginas internas, o cartão do nível Gold, o quadro das regras de cobrança e a chamada final) são blocos de plástico laranja-sinal com o canto superior direito chanfrado como um SIM e os outros três cantos de cartão, impressos em tinta preta. O resto é o chão branco frio de impressão, onde o conteúdo explicativo respira. O número se destaca do plástico, o código aparece numa raspadinha prateada, e o metal dos contatos do chip (ouro, prata, bronze) marca os níveis Gold, Silver e Bronze. A estrutura do dinheiro (reserva, código, cobrança) é o único ornamento: toda tela mostra o caminho, não só o selo.\n\nA densidade é de impressão comercial: poucos blocos grandes, tipografia larga e pesada, muito chão entre eles. Uma cor de plástico e o preto fazem todo o trabalho; não existe cinza decorativo nem segunda cor de marca. O plástico é chapado: não tem sombra, e a matéria se lê pela massa de cor e pelo chanfro. Logo abaixo do cartão da Início, as regras do produto aparecem como a impressão miúda do verso: uma linha discreta de texto pequeno, não uma faixa. Dados (números de telefone, códigos, preços, horários, ICCID) vão em mono com algarismos tabulares, como a microimpressão de um cartão. O movimento é quieto: a demo do topo já abre no quadro final, o chip \"estala\" ao se assentar, a prata da raspadinha se limpa para revelar o código, o plástico se abre da esquerda já no recorte do chip, e o resto só sobe 12px e aparece ao rolar.\n\nEste mundo substituiu o visual SaaS verde anterior em 03/12/2026. Ele recusa o hero dividido com celular mockup, a fileira de cartões iguais, o degradê, o brilho, a grade de fundo e o sobretítulo.",
+    "overview": "O site é o cartão de onde se destaca um chip, agora impresso na tinta e no verde do app do produto. Regiões inteiras da página (o topo da Início, o topo das páginas internas, o cartão do nível Gold, o quadro das regras de cobrança e a chamada final) são blocos em tinta escura com o canto superior direito chanfrado como um SIM e os outros três cantos de cartão. Dentro deles, os tokens de texto, borda e destaque se invertem, e o texto vira branco. O resto é o chão claro de impressão, onde o conteúdo explicativo respira. O verde do app marca a ação e a confirmação: o botão principal, os checks, os marcadores, o selo do Gold. O metal dos contatos do chip (ouro, prata, bronze) marca os níveis. A estrutura do dinheiro (reservado, código, cobrado) é o único ornamento: toda tela mostra o caminho, não só o selo.\n\nA densidade é de impressão comercial: poucos blocos grandes, tipografia larga e pesada, muito chão entre eles. Tinta, chão e um verde fazem todo o trabalho; não existe cinza decorativo nem segunda cor de marca. Os blocos escuros são chapados: não têm sombra, e a matéria se lê pela massa de tinta e pelo chanfro. No topo da Início, o cartão escuro mostra à direita a tela de detalhe do pedido do app, numa moldura de navegador clara, a mesma tela que o cliente vai ver depois de criar a conta. Logo abaixo do cartão, as regras do produto aparecem como a impressão miúda do verso: uma linha discreta de texto pequeno, não uma faixa. Dados (telefones, códigos, preços, horários) vão em mono com algarismos tabulares. O movimento é quieto: a demo do topo já abre no quadro final, os estados do pedido trocam por opacidade, o bloco escuro se abre da esquerda já no recorte do chip, e o resto só sobe 12px e aparece ao rolar.\n\nA paleta foi revista em 03/12/2026 para combinar com o app: o plástico laranja, a tinta de plástico, a raspadinha prateada e o ICCID saíram do site. O mundo recusa o hero dividido com celular mockup, a fileira de cartões iguais, o degradê, o brilho, a grade de fundo e o sobretítulo.",
     "keyCharacteristics": [
-      "Plástico laranja (#ff5b1f) em blocos inteiros com cantos de cartão (28px) e o recorte do chip no canto superior direito, sem sombra.",
-      "Tinta preta (#131311) em todo texto, inclusive sobre o laranja; o texto secundário sobre o plástico é a tinta-plástico (#3d1606).",
+      "Blocos grandes em tinta (#131311) com a classe de inversão, cantos de cartão (28px) e o recorte do chip no canto superior direito, sem sombra.",
+      "Verde do app (#0f7a52) só como ação, check, marcador e selo; sobre a tinta, o verde claro (#3ecf8e).",
       "Archivo Variable em três larguras: display a 125%, títulos a 112%, corpo a 100%.",
       "Contatos de chip em SVG, com o metal marcando o nível.",
-      "Raspadinha prateada lisa que se limpa por recorte (clip-path) para revelar o código.",
-      "Dados em mono tabular; microtexto ICCID impresso no cartão; fatos do produto em linha miúda sob o cartão."
+      "A tela de detalhe do pedido do app, numa moldura de navegador clara, como demo do topo.",
+      "Dados em mono tabular; fatos do produto em linha miúda sob o cartão."
     ],
     "rules": [
       {
-        "name": "The Tinta Sobre Laranja Rule",
-        "body": "Todo texto sobre o plástico é tinta preta (#131311) ou tinta-plástico (#3d1606). Nunca branco sobre laranja, nunca laranja sobre laranja.",
+        "name": "The Inversão por Bloco Rule",
+        "body": "Um bloco escuro é `bg-noite` com a classe `.escuro`, e tudo dentro dele usa os tokens de texto, borda e destaque, nunca branco escrito à mão. Para pôr uma superfície clara dentro dele, use `.claro`. Os terminais são a exceção: fundo `noite` sem inversão, com branco, borda forte e verde claro explícitos.",
         "section": "colors"
       },
       {
-        "name": "The Plástico Inteiro Rule",
-        "body": "O laranja aparece como matéria (um bloco inteiro com cantos de cartão e recorte do chip) ou como marca pequena de valor e estado. Não existe filete laranja nem borda laranja de cartão, e o plástico diluído fica restrito à coluna Gold da tabela comparativa.",
+        "name": "The Verde É Ação Rule",
+        "body": "O verde marca ação, confirmação e estado concluído. Sobre o chão, verde #0f7a52 com texto branco (5,35:1); sobre a tinta, verde claro #3ecf8e (9,3:1). Nunca o verde #0f7a52 como texto sobre a tinta, nunca o verde claro sobre o chão.",
         "section": "colors"
       },
       {
         "name": "The Metal É Nível Rule",
-        "body": "Ouro, prata e bronze só marcam os níveis Gold, Silver e Bronze (e o ouro do símbolo da marca e do chip das páginas internas). Não servem de cor de destaque, ícone ou fundo.",
+        "body": "Ouro, prata e bronze só marcam os níveis Gold, Silver e Bronze e os contatos do chip desenhado (símbolo da marca, chamada final, topo das páginas internas). Não servem de cor de destaque, ícone ou fundo.",
         "section": "colors"
       },
       {
@@ -675,17 +798,17 @@
       },
       {
         "name": "The Dado É Mono Rule",
-        "body": "Telefone, código, horário, ICCID e valores de regra vão em mono tabular. Texto corrido e rótulos nunca vão em mono.",
+        "body": "Telefone, código, horário, CNPJ e valores de regra vão em mono tabular. Texto corrido e rótulos nunca vão em mono.",
         "section": "typography"
       },
       {
         "name": "The Título Fala Sozinho Rule",
-        "body": "Não existe sobretítulo em lugar nenhum do site: nenhum texto pequeno acima de h1 ou h2. O campo `sobretitulo` pode existir no conteúdo, mas o cabeçalho de seção não o exibe.",
+        "body": "Não existe sobretítulo nas seções: nenhum texto pequeno acima de h2. O campo `sobretitulo` pode existir no conteúdo, mas o cabeçalho de seção não o exibe.",
         "section": "typography"
       },
       {
-        "name": "The Plástico Chapado Rule",
-        "body": "Bloco de plástico não tem sombra. Se um bloco laranja precisa se destacar, ele se destaca pelo tamanho e pelo chanfro, não por luz.",
+        "name": "The Bloco Chapado Rule",
+        "body": "Bloco escuro não tem sombra. Se ele precisa se destacar, destaca-se pelo tamanho e pelo chanfro, não por luz.",
         "section": "elevation"
       },
       {
@@ -699,38 +822,42 @@
         "section": "shapes"
       },
       {
-        "name": "The Chanfro É do Plástico Rule",
-        "body": "O recorte do chip só corta blocos de plástico (e os desenhos de chip em SVG). Não chanfrar cartões brancos, botões, imagens, mockups ou terminais.",
+        "name": "The Chanfro É do Bloco Rule",
+        "body": "O recorte do chip só corta os blocos escuros (e os desenhos de chip em SVG). Não chanfrar cartões brancos, botões, imagens, a janela do app, mockups ou terminais.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do cobrir regiões inteiras com o plástico (#ff5b1f), com cantos de 28px e o recorte do chip no canto superior direito, sem sombra, e imprimir tudo sobre ele em tinta (#131311) ou tinta-plástico (#3d1606).",
-      "Do deixar o conteúdo do alto de um bloco de plástico afastado do chanfro (2,75rem no celular, 4rem a partir de 640px).",
-      "Do usar o botão em tinta como ação principal em qualquer chão, com hover em #8f2d08 e subida de 1px.",
-      "Do escrever títulos na Archivo larga: display a 125% e peso 800, títulos de seção a 112% e peso 750, corpo a 100%.",
-      "Do pôr telefones, códigos, horários, ICCID e valores de regra em mono tabular.",
-      "Do marcar o nível pelo metal do chip (ouro, prata, bronze) com o componente de chip em SVG.",
-      "Do mostrar o caminho do dinheiro (reservado, código, cobrado) em todo estado, não só um selo de sucesso.",
-      "Do aplicar estilos só por classes; estados e atrasos vêm de mapas de classes inteiras, porque a CSP bloqueia o atributo `style`.",
-      "Do respeitar a redução de movimento: animações e transições caem para 0,01ms, as transições de página somem, o revelar não roda e o demo fica no quadro final.",
-      "Do usar a curva de saída `cubic-bezier(0.16, 1, 0.3, 1)` em toda transição de entrada e de estado."
+      "**Do** cobrir regiões inteiras com a tinta (`bg-noite` com `.escuro`), com cantos de 28px e o recorte do chip no canto superior direito, sem sombra, e usar dentro dele só os tokens de texto, borda e destaque.",
+      "**Do** usar `.claro` para repor os tokens do chão claro numa superfície clara dentro de um bloco escuro.",
+      "**Do** deixar o conteúdo do alto de um bloco escuro afastado do chanfro (2,75rem no celular, 4rem a partir de 640px).",
+      "**Do** usar o botão verde (#0f7a52, texto branco, 5,35:1) como ação principal em qualquer chão, com hover em #0b6544 e subida de 1px.",
+      "**Do** usar o verde claro (#3ecf8e, 9,3:1) para texto e marcadores verdes sobre a tinta.",
+      "**Do** escrever títulos na Archivo larga: display a 125% e peso 800, títulos de seção a 112% e peso 750, corpo a 100%.",
+      "**Do** pôr telefones, códigos, horários, CNPJ e valores de regra em mono tabular.",
+      "**Do** marcar o nível pelo metal do chip (ouro, prata, bronze) com o componente de chip em SVG.",
+      "**Do** mostrar o caminho do dinheiro (reservado, código, cobrado) em todo estado, não só um selo de sucesso.",
+      "**Do** aplicar estilos só por classes; estados e atrasos vêm de mapas de classes inteiras, porque a CSP bloqueia o atributo `style`.",
+      "**Do** respeitar a redução de movimento: animações e transições caem para 0,01ms, as transições de página somem, o revelar não roda e o demo fica no quadro final.",
+      "**Do** usar a curva de saída `cubic-bezier(0.16, 1, 0.3, 1)` em toda transição de entrada e de estado."
     ],
     "donts": [
-      "Don't usar texto em degradê nem fundo em degradê.",
-      "Don't pôr sobretítulo (eyebrow, kicker) acima de títulos; o título fala sozinho.",
-      "Don't usar grade, pontilhado ou padrão como fundo.",
-      "Don't usar brilho, halo ou sombra colorida que acende (glow), nem sombra com lábio duro.",
-      "Don't pôr sombra em bloco de plástico.",
-      "Don't chanfrar cartões brancos, botões, imagens, mockups ou terminais.",
-      "Don't usar desfoque no revelar ao rolar.",
-      "Don't usar Inter nem qualquer outra família de display; a Archivo Variable é a única família de texto.",
-      "Don't usar atributo `style` inline em nenhum elemento.",
-      "Don't pôr texto branco sobre o plástico laranja, nem usar o plástico como cor de texto sobre o chão (use o tijolo #b23a0e).",
-      "Don't usar ouro, prata ou bronze fora da marcação de nível e do símbolo da marca.",
-      "Don't montar o topo como hero dividido com celular mockup, nem fileiras de cartões iguais.",
-      "Don't transformar os fatos do produto numa faixa escura ou em números gigantes.",
-      "Don't usar cinza decorativo, uma segunda cor de marca ou as cores herdadas de alerta, perigo e info nas seções do site."
+      "**Don't** usar texto em degradê nem fundo em degradê.",
+      "**Don't** pôr sobretítulo (eyebrow, kicker) acima de títulos de seção; o título fala sozinho.",
+      "**Don't** usar grade, pontilhado ou padrão como fundo.",
+      "**Don't** usar brilho, halo ou sombra colorida que acende (glow), nem sombra com lábio duro.",
+      "**Don't** pôr sombra em bloco escuro.",
+      "**Don't** chanfrar cartões brancos, botões, imagens, a janela do app, mockups ou terminais.",
+      "**Don't** usar desfoque no revelar ao rolar.",
+      "**Don't** usar Inter nem qualquer outra família de display; a Archivo Variable é a única família de texto.",
+      "**Don't** usar atributo `style` inline em nenhum elemento.",
+      "**Don't** escrever branco à mão dentro de um bloco escuro com inversão; use os tokens.",
+      "**Don't** usar o verde #0f7a52 como texto sobre a tinta, nem o verde claro #3ecf8e sobre o chão.",
+      "**Don't** usar ouro, prata ou bronze fora da marcação de nível e dos contatos do chip desenhado.",
+      "**Don't** montar o topo como hero dividido com celular mockup, nem fileiras de cartões iguais.",
+      "**Don't** transformar os fatos do produto numa faixa escura ou em números gigantes.",
+      "**Don't** usar cinza decorativo, uma segunda cor de marca ou as cores herdadas de alerta, perigo e info nas seções do site.",
+      "**Don't** trazer de volta o plástico laranja, a raspadinha prateada ou o ICCID."
     ]
   }
 }

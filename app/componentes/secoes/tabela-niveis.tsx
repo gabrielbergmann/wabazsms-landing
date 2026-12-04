@@ -5,13 +5,13 @@ import { conteudoNiveis, dadosNiveis, type CelulaComparacao } from '~/conteudo/n
 
 const { tabela } = conteudoNiveis;
 const classeCelula = 'px-2.5 py-3 align-top sm:px-6 sm:py-4 sm:align-middle';
-const classeColunaGold = 'bg-plastico/15';
+const classeColunaGold = 'bg-destaque-suave';
 
 function Celula({ valor }: { valor: CelulaComparacao }) {
   if (typeof valor === 'string') return <span className="font-medium text-texto">{valor}</span>;
   return valor ? (
     <span className="inline-flex items-center gap-1.5 text-destaque">
-      <span className="inline-flex size-5 items-center justify-center rounded-full bg-plastico text-texto">
+      <span className="inline-flex size-5 items-center justify-center rounded-full bg-acento text-branco">
         <Check aria-hidden="true" className="size-3" strokeWidth={3} />
       </span>
       <span className="sr-only">{tabela.sim}</span>

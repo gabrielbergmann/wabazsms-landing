@@ -49,8 +49,8 @@ export function Carteira({ sobretitulo, titulo, texto, itens, mockup }: Propried
                   {mockup.disponivel}
                 </p>
               </div>
-              <div className="rounded-cartao bg-plastico p-4">
-                <p className="text-xs text-tinta-plastico">{mockup.rotuloReservado}</p>
+              <div className="rounded-cartao border border-destaque-borda bg-destaque-suave p-4">
+                <p className="text-xs text-destaque-forte">{mockup.rotuloReservado}</p>
                 <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
                   {mockup.reservado}
                 </p>

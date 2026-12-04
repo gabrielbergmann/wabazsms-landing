@@ -16,7 +16,7 @@ const metalNivel = { bronze: 'bronze', silver: 'prata', gold: 'ouro' } as const;
 
 /**
  * Bronze, Silver e Gold como três cartões de chip: o metal do contato marca o nível e o
- * nível com selo é o cartão em plástico laranja (RF09).
+ * nível com selo é o cartão escuro com o recorte do chip (RF09).
  */
 export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Propriedades) {
   return (
@@ -30,14 +30,14 @@ export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Prop
                 aria-labelledby={`nivel-${nivel.id}`}
                 className={`relative flex h-full flex-col rounded-bloco p-7 transition-[translate,box-shadow] duration-300 ease-saida motion-safe:hover:-translate-y-1 sm:p-8 ${
                   destaque
-                    ? 'recorte-chip bg-plastico'
+                    ? 'escuro recorte-chip bg-noite'
                     : 'border-2 border-texto/10 bg-superficie shadow-cartao hover:shadow-elevada'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <ChipSim metal={metalNivel[nivel.id]} className="w-16" />
                   {destaque ? (
-                    <p className="rounded-full bg-texto px-3 py-1 text-xs font-bold text-branco sm:mr-4">
+                    <p className="rounded-full bg-acento px-3 py-1 text-xs font-bold text-branco sm:mr-4">
                       {nivel.selo}
                     </p>
                   ) : null}
@@ -48,9 +48,7 @@ export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Prop
                 >
                   {nivel.nome}
                 </h3>
-                <p
-                  className={`mt-1 text-[15px] ${destaque ? 'text-tinta-plastico' : 'text-texto-2'}`}
-                >
+                <p className={`mt-1 text-[15px] ${destaque ? 'text-texto-2' : 'text-texto-2'}`}>
                   {nivel.frase}
                 </p>
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
@@ -58,7 +56,7 @@ export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Prop
                     {nivel.preco}
                   </span>
                   <span
-                    className={`text-sm whitespace-nowrap ${destaque ? 'text-tinta-plastico' : 'text-texto-2'}`}
+                    className={`text-sm whitespace-nowrap ${destaque ? 'text-texto-2' : 'text-texto-2'}`}
                   >
                     {rotuloPreco}
                   </span>
@@ -80,7 +78,7 @@ export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Prop
                     </li>
                   ))}
                 </ul>
-                <p className={`mt-6 text-sm ${destaque ? 'text-tinta-plastico' : 'text-texto-2'}`}>
+                <p className={`mt-6 text-sm ${destaque ? 'text-texto-2' : 'text-texto-2'}`}>
                   {nivel.paraQuem}
                 </p>
                 <ChamadaCriarConta

@@ -29,7 +29,7 @@ function MiniaturaPasso({ id, miniaturas }: { id: IdPasso; miniaturas: Miniatura
         <span>
           <span className="block text-[11px] text-texto-2">{miniaturas.pix.rotulo}</span>
           <span className="block font-mono text-lg font-semibold">{miniaturas.pix.valor}</span>
-          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-plastico px-2 py-0.5 text-[11px] font-semibold text-texto">
+          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-destaque-suave px-2 py-0.5 text-[11px] font-semibold text-destaque-forte">
             <Check className="size-3" strokeWidth={3} />
             {miniaturas.pix.status}
           </span>
@@ -80,7 +80,7 @@ function MiniaturaPasso({ id, miniaturas }: { id: IdPasso; miniaturas: Miniatura
           </span>
         ))}
       </span>
-      <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-plastico px-2 py-0.5 text-[11px] font-semibold text-texto">
+      <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-destaque-suave px-2 py-0.5 text-[11px] font-semibold text-destaque-forte">
         <Check className="size-3" strokeWidth={3} />
         {miniaturas.codigo.status}
       </span>
@@ -108,7 +108,7 @@ export function Passos({ sobretitulo, titulo, subtitulo, passos, miniaturas }: P
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {passos.map((passo, indice) => (
             <li key={passo.id} data-revelar="" className={`relative ${atrasoRevelar(indice)}`}>
-              <span className="relative z-10 mx-auto mb-6 hidden size-10 items-center justify-center rounded-full bg-texto font-mono text-sm font-semibold text-plastico lg:flex">
+              <span className="relative z-10 mx-auto mb-6 hidden size-10 items-center justify-center rounded-full bg-texto font-mono text-sm font-semibold text-acento-claro lg:flex">
                 {String(indice + 1).padStart(2, '0')}
               </span>
               <div className="h-full">

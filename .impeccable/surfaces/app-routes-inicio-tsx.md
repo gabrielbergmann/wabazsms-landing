@@ -17,12 +17,13 @@ promessas marcadas em CONTEUDO-A-REVISAR.md.
 THESIS: O site é o cartão do chip. O número se destaca do plástico e o código aparece na
 raspadinha. Recusa o hero dividido com celular mockup e a fileira de cartões iguais.
 
-OWN-WORLD: Plástico laranja-sinal (#FF5B1F) cobre regiões inteiras (hero, garantia, chamada final);
-impressão branca fria (#F3F4F1) é o chão; tinta preta (#131311) em todo texto, inclusive sobre o
-laranja. Contatos de chip em ouro, prata e bronze marcam Gold, Silver e Bronze. Recorte do chip
-com canto chanfrado é a forma recorrente; raspadinha prateada lisa; microtexto ICCID em mono.
-Display em grotesca expandida pesada (Archivo largo), corpo em Archivo normal. Sem degradê, sem
-brilho, sem grade, sem sobretítulo.
+OWN-WORLD (revisto em 03/12/2026 para combinar com o app): blocos de tinta escura (#131311) com
+o recorte do chip cobrem regiões inteiras (hero, Gold, regras, chamada final), com texto branco;
+impressão branca fria (#F3F4F1) é o chão; o verde do app (#0F7A52) só como destaque (botões,
+marcadores, Gold), e #3ECF8E para verde sobre a tinta. No hero, a tela de pedido do app em janela
+clara, no lugar de ilustração. Contatos de chip em ouro, prata e bronze marcam Gold, Silver e
+Bronze. Display em grotesca expandida pesada (Archivo largo), corpo em Archivo normal. Sem
+laranja, sem degradê, sem brilho, sem grade, sem sobretítulo.
 
 STORY: O visitante entende em uma tela que compra um número, vê o código aparecer na raspadinha e
 só paga se ele chegar; confia porque a reserva, a cobrança e a devolução estão à mostra; clica em

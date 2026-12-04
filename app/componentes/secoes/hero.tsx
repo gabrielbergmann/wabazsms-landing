@@ -8,8 +8,8 @@ import { DemoPedido } from './demo-pedido';
 type Propriedades = typeof conteudoInicio.hero;
 
 /**
- * Primeira dobra: a página é um cartão de chip em plástico laranja. A oferta e a ação estão
- * impressas no cartão; à direita, o chip com o número e a raspadinha do código (DESIGN.md).
+ * Primeira dobra: um bloco escuro com o recorte do chip. À esquerda, a oferta e a ação; à
+ * direita, a tela de pedido do app com o número e o código (DESIGN.md).
  */
 export function Hero({
   assinatura,
@@ -21,13 +21,12 @@ export function Hero({
 }: Propriedades) {
   return (
     <section aria-labelledby="titulo-hero" className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="recorte-chip relative mx-auto max-w-7xl overflow-hidden rounded-bloco bg-plastico">
+      <div className="escuro recorte-chip relative mx-auto max-w-7xl overflow-hidden rounded-bloco bg-noite">
         <p
           aria-hidden="true"
-          className="dado flex justify-between gap-6 px-6 pt-5 pr-16 text-[11px] tracking-[0.08em] text-tinta-plastico sm:px-12 sm:pt-7 sm:pr-24"
+          className="dado px-6 pt-5 pr-16 text-[11px] tracking-[0.08em] text-texto-2 sm:px-12 sm:pt-7 sm:pr-24"
         >
-          <span>8955 1100 2048 3184 62F</span>
-          <span className="hidden sm:inline">{assinatura}</span>
+          {assinatura}
         </p>
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 pt-10 pb-12 sm:px-12 sm:pt-14 sm:pb-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pt-12 lg:pb-16">
           <div>
@@ -37,7 +36,7 @@ export function Hero({
             >
               {titulo} <span className="block">{destaque}</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-tinta-plastico sm:text-xl">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-texto-2 sm:text-xl">
               {subtitulo}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">

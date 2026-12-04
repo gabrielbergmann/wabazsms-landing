@@ -8,7 +8,7 @@ import { MarcaLogo } from '~/componentes/ui/marca-logo';
 
 const classeLinkNavegacao = ({ isActive }: { isActive: boolean }) =>
   isActive
-    ? 'rounded-padrao px-3 py-1.5 text-sm font-semibold text-texto underline decoration-plastico decoration-2 underline-offset-[6px]'
+    ? 'rounded-padrao px-3 py-1.5 text-sm font-semibold text-texto underline decoration-acento decoration-2 underline-offset-[6px]'
     : 'rounded-padrao px-3 py-1.5 text-sm font-semibold text-texto-2 transition-colors hover:text-texto';
 
 const classeLinkMovel = ({ isActive }: { isActive: boolean }) =>
