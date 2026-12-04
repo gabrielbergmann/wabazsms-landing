@@ -1,0 +1,65 @@
+/* Mundo visual "Cartão do chip" (redesign de 03/12/2026, PRODUCT.md e DESIGN.md).
+   Os nomes seguem os do app para os componentes continuarem legíveis, mas os valores são do
+   site: chão branco de impressão de cartão, tinta preta e acento laranja-tijolo para texto.
+   O app mantém os tokens dele; mudar aqui não muda lá. */
+:root {
+  --cor-fundo: #f3f4f1;
+  --cor-superficie: #fff;
+  --cor-superficie-2: #ebece7;
+  --cor-superficie-3: #e1e2dc;
+  --cor-borda: #d6d7d0;
+  --cor-borda-forte: #b9bab2;
+  --cor-texto: #131311;
+  --cor-texto-2: #4a4b45;
+  --cor-texto-3: #64655e;
+  --cor-destaque: #b23a0e;
+  --cor-destaque-hover: #8f2d08;
+  --cor-destaque-suave: #ffe6da;
+  --cor-perigo: #c0392f;
+  --cor-perigo-suave: #fceeed;
+  --cor-alerta: #8a5700;
+  --cor-alerta-suave: #fdf3e0;
+  --cor-info: #2a56c6;
+  --cor-info-suave: #ecf1fc;
+  --raio: 10px;
+  --raio-lg: 14px;
+  --raio-modal: 16px;
+  --sombra-pop: 0 10px 24px -8px #1313113d, 0 0 0 1px #13131114;
+  --altura-botao: 38px;
+  --altura-botao-lg: 46px;
+  --fonte-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+
+/* Material do cartão: só o site usa. */
+:root {
+  /* Plástico laranja-sinal: cobre regiões inteiras; texto sobre ele é sempre tinta preta. */
+  --cor-plastico: #ff5b1f;
+  --cor-plastico-sombra: #e04a12;
+  /* Texto secundário sobre o plástico (5,1:1). */
+  --cor-tinta-plastico: #3d1606;
+  /* Contatos do chip: marcam os níveis. */
+  --cor-ouro: #c8a04a;
+  --cor-ouro-escuro: #8c6a1f;
+  --cor-prata: #a9adb2;
+  --cor-prata-escuro: #6c7076;
+  --cor-bronze: #b0703f;
+  --cor-bronze-escuro: #7a4520;
+  /* Raspadinha: prata lisa, sem listra. */
+  --cor-raspadinha: #c4c7cb;
+  --cor-destaque-forte: #8f2d08;
+  --cor-destaque-borda: #f3b79c;
+  --cor-noite: #131311;
+  --sombra-cartao: 0 8px 20px -12px #13131133;
+  --sombra-elevada: 0 30px 60px -28px #1313114d;
+  --sombra-plastico: 0 40px 80px -36px #8f2d0880;
+  --raio-bloco: 28px;
+  /* Chanfro do recorte do chip: sempre maior que o raio do bloco. */
+  --chanfro: 2.75rem;
+  --curva-saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --chanfro: 4rem;
+  }
+}

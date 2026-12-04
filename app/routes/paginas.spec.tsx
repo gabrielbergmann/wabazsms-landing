@@ -1,0 +1,199 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ComponentType } from 'react';
+import { createRoutesStub } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import LayoutSite from '~/componentes/layout/layout-site';
+import { conteudoGlobal } from '~/conteudo/global';
+import { perguntasResumo, todasPerguntas } from '~/conteudo/perguntas-frequentes';
+import PaginaComoFunciona from './como-funciona';
+import PaginaInicio from './inicio';
+import PaginaNaoEncontrada from './nao-encontrada';
+import PaginaNiveis from './niveis';
+import PaginaPerguntasFrequentes from './perguntas-frequentes';
+import PaginaPrivacidade from './privacidade';
+import PaginaQualquerOutra from './qualquer-outra';
+import PaginaTermos from './termos';
+
+const paginas: [string, ComponentType][] = [
+  ['/', PaginaInicio],
+  ['/como-funciona', PaginaComoFunciona],
+  ['/niveis', PaginaNiveis],
+  ['/perguntas-frequentes', PaginaPerguntasFrequentes],
+  ['/termos', PaginaTermos],
+  ['/privacidade', PaginaPrivacidade],
+  ['/404', PaginaNaoEncontrada],
+];
+
+function renderizarEm(caminho: string) {
+  const Stub = createRoutesStub([
+    {
+      Component: LayoutSite,
+      children: [
+        ...paginas.map(([path, Component]) => ({ path, Component })),
+        { path: '*', Component: PaginaQualquerOutra },
+      ],
+    },
+  ]);
+  return render(<Stub initialEntries={[caminho]} />);
+}
+
+const textoDaPagina = () => document.body.textContent;
+
+describe.each(paginas)('página %s', (caminho) => {
+  it('tem um único h1 e as chamadas para o app no cabeçalho', () => {
+    renderizarEm(caminho);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    const cabecalho = screen.getByRole('banner');
+    expect(within(cabecalho).getAllByRole('link', { name: 'Criar conta' })[0]).toHaveAttribute(
+      'href',
+      'https://app.sms.cronn.dev/cadastro',
+    );
+    expect(within(cabecalho).getAllByRole('link', { name: 'Entrar' })[0]).toHaveAttribute(
+      'href',
+      'https://app.sms.cronn.dev/login',
+    );
+  });
+});
+
+describe('conteúdo das páginas', () => {
+  it('Início abre com o código na tela e a regra de cobrança no h1, na ordem da revisão de copy', () => {
+    renderizarEm('/');
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Código na tela.');
+    expect(h1).toHaveTextContent('Só paga se chegar.');
+    const ids = [...document.querySelectorAll('main section[aria-labelledby]')].map((secao) =>
+      secao.getAttribute('aria-labelledby'),
+    );
+    expect(ids).toEqual([
+      'titulo-hero',
+      'titulo-fatos',
+      'titulo-jeito-antigo',
+      'titulo-passos',
+      'titulo-niveis',
+      'titulo-ativacao-waba',
+      'titulo-regras',
+      'titulo-perguntas',
+      'titulo-chamada-final',
+    ]);
+    const hero = document.querySelector('section[aria-labelledby="titulo-hero"]');
+    expect(
+      within(hero as HTMLElement).getByRole('link', { name: 'Comparar níveis' }),
+    ).toHaveAttribute('href', '/niveis');
+  });
+
+  it('Início mostra preços dos níveis, regras e perguntas de objeção, sem a landing', () => {
+    renderizarEm('/');
+    const texto = textoDaPagina().replace(/\s/g, ' ');
+    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).toContain(preco);
+    expect(texto).not.toContain('72 horas');
+    expect(texto).toContain(conteudoGlobal.avisoPreco);
+    expect(texto).toContain('Código entregue é venda concluída.');
+    expect(texto).toContain('não é devolvido em dinheiro');
+    for (const pergunta of perguntasResumo) expect(texto).toContain(pergunta.pergunta);
+    for (const nivel of ['Bronze', 'Silver', 'Gold']) {
+      expect(screen.getByRole('heading', { level: 3, name: nivel })).toBeInTheDocument();
+    }
+  });
+
+  it('Como funciona mostra a landing de verificação com prazos, preços e o aviso da Meta', () => {
+    renderizarEm('/como-funciona');
+    const texto = textoDaPagina().replace(/\s/g, ' ');
+    for (const preco of ['R$ 15,00', 'R$ 20,00', 'R$ 25,00']) expect(texto).toContain(preco);
+    for (const prazo of ['24 horas', '48 horas', '72 horas']) expect(texto).toContain(prazo);
+    expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
+  });
+
+  it('Níveis mostra preços, tentativas e a tabela de comparação', () => {
+    renderizarEm('/niveis');
+    const texto = textoDaPagina().replace(/\s/g, ' ');
+    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).toContain(preco);
+    expect(texto).toContain('Até 3 tentativas');
+    expect(
+      screen.getByRole('table', { name: 'Comparação dos níveis Bronze, Silver e Gold' }),
+    ).toBeInTheDocument();
+  });
+
+  it('cada "Criar conta" fora do cabeçalho aponta para o cadastro', () => {
+    renderizarEm('/como-funciona');
+    const links = screen.getAllByRole('link', { name: 'Criar conta' });
+    expect(links.length).toBeGreaterThan(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', 'https://app.sms.cronn.dev/cadastro');
+    }
+  });
+
+  it('Perguntas frequentes mostra todas as perguntas', () => {
+    renderizarEm('/perguntas-frequentes');
+    for (const item of todasPerguntas) expect(textoDaPagina()).toContain(item.pergunta);
+  });
+
+  it.each(['/termos', '/privacidade'])('%s é rascunho para revisão jurídica', (caminho) => {
+    renderizarEm(caminho);
+    expect(screen.getByRole('note')).toHaveTextContent('Rascunho para revisão jurídica');
+  });
+
+  it('Termos cobrem saldo sem devolução e código entregue como venda concluída', () => {
+    renderizarEm('/termos');
+    const texto = textoDaPagina();
+    expect(texto).toContain('O saldo não expira.');
+    expect(texto).toContain('O saldo não é devolvido em dinheiro.');
+    expect(texto).toContain('Código entregue é venda concluída');
+  });
+
+  it('Privacidade cobre a retenção do RNF-09', () => {
+    renderizarEm('/privacidade');
+    const texto = textoDaPagina();
+    expect(texto).toContain('30 dias após o recebimento');
+    expect(texto).toContain('Registros de acesso: 6 meses');
+    expect(texto).toContain('Registros financeiros: 5 anos');
+  });
+
+  it('caminho desconhecido mostra a página não encontrada com volta ao início', () => {
+    renderizarEm('/nao-existe');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Página não encontrada' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Voltar para o início' })).toHaveAttribute('href', '/');
+  });
+});
+
+describe('menu móvel', () => {
+  it('abre e fecha pelo botão e fecha ao navegar', async () => {
+    const usuario = userEvent.setup();
+    renderizarEm('/');
+    const botao = screen.getByRole('button', { name: 'Abrir menu' });
+    expect(botao).toHaveAttribute('aria-expanded', 'false');
+
+    await usuario.click(botao);
+    const fechar = screen.getByRole('button', { name: 'Fechar menu' });
+    expect(fechar).toHaveAttribute('aria-expanded', 'true');
+    const menu = document.getElementById(fechar.getAttribute('aria-controls') ?? '');
+    expect(menu).toBeVisible();
+
+    await usuario.click(
+      within(menu ?? document.body).getByRole('link', { name: 'Níveis e preços' }),
+    );
+    expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Três níveis.');
+  });
+
+  it('fecha com Esc', async () => {
+    const usuario = userEvent.setup();
+    renderizarEm('/');
+    await usuario.click(screen.getByRole('button', { name: 'Abrir menu' }));
+    expect(screen.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    await usuario.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+});

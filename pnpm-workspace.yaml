@@ -1,0 +1,2 @@
+# Repositório de pacote único: sem "packages". Configurações do pnpm 12 ficam aqui.
+engineStrict: true
