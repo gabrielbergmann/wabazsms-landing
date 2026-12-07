@@ -7,7 +7,6 @@ import type { Nivel } from '~/conteudo/niveis';
 
 interface Propriedades {
   niveis: readonly Nivel[];
-  rotuloPreco: string;
   aviso: string;
   localChamada: LocalCriarConta;
 }
@@ -18,10 +17,10 @@ const metalNivel = { bronze: 'bronze', silver: 'prata', gold: 'ouro' } as const;
  * Bronze, Silver e Gold como três cartões de chip: o metal do contato marca o nível e o
  * nível com selo é o cartão escuro com o recorte do chip (RF09).
  */
-export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Propriedades) {
+export function CartoesNiveis({ niveis, aviso, localChamada }: Propriedades) {
   return (
     <>
-      <ul className="mt-16 grid items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
+      <ul className="mt-16 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
         {niveis.map((nivel, indice) => {
           const destaque = nivel.selo !== undefined;
           return (
@@ -51,18 +50,8 @@ export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Prop
                 <p className={`mt-1 text-[15px] ${destaque ? 'text-texto-2' : 'text-texto-2'}`}>
                   {nivel.frase}
                 </p>
-                <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-5xl font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:115%]">
-                    {nivel.preco}
-                  </span>
-                  <span
-                    className={`text-sm whitespace-nowrap ${destaque ? 'text-texto-2' : 'text-texto-2'}`}
-                  >
-                    {rotuloPreco}
-                  </span>
-                </p>
                 <p
-                  className={`mt-5 border-y py-3 text-sm font-semibold ${destaque ? 'border-texto/25' : 'border-borda'}`}
+                  className={`mt-6 border-y py-3 text-sm font-semibold ${destaque ? 'border-texto/25' : 'border-borda'}`}
                 >
                   {nivel.resumo}
                 </p>

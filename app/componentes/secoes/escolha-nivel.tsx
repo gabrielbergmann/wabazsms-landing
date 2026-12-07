@@ -18,7 +18,7 @@ export function EscolhaNivel({ escolha, emTodos }: Propriedades) {
         sobretitulo={escolha.sobretitulo}
         titulo={escolha.titulo}
       />
-      <ul className="mt-14 grid gap-5 lg:grid-cols-3">
+      <ul className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {escolha.cenarios.map((cenario, indice) => (
           <li
             key={cenario.nivel}
@@ -35,7 +35,7 @@ export function EscolhaNivel({ escolha, emTodos }: Propriedades) {
       </ul>
       <div data-revelar="" className="mt-10 rounded-bloco border-2 border-texto p-7 sm:p-9">
         <h3 className="text-lg font-semibold">{emTodos.titulo}</h3>
-        <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
+        <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
           {emTodos.itens.map((item) => (
             <li key={item} className="flex gap-3 text-[15px]">
               <Check

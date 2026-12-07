@@ -89,7 +89,14 @@ function MiniaturaPasso({ id, miniaturas }: { id: IdPasso; miniaturas: Miniatura
 }
 
 /** Quatro passos do pedido, cada um com a miniatura da tela do app (RF08). */
-export function Passos({ sobretitulo, titulo, subtitulo, passos, miniaturas }: Propriedades) {
+export function Passos({
+  sobretitulo,
+  titulo,
+  subtitulo,
+  passos,
+  opcional,
+  miniaturas,
+}: Propriedades) {
   return (
     <Secao rotuloId="titulo-passos" id="como-funciona" fundo="superficie">
       <CabecalhoSecao
@@ -105,7 +112,7 @@ export function Passos({ sobretitulo, titulo, subtitulo, passos, miniaturas }: P
         >
           <span className="linha-progresso absolute inset-0 bg-texto" />
         </span>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {passos.map((passo, indice) => (
             <li key={passo.id} data-revelar="" className={`relative ${atrasoRevelar(indice)}`}>
               <span className="relative z-10 mx-auto mb-6 hidden size-10 items-center justify-center rounded-full bg-texto font-mono text-sm font-semibold text-acento-claro lg:flex">
@@ -129,6 +136,17 @@ export function Passos({ sobretitulo, titulo, subtitulo, passos, miniaturas }: P
             </li>
           ))}
         </ol>
+        <div
+          data-revelar=""
+          className="mt-8 rounded-cartao border-2 border-dashed border-borda-forte px-5 py-4 sm:px-6"
+        >
+          <h3 className="text-base font-extrabold tracking-[-0.02em] [font-stretch:112%]">
+            {opcional.titulo}
+          </h3>
+          <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-texto-2">
+            {opcional.texto}
+          </p>
+        </div>
       </div>
     </Secao>
   );

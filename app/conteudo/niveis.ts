@@ -1,17 +1,15 @@
-import { formatarDinheiro } from '~/utilitarios/dinheiro';
-import { conteudoGlobal } from './global';
-import { promessas } from './promessas';
+import { metaAprovada } from './estado-meta';
 import type { IdNivel, SeoPagina } from './tipos';
-import { janelaMinutos, precoNiveisCentavos, tentativasPorNivel } from './valores';
+import { janelaMinutos, tentativasPorNivel } from './valores';
 
-// Estratégias de roteamento do PRD (RF-ROT-03 a 05, ADR-008 do produto). Preço (DP-01) e
-// tentativas (DP-02) vêm de valores.ts, onde estão marcados para revisão (spec 002, ADR-002).
+// Estratégias de roteamento do PRD (RF-ROT-03 a 05, ADR-008 do produto). Copy V2.1: sem preço em
+// reais por nível (o valor vem do painel do Super Admin e aparece no app antes da compra).
+// Tentativas (DP-02) vêm de valores.ts, onde estão marcadas para revisão.
 export type { IdNivel } from './tipos';
 
 export interface Nivel {
   id: IdNivel;
   nome: string;
-  preco: string;
   frase: string;
   resumo: string;
   paraQuem: string;
@@ -28,19 +26,17 @@ export const dadosNiveis: readonly Nivel[] = [
   {
     id: 'bronze',
     nome: 'Bronze',
-    preco: formatarDinheiro(precoNiveisCentavos.bronze),
-    frase: 'O menor preço por número.',
-    resumo: 'Fornecedor disponível mais barato, uma tentativa.',
-    paraQuem: 'Volume, testes e contas que você pode refazer.',
+    frase: 'Fornecedor mais barato, uma tentativa.',
+    resumo: 'O fornecedor disponível mais barato.',
+    paraQuem: 'Testes, volume e contas que você pode refazer.',
     itens: ['Fornecedor disponível mais barato', tentativas('bronze')],
   },
   {
     id: 'silver',
     nome: 'Silver',
-    preco: formatarDinheiro(precoNiveisCentavos.silver),
-    frase: 'Preço baixo, com segunda chance.',
-    resumo: 'Se o fornecedor falhar, o sistema troca sozinho.',
-    paraQuem: 'O dia a dia de quem verifica números toda semana.',
+    frase: 'Mais barato, com segunda chance.',
+    resumo: 'Se o fornecedor falhar, o sistema troca.',
+    paraQuem: 'Quem verifica números toda semana.',
     itens: [
       'Fornecedor disponível mais barato',
       `${tentativas('silver')}, com troca automática de fornecedor`,
@@ -49,9 +45,9 @@ export const dadosNiveis: readonly Nivel[] = [
   {
     id: 'gold',
     nome: 'Gold',
-    preco: formatarDinheiro(precoNiveisCentavos.gold),
     frase: 'Mais tentativas, pelo fornecedor que mais entrega.',
-    resumo: 'Roteado pela maior taxa de entrega medida.',
+    // REVISAR ANTES DE PUBLICAR: P17 — "maior taxa de entrega medida" exige medição publicável; sem o dado, cortar a frase (aparece também na tabela, nos cenários e nas perguntas)
+    resumo: 'Roteado pela maior taxa de entrega medida pelo WabazSMS.',
     paraQuem: 'Quando refazer a verificação custa caro: conta de cliente, BM em verificação.',
     selo: 'Prioriza a entrega',
     itens: [
@@ -72,28 +68,28 @@ export interface LinhaComparacao {
 const todos = (valor: CelulaComparacao) => ({ bronze: valor, silver: valor, gold: valor });
 
 export const conteudoSecaoNiveis = {
-  sobretitulo: 'Níveis e preços',
-  titulo: 'Três jeitos de buscar o mesmo código.',
+  sobretitulo: 'Níveis',
+  titulo: 'Três jeitos de escolher o fornecedor do número.',
   subtitulo:
-    'O nível muda como o fornecedor é escolhido e quantas vezes o sistema tenta. A regra de cobrança é a mesma nos três: sem código na janela, a reserva volta.',
-  rotuloPreco: 'por número',
-  aviso: `Preços de lançamento. ${conteudoGlobal.avisoPreco}`,
-  linkComparar: { rotulo: 'Comparar os níveis em detalhe', caminho: '/niveis' },
+    'Bronze busca o mais barato. Silver troca de fornecedor se o primeiro falhar. Gold vai para o fornecedor que mais entrega. Em todos, sem código na janela, a reserva volta.',
+  // REVISAR ANTES DE PUBLICAR: P16 — a escolha do fornecedor pelo nível depende do roteamento entre fornecedores; pronto, mas os pedidos ainda estão em rascunho
+  aviso: 'O valor de cada nível aparece no app antes de você confirmar o pedido.',
+  linkComparar: { rotulo: 'Comparar os níveis', caminho: '/niveis' },
 } as const;
 
 export const conteudoNiveis = {
   seo: {
-    titulo: 'Níveis e preços: Bronze, Silver e Gold',
+    titulo: 'Níveis Bronze, Silver e Gold: como escolher',
     descricao:
-      'Compare Bronze, Silver e Gold: preço por número, como o fornecedor é escolhido, tentativas com troca automática e reserva devolvida sem código.',
+      'Compare Bronze, Silver e Gold: como o fornecedor é escolhido, quantas tentativas e troca automática. Sem código na janela, a reserva volta.',
     caminho: '/niveis',
   } satisfies SeoPagina,
   cabecalho: {
     sobretitulo: 'Níveis e preços',
     titulo: 'Três níveis.',
-    destaque: 'Uma regra: sem código, sem cobrança.',
+    destaque: 'Uma regra: sem código na janela, a reserva volta.',
     introducao:
-      'Bronze, Silver e Gold mudam como o fornecedor do número é escolhido e quantas vezes o sistema tenta. Em todos, o código aparece na tela assim que chega e, se ele não chegar dentro da janela, a reserva volta.',
+      'Bronze, Silver e Gold mudam como o fornecedor é escolhido e quantas vezes o sistema tenta. Em todos, o código aparece na tela assim que chega e o valor só vira cobrança com o código.',
   },
   tabela: {
     titulo: 'Lado a lado',
@@ -103,14 +99,7 @@ export const conteudoNiveis = {
     sim: 'Sim',
     nao: 'Não',
     linhas: [
-      {
-        criterio: 'Preço por número',
-        valores: {
-          bronze: formatarDinheiro(precoNiveisCentavos.bronze),
-          silver: formatarDinheiro(precoNiveisCentavos.silver),
-          gold: formatarDinheiro(precoNiveisCentavos.gold),
-        },
-      },
+      { criterio: 'Valor', valores: todos('Aparece no app antes da compra') },
       {
         criterio: 'Como o fornecedor é escolhido',
         valores: {
@@ -138,7 +127,8 @@ export const conteudoNiveis = {
       { criterio: `Janela do pedido`, valores: todos(`${String(janelaMinutos)} min`) },
       { criterio: 'Código na tela em tempo real', valores: todos(true) },
       { criterio: 'Reserva devolvida sem código', valores: todos(true) },
-      { criterio: 'Ativação opcional na WABA', valores: todos(true) },
+      // REVISAR ANTES DE PUBLICAR: P21 — ativação opcional na WABA: em rascunho; "em breve" na versão (a)
+      { criterio: 'Ativação opcional na WABA', valores: todos(metaAprovada ? true : 'Em breve') },
     ] satisfies readonly LinhaComparacao[],
   },
   escolha: {
@@ -148,20 +138,18 @@ export const conteudoNiveis = {
       {
         nivel: 'Bronze',
         situacao: 'Se um número a mais ou a menos não muda o seu dia.',
-        texto:
-          'Testes, contas de apoio e volume. Você paga o menor preço e aceita uma tentativa só.',
+        texto: 'Testes, contas de apoio e volume, com uma tentativa só.',
       },
       {
         nivel: 'Silver',
         situacao: 'Se você verifica números toda semana.',
-        texto:
-          'O preço continua baixo e, se o primeiro fornecedor falhar, o sistema tenta outro sem você fazer nada.',
+        texto: 'O primeiro fornecedor falhou? O sistema tenta outro sem você fazer nada.',
       },
       {
         nivel: 'Gold',
         situacao: 'Se refazer a verificação custa caro.',
         texto:
-          'Número de cliente, BM em verificação, campanha marcada. O pedido vai para o fornecedor com a maior taxa de entrega medida e tem mais tentativas.',
+          'Número de cliente, BM em verificação, campanha marcada: mais tentativas, pelo fornecedor que mais entrega.',
       },
     ],
   },
@@ -173,9 +161,11 @@ export const conteudoNiveis = {
   emTodos: {
     titulo: 'Em qualquer nível',
     itens: [
-      'Número de WhatsApp do Brasil, só para o código de verificação.',
-      'Preço exibido antes de confirmar. O valor fica reservado, não cobrado.',
-      `${promessas.semCodigoSemCobranca}: sem código na janela, a reserva volta inteira.`,
+      // REVISAR ANTES DE PUBLICAR: P29 — número virtual brasileiro, não é chip nem linha de celular; pode falhar na verificação
+      'Número virtual brasileiro, só para receber o código de verificação do WhatsApp.',
+      // REVISAR ANTES DE PUBLICAR: P15 — valor reservado e devolvido sem código na janela (RF-PED-05)
+      'Valor exibido antes de confirmar. O valor fica reservado, não cobrado.',
+      'Sem código na janela, a reserva volta inteira.',
       'Novo SMS no mesmo número enquanto a janela estiver aberta e o fornecedor permitir.',
       'Linha do tempo do pedido, com o horário de cada etapa.',
     ],

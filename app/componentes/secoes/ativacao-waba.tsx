@@ -1,5 +1,6 @@
 import { Check, MessageSquareText, ShieldCheck } from 'lucide-react';
 import { Secao } from '~/componentes/ui/secao';
+import { SeloSecao } from '~/componentes/ui/selo-secao';
 import type { conteudoAtivacaoWaba } from '~/conteudo/produto';
 
 type Propriedades = typeof conteudoAtivacaoWaba;
@@ -9,6 +10,7 @@ const atrasosEtapa = ['delay-300', 'delay-500', 'delay-700', 'delay-900', 'delay
 
 /** Diferencial: o número entra na WABA e o código é confirmado sozinho (RF10). */
 export function AtivacaoWaba({
+  selo,
   titulo,
   texto,
   rotuloFluxo,
@@ -16,11 +18,13 @@ export function AtivacaoWaba({
   destino,
   fluxo,
   itens,
+  aviso,
 }: Propriedades) {
   return (
     <Secao rotuloId="titulo-ativacao-waba" id="ativacao-waba">
-      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div data-revelar="">
+          <SeloSecao>{selo}</SeloSecao>
           <h2 id="titulo-ativacao-waba" className="titulo-secao text-[2.1rem] sm:text-5xl">
             {titulo}
           </h2>
@@ -37,24 +41,25 @@ export function AtivacaoWaba({
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm text-texto-2">{aviso}</p>
         </div>
 
         <div
           data-revelar=""
           className="group/fluxo relative rounded-bloco border border-borda bg-superficie p-6 shadow-elevada sm:p-8"
         >
-          <div aria-hidden="true" className="flex items-center gap-3">
-            <span className="flex items-center gap-2 rounded-cartao border border-borda bg-fundo px-3 py-2 text-sm font-semibold whitespace-nowrap">
-              <span className="inline-flex size-7 items-center justify-center rounded-padrao bg-acento text-branco">
+          <div aria-hidden="true" className="flex items-center gap-2 sm:gap-3">
+            <span className="flex items-center gap-1.5 rounded-cartao border border-borda bg-fundo px-2 py-1.5 text-[13px] font-semibold whitespace-nowrap sm:gap-2 sm:px-3 sm:py-2 sm:text-sm">
+              <span className="hidden size-7 items-center justify-center rounded-padrao bg-acento text-branco min-[360px]:inline-flex">
                 <MessageSquareText className="size-4" />
               </span>
               {origem}
             </span>
-            <span className="relative h-0 flex-1 border-t-2 border-dashed border-borda-forte">
+            <span className="relative h-0 min-w-3 flex-1 border-t-2 border-dashed border-borda-forte">
               <span className="absolute -top-1 size-2 rounded-full bg-acento motion-safe:animate-viajar" />
             </span>
-            <span className="flex items-center gap-2 rounded-cartao border border-borda bg-fundo px-3 py-2 text-sm font-semibold whitespace-nowrap">
-              <span className="inline-flex size-7 items-center justify-center rounded-padrao bg-noite text-branco">
+            <span className="flex items-center gap-1.5 rounded-cartao border border-borda bg-fundo px-2 py-1.5 text-[13px] font-semibold whitespace-nowrap sm:gap-2 sm:px-3 sm:py-2 sm:text-sm">
+              <span className="hidden size-7 items-center justify-center rounded-padrao bg-noite text-branco min-[360px]:inline-flex">
                 <ShieldCheck className="size-4" />
               </span>
               {destino}

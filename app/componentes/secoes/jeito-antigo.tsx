@@ -75,7 +75,7 @@ export function JeitoAntigo({ sobretitulo, titulo, subtitulo, antes, depois }: P
             {depois.titulo}
           </h3>
           <div aria-hidden="true" className="mt-6 overflow-hidden border-y border-borda">
-            <div className="flex items-center justify-between border-b border-borda px-1 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-borda px-1 py-3">
               <MarcaLogo />
               <span className="flex items-center gap-1.5 rounded-full bg-texto px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-branco sm:text-xs">
                 <span className="size-1.5 rounded-full bg-acento-claro" />

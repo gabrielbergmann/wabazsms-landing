@@ -26,7 +26,6 @@ export default function PaginaNiveis() {
           </h2>
           <CartoesNiveis
             niveis={dadosNiveis}
-            rotuloPreco={conteudoSecaoNiveis.rotuloPreco}
             aviso={conteudoSecaoNiveis.aviso}
             localChamada="pagina_niveis"
           />

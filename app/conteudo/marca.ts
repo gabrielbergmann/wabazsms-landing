@@ -2,7 +2,8 @@
 export const marca = {
   produto: 'WabazSMS',
   empresa: 'Cronn',
-  descricaoCurta: 'Números virtuais de WhatsApp do Brasil para receber o código de verificação.',
+  descricaoCurta:
+    'Plataforma para operar WhatsApp: números brasileiros com ativação direta na WABA, carteira em reais e reserva devolvida se o SMS não chegar.',
 } as const;
 
 /**

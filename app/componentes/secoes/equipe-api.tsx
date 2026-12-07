@@ -11,13 +11,13 @@ export function EquipeApi({ sobretitulo, titulo, itens, codigo }: Propriedades) 
   return (
     <Secao rotuloId="titulo-equipe">
       <CabecalhoSecao id="titulo-equipe" sobretitulo={sobretitulo} titulo={titulo} />
-      <div className="mt-16 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <div className="mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <ol className="border-t border-borda">
             {itens.map((item, indice) => (
               <li
                 key={item.titulo}
-                className="grid grid-cols-[2.5rem_1fr] border-b border-borda py-6"
+                className="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-borda py-6"
               >
                 <span aria-hidden="true" className="pt-1 font-mono text-sm text-destaque">
                   {String(indice + 1).padStart(2, '0')}
@@ -48,6 +48,9 @@ export function EquipeApi({ sobretitulo, titulo, itens, codigo }: Propriedades) 
           </pre>
           <p className="border-t border-branco/10 px-5 py-3 font-mono text-xs text-acento-claro">
             {codigo.evento}
+          </p>
+          <p className="border-t border-branco/10 px-5 py-2.5 text-[11px] text-borda-forte">
+            {codigo.legenda}
           </p>
         </figure>
       </div>
