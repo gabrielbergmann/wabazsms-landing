@@ -8,7 +8,7 @@ import { conteudoChamadaFinal } from '~/conteudo/produto';
 
 /** Chamada final (RF14): o verso do cartão do chip, com "Criar conta" e "Entrar". */
 export function ChamadaFinal() {
-  const { sobretitulo, titulo, texto, garantias, observacao, empresa, duvida } =
+  const { sobretitulo, titulo, texto, garantias, observacao, microcopia, empresa, duvida } =
     conteudoChamadaFinal;
   const whatsapp = linkWhatsapp();
   return (
@@ -29,6 +29,7 @@ export function ChamadaFinal() {
               <ChamadaCriarConta local="chamada_final" tamanho="xl" comSeta />
               <LinkEntrar local="chamada_final" variante="secundario" tamanho="xl" />
             </div>
+            <p className="mt-4 text-sm text-texto-2">{microcopia}</p>
           </div>
           <div className="lg:pb-1">
             <ChipSim className="w-24" />

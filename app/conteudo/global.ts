@@ -1,3 +1,4 @@
+import { metaAprovada } from './estado-meta';
 import { marca } from './marca';
 
 export const conteudoGlobal = {
@@ -14,7 +15,7 @@ export const conteudoGlobal = {
   avisoPreco: 'O valor exato de cada nível aparece no app antes da compra.',
   rodape: {
     descricao:
-      'Números virtuais de WhatsApp do Brasil, com o código na tela e a reserva devolvida se ele não chegar.',
+      'Números virtuais brasileiros para WhatsApp, com ativação direta na WABA. Pague apenas quando o SMS chegar.',
     grupos: [
       {
         id: 'produto',
@@ -39,8 +40,10 @@ export const conteudoGlobal = {
     rotuloCnpj: 'CNPJ',
     confianca: [
       'Pix processado pelo Mercado Pago',
-      // REVISAR ANTES DE PUBLICAR: P10 — a conexão da BM e a ativação na WABA dependem do App Review da Meta (DP-12)
-      'BM conectada pelo cadastro oficial da Meta (Embedded Signup)',
+      // REVISAR ANTES DE PUBLICAR: P30 — confirmar o meio de pagamento e o estado do Embedded Signup da Meta (App Review, DP-12)
+      metaAprovada
+        ? 'BM conectada pelo cadastro oficial da Meta (Embedded Signup)'
+        : 'BM conectada pelo cadastro oficial da Meta (Embedded Signup), em breve',
     ],
     preferenciasCookies: 'Preferências de cookies',
     direitos: `© ${marca.empresa}. ${marca.produto} é um produto da ${marca.empresa}.`,

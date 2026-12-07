@@ -57,11 +57,11 @@ describe.each(paginas)('página %s', (caminho) => {
 });
 
 describe('conteúdo das páginas', () => {
-  it('Início abre com o código na tela e a regra de cobrança no h1, na ordem da spec 002', () => {
+  it('Início abre com a integração com a WABA no h1, na ordem da copy V2.1', () => {
     renderizarEm('/');
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveTextContent('Código na tela.');
-    expect(h1).toHaveTextContent('Só paga se chegar.');
+    expect(h1).toHaveTextContent('Número de WhatsApp para quem opera BMs.');
+    expect(h1).toHaveTextContent('Muito mais que SMS...');
     const ids = [...document.querySelectorAll('main section[aria-labelledby]')].map((secao) =>
       secao.getAttribute('aria-labelledby'),
     );
@@ -69,28 +69,36 @@ describe('conteúdo das páginas', () => {
       'titulo-hero',
       'titulo-fatos',
       'titulo-jeito-antigo',
-      'titulo-passos',
-      'titulo-niveis',
-      'titulo-bms',
       'titulo-ativacao-waba',
+      'titulo-bms',
       'titulo-landing',
       'titulo-regras',
+      'titulo-niveis',
+      'titulo-valor',
+      'titulo-carteira-acesso',
       'titulo-perguntas',
       'titulo-chamada-final',
     ]);
     const hero = document.querySelector('section[aria-labelledby="titulo-hero"]');
     expect(
-      within(hero as HTMLElement).getByRole('link', { name: 'Comparar níveis' }),
-    ).toHaveAttribute('href', '/niveis');
+      within(hero as HTMLElement).getByRole('link', { name: 'Ver como funciona' }),
+    ).toHaveAttribute('href', '/como-funciona');
   });
 
-  it('Início mostra preços dos níveis e da landing, BMs, regras e perguntas de objeção', () => {
+  it('Início não cita preço, mostra BMs, regras e perguntas de objeção', () => {
     renderizarEm('/');
     const texto = textoDaPagina().replace(/\s/g, ' ');
-    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).toContain(preco);
-    for (const preco of ['R$ 15,00', 'R$ 20,00', 'R$ 25,00']) expect(texto).toContain(preco);
+    // Só as ilustrações (demonstração e carteira de exemplo) trazem valor; os níveis e a landing não.
+    for (const preco of ['R$ 13,00', 'R$ 15,00', 'R$ 20,00', 'R$ 25,00']) {
+      expect(texto).not.toContain(preco);
+    }
     expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
-    expect(screen.getByRole('heading', { level: 2, name: /Conecte as BMs/ })).toBeInTheDocument();
+    // Landing de verificação e API seguem como "em breve"; a ativação na WABA e as BMs não.
+    expect(screen.getByText('Em breve · verificação da empresa')).toBeInTheDocument();
+    expect(screen.queryByText(/depende da aprovação da Meta/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Cada BM, WABA e número num painel só/ }),
+    ).toBeInTheDocument();
     expect(texto).toContain(conteudoGlobal.avisoPreco);
     expect(texto).toContain('Código entregue é venda concluída.');
     expect(texto).toContain('não é devolvido em dinheiro');
@@ -100,18 +108,18 @@ describe('conteúdo das páginas', () => {
     }
   });
 
-  it('Como funciona mostra a landing de verificação com prazos, preços e o aviso da Meta', () => {
+  it('Como funciona mostra a landing de verificação com prazos e o aviso da Meta', () => {
     renderizarEm('/como-funciona');
     const texto = textoDaPagina().replace(/\s/g, ' ');
-    for (const preco of ['R$ 15,00', 'R$ 20,00', 'R$ 25,00']) expect(texto).toContain(preco);
     for (const prazo of ['24 horas', '48 horas', '72 horas']) expect(texto).toContain(prazo);
     expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
   });
 
-  it('Níveis mostra preços, tentativas e a tabela de comparação', () => {
+  it('Níveis mostra tentativas e a tabela de comparação, sem preço por nível', () => {
     renderizarEm('/niveis');
     const texto = textoDaPagina().replace(/\s/g, ' ');
-    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).toContain(preco);
+    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).not.toContain(preco);
+    expect(texto).toContain('Aparece no app antes da compra');
     expect(texto).toContain('Até 3 tentativas');
     expect(
       screen.getByRole('table', { name: 'Comparação dos níveis Bronze, Silver e Gold' }),

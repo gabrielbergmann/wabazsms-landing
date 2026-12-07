@@ -49,6 +49,9 @@ export function EquipeApi({ sobretitulo, titulo, itens, codigo }: Propriedades) 
           <p className="border-t border-branco/10 px-5 py-3 font-mono text-xs text-acento-claro">
             {codigo.evento}
           </p>
+          <p className="border-t border-branco/10 px-5 py-2.5 text-[11px] text-borda-forte">
+            {codigo.legenda}
+          </p>
         </figure>
       </div>
     </Secao>

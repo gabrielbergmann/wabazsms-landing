@@ -1,5 +1,6 @@
 import { Check, MessageSquareText, ShieldCheck } from 'lucide-react';
 import { Secao } from '~/componentes/ui/secao';
+import { SeloSecao } from '~/componentes/ui/selo-secao';
 import type { conteudoAtivacaoWaba } from '~/conteudo/produto';
 
 type Propriedades = typeof conteudoAtivacaoWaba;
@@ -9,6 +10,7 @@ const atrasosEtapa = ['delay-300', 'delay-500', 'delay-700', 'delay-900', 'delay
 
 /** Diferencial: o número entra na WABA e o código é confirmado sozinho (RF10). */
 export function AtivacaoWaba({
+  selo,
   titulo,
   texto,
   rotuloFluxo,
@@ -16,11 +18,13 @@ export function AtivacaoWaba({
   destino,
   fluxo,
   itens,
+  aviso,
 }: Propriedades) {
   return (
     <Secao rotuloId="titulo-ativacao-waba" id="ativacao-waba">
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div data-revelar="">
+          <SeloSecao>{selo}</SeloSecao>
           <h2 id="titulo-ativacao-waba" className="titulo-secao text-[2.1rem] sm:text-5xl">
             {titulo}
           </h2>
@@ -37,6 +41,7 @@ export function AtivacaoWaba({
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm text-texto-2">{aviso}</p>
         </div>
 
         <div

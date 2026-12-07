@@ -1,45 +1,58 @@
 import { formatarDinheiro } from '~/utilitarios/dinheiro';
+import { metaAprovada } from './estado-meta';
 import { conteudoGlobal } from './global';
 import { marca } from './marca';
-import { promessas } from './promessas';
-import { planosLanding, precoNiveisCentavos, recargaPix } from './valores';
+import { janelaMinutos, planosLanding, recargaPix } from './valores';
 
-// Seções usadas em mais de uma página. Fatos do PRD; promessas vêm de promessas.ts e
-// valores.ts, já marcadas (spec 002, ADR-001).
+// Seções usadas em mais de uma página (copy V2.1, copy2.md). Fatos do PRD; promessas e números vêm
+// de valores.ts. Onde há duas versões, `metaAprovada` escolhe: false = (a) "em breve", true = (b).
 
 const minimo = formatarDinheiro(recargaPix.minimoCentavos);
-const maximo = formatarDinheiro(recargaPix.maximoCentavos);
 
 export const conteudoPassos = {
   sobretitulo: 'Como funciona',
   titulo: 'Reservado na compra, cobrado na entrega.',
+  // REVISAR ANTES DE PUBLICAR: P29 — "sem chip físico": o número é virtual, não é linha de celular; trocar por "sem comprar chip" se o time preferir
   subtitulo:
     'Quatro passos, do Pix ao código. Sem chip físico, sem BM obrigatória e sem instalar nada.',
   passos: [
     {
       id: 'recarga',
       titulo: 'Recarregue por Pix',
-      texto: `De ${minimo} a ${maximo} por recarga, pelo Mercado Pago. O saldo entra quando o pagamento é confirmado e não expira.`,
+      // REVISAR ANTES DE PUBLICAR: P19 — carteira: Pix a partir de R$ 10,00, saldo sem validade e sem devolução em dinheiro
+      texto: `Pelo Mercado Pago, a partir de ${minimo}. O saldo entra quando o pagamento é confirmado e não expira.`,
     },
     {
       id: 'nivel',
       titulo: 'Escolha o nível',
       texto:
-        'Bronze, Silver ou Gold. Você vê o preço antes de confirmar, e o valor fica só reservado.',
+        'Bronze, Silver ou Gold. Você vê o valor antes de confirmar, e o valor fica só reservado.',
     },
     {
       id: 'numero',
       titulo: 'Receba o número',
+      // REVISAR ANTES DE PUBLICAR: P16 — o pedido escolhe o fornecedor pela regra do nível; roteamento pronto, pedidos ainda em rascunho
       texto:
-        'O roteador escolhe o fornecedor pela estratégia do nível e o número brasileiro aparece na tela.',
+        'O pedido escolhe o fornecedor pela regra do nível e o número brasileiro aparece na tela.',
     },
     {
       id: 'codigo',
       titulo: 'Veja o código',
+      // REVISAR ANTES DE PUBLICAR: P18 — código na tela assim que chega; o tempo real depende do fornecedor, sem prazo na copy
+      // REVISAR ANTES DE PUBLICAR: P15 — sem código na janela, a reserva volta inteira (RF-PED-05)
       texto:
-        'O SMS chega e o código aparece em tempo real. Sem código na janela, a reserva volta inteira.',
+        'O SMS chega e o código aparece na tela. Sem código na janela, a reserva volta inteira.',
     },
   ],
+  // Passo opcional, fora da grade de quatro: a ativação na WABA depende do App Review da Meta.
+  opcional: {
+    // REVISAR ANTES DE PUBLICAR: P33 — anuncia "em breve" a ativação na WABA, ainda em rascunho (sem data)
+    // REVISAR ANTES DE PUBLICAR: P31 — versão (b): só depois do App Review da Meta e do ok do Gabriel
+    titulo: metaAprovada ? 'Opcional: ative na WABA' : 'Em breve, opcional: ative na WABA',
+    texto: metaAprovada
+      ? 'Com a BM conectada, o número comprado é cadastrado na WABA e o código confirmado sem você copiar e colar. A Meta decide se aceita o número.'
+      : 'Com a BM conectada, o número comprado será cadastrado na WABA e o código confirmado sem você copiar e colar. Depende da aprovação da Meta.',
+  },
   miniaturas: {
     pix: { rotulo: 'Recarga Pix', valor: formatarDinheiro(10000), status: 'Confirmado' },
     niveis: ['Bronze', 'Silver', 'Gold'],
@@ -51,17 +64,24 @@ export const conteudoPassos = {
 export type QualidadeWaba = 'Alta' | 'Média' | 'Baixa';
 
 export const conteudoGestaoBms = {
-  // REVISAR ANTES DE PUBLICAR: P10 — conexão pelo Embedded Signup e sincronização dependem do App Review da Meta (DP-12)
-  titulo: 'Conecte as BMs. Veja WABAs, números e limites num painel só.',
-  texto:
-    'Cada BM entra pelo Embedded Signup, o cadastro oficial da Meta, sem você compartilhar senha. O WabazSMS traz as WABAs, os números, a qualidade e o limite de mensagens de cada uma, e avisa quando uma BM pede reautorização.',
+  // REVISAR ANTES DE PUBLICAR: P22 — gestão de BMs, status, qualidade e limite, sincronização a cada 6 h e alerta de reautorização; recurso em rascunho
+  // REVISAR ANTES DE PUBLICAR: P33 — versão (a) anuncia "em breve" um recurso em rascunho (sem data)
+  // REVISAR ANTES DE PUBLICAR: P32 — versão (b): status, qualidade e limite das BMs; só depois do App Review da Meta e do ok do Gabriel
+  selo: metaAprovada ? null : 'Em breve · depende da aprovação da Meta',
+  titulo: 'Cada BM, WABA e número num painel só.',
+  texto: metaAprovada
+    ? 'Você conecta cada BM pelo cadastro oficial da Meta, sem compartilhar senha. O WabazSMS traz as WABAs, os números, a qualidade e o limite de mensagens de cada uma, e avisa quando uma BM pede reautorização.'
+    : 'Você vai conectar cada BM pelo cadastro oficial da Meta, sem compartilhar senha. O WabazSMS vai trazer as WABAs, os números, a qualidade e o limite de mensagens de cada uma, e avisar quando uma BM pedir reautorização.',
   itens: [
     'Sem número para terminar o Embedded Signup? Compre um no WabazSMS e veja o código na tela durante o fluxo.',
     'Sincronização com a Meta a cada 6 horas e sempre que você pedir.',
     'BM que pede reautorização fica marcada e não recebe ativações até ser reautorizada.',
+    'Os dados de qualidade e limite vêm da Meta e podem mudar.',
   ],
+  aviso: 'A decisão sobre cada número e cada conta é da Meta.',
   // Maquete com nomes e números fictícios (não são empresas reais).
   mockup: {
+    legenda: 'Exemplo ilustrativo, dados fictícios. Recurso em desenvolvimento.',
     rotulo:
       'Tela de BMs conectadas no app: duas BMs com WABAs, limite de mensagens, qualidade e números, e uma terceira BM marcada para reautorizar.',
     endereco: 'app.sms.cronn.dev/meta/bms',
@@ -108,12 +128,17 @@ export const conteudoGestaoBms = {
 } as const;
 
 export const conteudoAtivacaoWaba = {
-  selo: 'Para quem tem BM',
-  // REVISAR ANTES DE PUBLICAR: P10 — ativação na WABA depende da permissão whatsapp_business_messaging no App Review da Meta (DP-12)
-  titulo: 'Pule o copiar e colar. O número entra na WABA já verificado.',
-  texto:
-    'Conecte a BM pelo Embedded Signup, o cadastro oficial da Meta. Na compra, marque “ativar na WABA” e informe o nome de exibição: o WabazSMS adiciona o número, pede o SMS à Meta, captura o código e confirma. Você não toca no código.',
-  rotuloFluxo: 'O que acontece depois de comprar',
+  // REVISAR ANTES DE PUBLICAR: P21 — ativação na WABA: o número entra na WABA e o código é confirmado sozinho; depende da permissão whatsapp_business_messaging no App Review da Meta (DP-12)
+  // REVISAR ANTES DE PUBLICAR: P33 — versão (a) anuncia "em breve" um recurso em rascunho (sem data)
+  // REVISAR ANTES DE PUBLICAR: P31 — versão (b): só depois do App Review da Meta e do ok do Gabriel
+  selo: metaAprovada ? 'Para quem tem BM' : 'Em breve · depende da aprovação da Meta',
+  titulo: 'Da compra à WABA, sem copiar e colar o código.',
+  texto: metaAprovada
+    ? 'Conecte a BM pelo Embedded Signup, o cadastro oficial da Meta. Na compra, marque “ativar na WABA” e informe o nome de exibição: o WabazSMS adiciona o número, pede o SMS à Meta, captura o código e confirma. Você não toca no código.'
+    : 'Está em desenvolvimento e depende de a Meta aprovar o nosso aplicativo. Quando liberar, você conecta a BM pelo Embedded Signup, o cadastro oficial da Meta, e marca “ativar na WABA” na compra. O WabazSMS adiciona o número, pede o SMS à Meta, captura o código e confirma. Você não toca no código.',
+  rotuloFluxo: metaAprovada
+    ? 'O que acontece depois de comprar'
+    : 'Como vai funcionar depois de comprar',
   origem: marca.produto,
   destino: 'Meta · WABA',
   fluxo: [
@@ -126,20 +151,24 @@ export const conteudoAtivacaoWaba = {
   itens: [
     'Comprar número não exige BM. A ativação é opcional, pedido a pedido.',
     'Se a Meta recusar uma etapa, você vê o motivo em português claro.',
+    'A Meta decide se aceita o número. O WabazSMS não garante a aprovação.',
   ],
+  // REVISAR ANTES DE PUBLICAR: P29 — número virtual pode falhar na verificação; a Meta lista VoIP como "not recommended" para código por SMS
+  // REVISAR ANTES DE PUBLICAR: P28 — operar a WABA de um cliente depende da regra da Meta; a copy não promete
+  aviso:
+    'Número virtual pode falhar na verificação. O WabazSMS não é um produto da Meta nem do WhatsApp.',
 } as const;
 
 export const conteudoLandingVerificacao = {
-  selo: 'Verificação da empresa',
-  // REVISAR ANTES DE PUBLICAR: P11 — "em minutos" não é medido; depende de o cliente preencher o formulário
-  titulo: 'A Meta quer ver o site da empresa. Publique um em minutos.',
+  // REVISAR ANTES DE PUBLICAR: P23 — landing de verificação, prazos de 24/48/72 h e "apoia, não garante"; recurso em rascunho, sem preço na copy (valores vêm do painel)
+  selo: 'Em breve · verificação da empresa',
+  titulo: 'A Meta pode pedir o site da empresa. Monte uma página institucional temporária.',
   texto:
-    'Formulário guiado, modelos prontos e Política de Privacidade e Termos gerados com os dados da empresa. A página vai ao ar num subdomínio próprio e sai sozinha no fim do prazo.',
+    'Um formulário guiado, modelos prontos e Política de Privacidade e Termos gerados com os dados da empresa. A página fica no ar pelo prazo escolhido e sai sozinha no fim.',
   rotuloPlanos: 'Prazos da publicação',
   planos: planosLanding.map((plano) => ({
     horas: String(plano.horas),
     prazo: `${String(plano.horas)} horas`,
-    preco: formatarDinheiro(plano.precoCentavos),
   })),
   cobranca: 'Pago com o saldo da carteira, no ato da publicação.',
   itens: [
@@ -147,8 +176,9 @@ export const conteudoLandingVerificacao = {
     'Aviso no app quando a página estiver perto de vencer.',
     'Só os campos do formulário são publicados: nada de código de terceiros.',
   ],
-  aviso: 'A landing apoia a verificação. A aprovação é decisão da Meta e não é garantida.',
+  aviso: 'A página apoia a verificação. A aprovação é decisão da Meta e não é garantida.',
   mockup: {
+    legenda: 'Exemplo ilustrativo. Recurso em desenvolvimento.',
     endereco: 'suaempresa.lp.cronn.dev',
     empresa: 'Sua Empresa Ltda',
     menu: ['Sobre', 'Serviços', 'Contato'],
@@ -179,26 +209,28 @@ export const conteudoRegras = {
   regras: [
     {
       numero: '01',
-      titulo: `${promessas.semCodigoSemCobranca}.`,
-      texto:
-        'O valor fica reservado no pedido. Se o código não chegar dentro da janela, a reserva volta inteira para a carteira.',
+      // REVISAR ANTES DE PUBLICAR: P15 — sem código na janela, a reserva volta inteira (RF-PED-05); redação a revisar com o jurídico
+      titulo: 'Sem código na janela, a reserva volta.',
+      texto: `O valor fica reservado no pedido. Se o código não chegar em ${String(janelaMinutos)} minutos, a reserva volta inteira para a carteira.`,
     },
     {
       numero: '02',
+      // REVISAR ANTES DE PUBLICAR: P27 — "código entregue é venda concluída", mesmo que a Meta recuse o número depois; regra de cobrança que consta nos Termos
       titulo: 'Código entregue é venda concluída.',
       texto:
-        'Depois que o código chega, a compra está fechada, mesmo que a Meta recuse ou bana o número depois. O fornecedor também não devolve.',
+        'Depois que o código chega, a compra está fechada, mesmo que a Meta recuse o número depois. O fornecedor também não devolve.',
     },
     {
       numero: '03',
+      // REVISAR ANTES DE PUBLICAR: P19 — saldo sem validade e sem devolução em dinheiro; consta nos Termos
       titulo: 'Saldo não expira.',
       texto:
-        'Ele fica na carteira até você usar e não é devolvido em dinheiro. Recarregue o que pretende gastar.',
+        'Fica na carteira até você usar e não é devolvido em dinheiro. Recarregue o que pretende gastar.',
     },
     {
       numero: '04',
       titulo: 'Só WhatsApp, só Brasil.',
-      texto: 'Um foco. Nada de Telegram, banco ou gov.br, nem números de outros países.',
+      texto: 'Sem Telegram, banco ou gov.br, e sem números de outros países.',
     },
   ] satisfies readonly Regra[],
 } as const;
@@ -209,64 +241,46 @@ export interface ItemSeguranca {
 }
 
 export const conteudoSeguranca = {
-  titulo: 'Uma carteira para o time. Cada compra com autor e hora.',
+  titulo: 'Uma carteira em reais para a operação.',
   itens: [
     {
-      titulo: 'Perfis',
-      texto: 'Admin, Operador e Financeiro. Quem compra não mexe no dinheiro.',
+      titulo: 'Carteira',
+      texto: 'Saldo disponível e reservado, com extrato dos pedidos exportável em CSV.',
     },
     {
-      titulo: 'Auditoria',
-      texto: 'Compras, recargas e permissões registradas com autor, data e IP.',
-    },
-    {
-      titulo: 'Extrato',
-      texto: 'Uma carteira da organização, com extrato exportável em CSV.',
+      // REVISAR ANTES DE PUBLICAR: P20 — acesso por perfis e duas etapas (estado "pronta"); sem destaque e sem controle de gasto por pessoa (decisão do Miguel, 07/12/2026)
+      titulo: 'Acesso',
+      texto:
+        'Perfis Admin, Operador e Financeiro. Uma pessoa pode participar de mais de uma organização.',
     },
     {
       titulo: 'Duas etapas',
       texto: 'Login com aplicativo autenticador e códigos de recuperação.',
     },
     {
-      titulo: 'API',
-      texto: 'Chaves com escopo e webhooks para ligar o seu sistema.',
+      // REVISAR ANTES DE PUBLICAR: P24 — API e webhooks assinados; recurso em rascunho
+      titulo: 'API (em breve)',
+      texto: 'Chaves com escopo e webhooks para ligar o seu sistema ao pedido de número.',
     },
   ] satisfies readonly ItemSeguranca[],
-  registro: {
-    titulo: 'Trilha de auditoria',
-    status: 'ao vivo',
-    legenda: 'Ilustração',
-    // REVISAR ANTES DE PUBLICAR: P12 — horários e valores ilustrativos; o tempo até o código não é medido
-    linhas: [
-      {
-        hora: '14:02:11',
-        autor: 'Financeiro',
-        acao: 'Recarga Pix confirmada',
-        valor: formatarDinheiro(20000),
-      },
-      {
-        hora: '14:03:40',
-        autor: 'Operador',
-        acao: 'Pedido Gold criado',
-        valor: `${formatarDinheiro(precoNiveisCentavos.gold)} reservado`,
-      },
-      { hora: '14:06:12', autor: 'Sistema', acao: 'Código recebido', valor: 'venda concluída' },
-      { hora: '14:09:30', autor: 'Admin', acao: 'Operador convidado', valor: 'perfil: Operador' },
-    ],
-  },
 } as const;
 
 export const conteudoChamadaFinal = {
-  sobretitulo: promessas.codigoOuReserva,
-  titulo: 'Crie a conta e verifique o primeiro número.',
-  texto: `Recarregue a partir de ${minimo} por Pix, escolha o nível e acompanhe o SMS na tela.`,
+  sobretitulo: 'Muito mais que SMS. Do número à sua BM.',
+  // REVISAR ANTES DE PUBLICAR: P33 — versão (a) anuncia "em breve" a ativação na WABA e o status das BMs, ainda em rascunho (sem data)
+  // REVISAR ANTES DE PUBLICAR: P31 — versão (b): só depois do App Review da Meta e do ok do Gabriel
+  titulo: metaAprovada
+    ? 'Crie a conta e conecte a sua BM.'
+    : 'Crie a conta e faça o primeiro pedido.',
+  texto:
+    'Recarregue por Pix, escolha o nível e ative o número direto na WABA. Pague apenas quando o SMS chegar.',
   garantias: [
+    'Sem código na janela, a reserva volta',
     'Saldo sem validade',
-    // REVISAR ANTES DE PUBLICAR: P10 — ativação na WABA depende da permissão whatsapp_business_messaging no App Review da Meta (DP-12)
-    'Ativação opcional na WABA',
     'Só WhatsApp, só números do Brasil',
   ],
   observacao: conteudoGlobal.avisoPreco,
-  empresa: `O ${marca.produto} é da ${marca.empresa}.`,
+  microcopia: 'Você vê o valor antes de confirmar cada pedido.',
+  empresa: `O ${marca.produto} é da ${marca.empresa} e não é um produto da Meta nem do WhatsApp.`,
   duvida: 'Dúvida antes de recarregar?',
 } as const;
