@@ -21,7 +21,7 @@ const metalNivel = { bronze: 'bronze', silver: 'prata', gold: 'ouro' } as const;
 export function CartoesNiveis({ niveis, rotuloPreco, aviso, localChamada }: Propriedades) {
   return (
     <>
-      <ul className="mt-16 grid items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
+      <ul className="mt-16 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
         {niveis.map((nivel, indice) => {
           const destaque = nivel.selo !== undefined;
           return (

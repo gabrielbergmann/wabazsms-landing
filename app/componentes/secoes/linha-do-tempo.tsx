@@ -12,7 +12,7 @@ const iconesFinais = [Undo2, CircleSlash] as const;
 export function LinhaDoTempo({ sobretitulo, titulo, subtitulo, etapas, finais }: Propriedades) {
   return (
     <Secao rotuloId="titulo-linha-do-tempo">
-      <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <CabecalhoSecao
             id="titulo-linha-do-tempo"
@@ -54,7 +54,7 @@ export function LinhaDoTempo({ sobretitulo, titulo, subtitulo, etapas, finais }:
               <li
                 key={etapa.titulo}
                 data-revelar=""
-                className={`relative grid grid-cols-[auto_1fr] gap-x-5 pb-8 last:pb-0 ${atrasoRevelar(indice)}`}
+                className={`relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0 ${atrasoRevelar(indice)}`}
               >
                 {ultima ? null : (
                   <span

@@ -19,7 +19,7 @@ export function LandingVerificacao({
 }: Propriedades) {
   return (
     <Secao rotuloId="titulo-landing" id="verificacao-bm" fundo="superficie">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div data-revelar="" className="order-2 lg:order-1" aria-hidden="true">
           <MolduraJanela endereco={mockup.endereco} className="lg:-rotate-1">
             <div className="bg-fundo">
@@ -70,7 +70,7 @@ export function LandingVerificacao({
           <p className="mt-5 text-lg leading-relaxed text-pretty text-texto-2">{texto}</p>
 
           <h3 className="mt-8 text-sm font-bold text-texto">{rotuloPlanos}</h3>
-          <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {planos.map((plano) => (
               <li
                 key={plano.prazo}

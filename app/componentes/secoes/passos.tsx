@@ -105,7 +105,7 @@ export function Passos({ sobretitulo, titulo, subtitulo, passos, miniaturas }: P
         >
           <span className="linha-progresso absolute inset-0 bg-texto" />
         </span>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {passos.map((passo, indice) => (
             <li key={passo.id} data-revelar="" className={`relative ${atrasoRevelar(indice)}`}>
               <span className="relative z-10 mx-auto mb-6 hidden size-10 items-center justify-center rounded-full bg-texto font-mono text-sm font-semibold text-acento-claro lg:flex">

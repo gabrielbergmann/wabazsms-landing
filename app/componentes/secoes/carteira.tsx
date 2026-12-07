@@ -14,7 +14,7 @@ const corLancamento = {
 export function Carteira({ sobretitulo, titulo, texto, itens, mockup }: Propriedades) {
   return (
     <Secao rotuloId="titulo-carteira" fundo="superficie">
-      <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
         <div data-revelar="">
           <h2 id="titulo-carteira" className="titulo-secao text-[2.1rem] sm:text-5xl">
             {titulo}

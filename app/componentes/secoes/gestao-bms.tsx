@@ -21,7 +21,7 @@ const gradeWaba =
 export function GestaoBms({ titulo, texto, itens, mockup }: Propriedades) {
   return (
     <Secao rotuloId="titulo-bms" id="bms">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div data-revelar="" className="lg:order-2">
           <h2 id="titulo-bms" className="titulo-secao text-[2.1rem] sm:text-5xl">
             {titulo}

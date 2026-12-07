@@ -20,7 +20,7 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
       />
       <ol
         data-revelar=""
-        className="escuro recorte-chip mt-16 grid overflow-hidden rounded-bloco bg-noite px-2 sm:grid-cols-2 sm:px-4 [&>li]:border-texto/20 max-sm:[&>li+li]:border-t sm:[&>li:nth-child(n+3)]:border-t sm:[&>li:nth-child(even)]:border-l"
+        className="escuro recorte-chip mt-16 grid grid-cols-1 overflow-hidden rounded-bloco bg-noite px-2 sm:grid-cols-2 sm:px-4 [&>li]:border-texto/20 max-sm:[&>li+li]:border-t sm:[&>li:nth-child(n+3)]:border-t sm:[&>li:nth-child(even)]:border-l"
       >
         {regras.regras.map((regra) => (
           <li key={regra.numero} className="p-7 sm:p-9">
@@ -35,14 +35,14 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
       </ol>
 
       {seguranca ? (
-        <div className="mt-24 grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mt-24 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h3 className="titulo-secao max-w-md text-2xl sm:text-3xl">{seguranca.titulo}</h3>
             <dl className="mt-8 border-t border-borda">
               {seguranca.itens.map((item) => (
                 <div
                   key={item.titulo}
-                  className="grid gap-1 border-b border-borda py-4 sm:grid-cols-[12.5rem_1fr] sm:gap-6"
+                  className="grid grid-cols-1 gap-1 border-b border-borda py-4 sm:grid-cols-[12.5rem_minmax(0,1fr)] sm:gap-6"
                 >
                   <dt className="flex items-center gap-2.5 font-semibold">
                     <span aria-hidden="true" className="size-2 shrink-0 bg-acento-claro" />
@@ -74,7 +74,7 @@ export function RegrasSeguranca({ regras, seguranca }: Propriedades) {
               {seguranca.registro.linhas.map((linha) => (
                 <li
                   key={linha.hora}
-                  className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 px-5 py-3.5"
+                  className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-0.5 px-5 py-3.5"
                 >
                   <span className="text-borda-forte">{linha.hora}</span>
                   <span className="text-branco">{linha.acao}</span>

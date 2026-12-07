@@ -22,7 +22,7 @@ export default function PaginaPerguntasFrequentes() {
   return (
     <>
       <CabecalhoPagina {...conteudo.cabecalho} />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-12 sm:py-24 lg:grid-cols-[14rem_1fr] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 py-16 sm:px-12 sm:py-24 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
         <nav aria-label={conteudo.rotuloIndice} className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-sm font-bold text-texto">{conteudo.rotuloIndice}</p>
           <ul className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:gap-1">

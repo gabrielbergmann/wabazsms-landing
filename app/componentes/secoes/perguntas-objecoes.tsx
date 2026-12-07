@@ -15,7 +15,7 @@ interface Propriedades {
 export function PerguntasObjecoes({ titulo, verTodas, perguntas }: Propriedades) {
   return (
     <Secao rotuloId="titulo-perguntas" fundo="superficie">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div data-revelar="" className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="titulo-perguntas" className="titulo-secao text-[2.1rem] sm:text-5xl">
             {titulo}

@@ -15,7 +15,7 @@ export function Rodape() {
 
   return (
     <footer className="border-t border-borda bg-superficie">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.6fr_repeat(3,1fr)]">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.6fr_repeat(3,1fr)]">
         <div className="max-w-xs">
           <Link to="/" aria-label={conteudoGlobal.inicio} className="inline-block rounded-padrao">
             <MarcaLogo />

@@ -17,7 +17,7 @@ export function ChamadaFinal() {
         data-revelar=""
         className="escuro recorte-chip relative mx-auto max-w-7xl overflow-hidden rounded-bloco bg-noite px-6 py-16 sm:px-12 sm:py-20"
       >
-        <div className="grid items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 id="titulo-chamada-final" className="display max-w-3xl text-[2.4rem] sm:text-6xl">
               {titulo}
