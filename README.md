@@ -30,6 +30,7 @@ Todas são públicas (vão para o HTML e o JavaScript). Veja [`.env.example`](.e
 | `VITE_SITE_URL` | `https://sms.cronn.dev` | Canônica, Open Graph, sitemap e robots |
 | `VITE_APP_URL` | `https://app.sms.cronn.dev` | "Criar conta" → `/cadastro`, "Entrar" → `/login` |
 | `VITE_GA4_ID` | vazio | ID `G-...` do GA4; vazio = sem Google e sem banner de cookies |
+| `VITE_GTM_ID` | `GTM-53N8RRR9` | Contêiner do GTM, carregado só após o aceite; valor fora do formato `GTM-...` desliga |
 
 ## Estrutura
 

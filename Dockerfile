@@ -13,6 +13,7 @@ COPY . .
 ARG VITE_SITE_URL
 ARG VITE_APP_URL
 ARG VITE_GA4_ID
+ARG VITE_GTM_ID
 RUN pnpm build
 
 # Estágio 2: nginx sem root servindo só os arquivos estáticos.

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createRoutesStub } from 'react-router';
 import { ID_SCRIPT_GA4 } from '~/analytics/carregar-ga4';
+import { ID_SCRIPT_GTM } from '~/analytics/carregar-gtm';
 import { reiniciarLojaConsentimento } from '~/analytics/loja-consentimento';
 import {
   CHAVE_CONSENTIMENTO,
@@ -14,12 +15,12 @@ import { ProvedorConsentimento } from './provedor-consentimento';
 
 const ID = 'G-TESTE1234';
 
-function renderizar(idGa4: string | null) {
+function renderizar(idGa4: string | null, idGtm: string | null = null) {
   const Stub = createRoutesStub([
     {
       path: '/',
       Component: () => (
-        <ProvedorConsentimento idGa4={idGa4}>
+        <ProvedorConsentimento idGa4={idGa4} idGtm={idGtm}>
           <Rodape />
         </ProvedorConsentimento>
       ),
@@ -29,9 +30,11 @@ function renderizar(idGa4: string | null) {
 }
 
 const scriptGa4 = () => document.getElementById(ID_SCRIPT_GA4);
+const scriptGtm = () => document.getElementById(ID_SCRIPT_GTM);
 
 afterEach(() => {
   scriptGa4()?.remove();
+  scriptGtm()?.remove();
   delete window.gtag;
   delete window.dataLayer;
   reiniciarLojaConsentimento();
@@ -69,6 +72,15 @@ describe('ProvedorConsentimento', () => {
       medicao: true,
       versao: VERSAO_CONSENTIMENTO,
     });
+  });
+
+  it('com GTM, mostra o banner e só carrega o contêiner (sem o gtag direto) depois do aceite', async () => {
+    const usuario = userEvent.setup();
+    renderizar(ID, 'GTM-TESTE123');
+    expect(scriptGtm()).toBeNull();
+    await usuario.click(screen.getByRole('button', { name: 'Aceitar' }));
+    expect(document.querySelectorAll(`#${ID_SCRIPT_GTM}`)).toHaveLength(1);
+    expect(scriptGa4()).toBeNull();
   });
 
   it('recusar grava a recusa e não carrega o GA4', async () => {

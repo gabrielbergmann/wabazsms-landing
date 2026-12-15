@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 
 export interface ValorContextoConsentimento {
-  /** Há medição configurada (VITE_GA4_ID) e, portanto, escolha a fazer. */
+  /** Há medição configurada (VITE_GA4_ID ou VITE_GTM_ID) e, portanto, escolha a fazer. */
   disponivel: boolean;
   abrirPreferencias: () => void;
 }

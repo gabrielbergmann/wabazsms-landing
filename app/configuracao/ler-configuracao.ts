@@ -4,18 +4,24 @@
 export const URL_SITE_PADRAO = 'https://sms.cronn.dev';
 export const URL_APP_PADRAO = 'https://app.sms.cronn.dev';
 
+// Contêiner do Google Tag Manager do site; trocável por VITE_GTM_ID.
+export const ID_GTM_PADRAO = 'GTM-53N8RRR9';
+
 const FORMATO_ID_GA4 = /^G-[A-Z0-9]{4,}$/;
+const FORMATO_ID_GTM = /^GTM-[A-Z0-9]{4,}$/;
 
 export interface Configuracao {
   urlSite: string;
   urlApp: string;
   idGa4: string | null;
+  idGtm: string | null;
 }
 
 export interface VariaveisDeBuild {
   VITE_SITE_URL?: string | undefined;
   VITE_APP_URL?: string | undefined;
   VITE_GA4_ID?: string | undefined;
+  VITE_GTM_ID?: string | undefined;
 }
 
 function lerUrl(nome: string, valor: string | undefined, padrao: string): string {
@@ -39,10 +45,17 @@ function lerIdGa4(valor: string | undefined): string | null {
   return FORMATO_ID_GA4.test(id) ? id : null;
 }
 
+/** Vazio usa o contêiner padrão; valor fora do formato GTM-XXXX desliga o GTM. */
+function lerIdGtm(valor: string | undefined): string | null {
+  const id = valor?.trim() ? valor.trim() : ID_GTM_PADRAO;
+  return FORMATO_ID_GTM.test(id) ? id : null;
+}
+
 export function lerConfiguracao(variaveis: VariaveisDeBuild): Configuracao {
   return {
     urlSite: lerUrl('VITE_SITE_URL', variaveis.VITE_SITE_URL, URL_SITE_PADRAO),
     urlApp: lerUrl('VITE_APP_URL', variaveis.VITE_APP_URL, URL_APP_PADRAO),
     idGa4: lerIdGa4(variaveis.VITE_GA4_ID),
+    idGtm: lerIdGtm(variaveis.VITE_GTM_ID),
   };
 }

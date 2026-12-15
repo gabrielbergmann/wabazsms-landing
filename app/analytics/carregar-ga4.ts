@@ -3,7 +3,7 @@
 export const ID_SCRIPT_GA4 = 'ga4';
 export const ORIGEM_GOOGLE_TAG = 'https://www.googletagmanager.com/gtag/js';
 
-function definirGtag(): (...comando: ComandoGtag) => void {
+export function definirGtag(): (...comando: ComandoGtag) => void {
   const dataLayer: unknown[] = window.dataLayer ?? [];
   window.dataLayer = dataLayer;
   // A Google tag lê o objeto `arguments` empilhado no dataLayer (forma do trecho oficial).
@@ -65,7 +65,7 @@ export function apagarCookiesGa4(): void {
   }
 }
 
-/** Revoga a medição: avisa a tag (se carregada) e apaga os cookies de medição. */
+/** Revoga a medição: avisa a tag ou o GTM (se carregados) e apaga os cookies de medição. */
 export function revogarGa4(): void {
   window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
   // Sem gtag, registrarEvento não envia mais nada nesta visita.

@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { carregarGa4, revogarGa4 } from '~/analytics/carregar-ga4';
+import { carregarGtm } from '~/analytics/carregar-gtm';
 import {
   assinarConsentimento,
   obterPreferenciaNoNavegador,
@@ -20,10 +21,16 @@ import { ContextoConsentimento } from './contexto-consentimento';
 interface Propriedades {
   /** ID de medição do GA4; sem ele, nada é carregado e não há banner (spec 001, ADR-003). */
   idGa4?: string | null;
+  /** Contêiner do GTM; com ele, o GA4 vem pelo contêiner e o gtag direto não é carregado. */
+  idGtm?: string | null;
   children: ReactNode;
 }
 
-export function ProvedorConsentimento({ idGa4 = configuracao.idGa4, children }: Propriedades) {
+export function ProvedorConsentimento({
+  idGa4 = configuracao.idGa4,
+  idGtm = configuracao.idGtm,
+  children,
+}: Propriedades) {
   const preferencia = useSyncExternalStore(
     assinarConsentimento,
     obterPreferenciaNoNavegador,
@@ -31,13 +38,13 @@ export function ProvedorConsentimento({ idGa4 = configuracao.idGa4, children }: 
   );
   const [preferenciasAbertas, setPreferenciasAbertas] = useState(false);
   const [abertoPeloRodape, setAbertoPeloRodape] = useState(false);
-  const disponivel = idGa4 !== null;
+  const disponivel = idGa4 !== null || idGtm !== null;
 
   useEffect(() => {
-    if (idGa4 !== null && preferencia?.medicao === true) {
-      carregarGa4(idGa4);
-    }
-  }, [idGa4, preferencia]);
+    if (preferencia?.medicao !== true) return;
+    if (idGtm !== null) carregarGtm(idGtm);
+    else if (idGa4 !== null) carregarGa4(idGa4);
+  }, [idGa4, idGtm, preferencia]);
 
   const abrirPreferencias = useCallback(() => {
     setPreferenciasAbertas(true);

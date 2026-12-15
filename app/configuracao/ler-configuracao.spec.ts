@@ -7,7 +7,14 @@ describe('lerConfiguracao', () => {
       urlSite: 'https://sms.cronn.dev',
       urlApp: 'https://app.sms.cronn.dev',
       idGa4: null,
+      idGtm: 'GTM-53N8RRR9',
     });
+  });
+
+  it('troca o contêiner do GTM por variável e desliga com valor fora do formato', () => {
+    expect(lerConfiguracao({ VITE_GTM_ID: ' GTM-ABC1234 ' }).idGtm).toBe('GTM-ABC1234');
+    expect(lerConfiguracao({ VITE_GTM_ID: 'desligado' }).idGtm).toBeNull();
+    expect(lerConfiguracao({ VITE_GTM_ID: 'GTM-<script>' }).idGtm).toBeNull();
   });
 
   it('aceita URLs informadas e remove a barra final', () => {
@@ -20,6 +27,7 @@ describe('lerConfiguracao', () => {
       urlSite: 'http://localhost:4181',
       urlApp: 'https://app.exemplo.dev',
       idGa4: 'G-ABC1234XYZ',
+      idGtm: 'GTM-53N8RRR9',
     });
   });
 

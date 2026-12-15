@@ -54,10 +54,11 @@ if (problemas.length > 0) {
 const hashes = listarHtml(pastaCliente).flatMap((arquivo) =>
   extrairScriptsInline(readFileSync(arquivo, 'utf8')).map(calcularHash),
 );
-const csp = montarCsp(hashes, configuracao.idGa4 !== null);
+const comMedicao = configuracao.idGa4 !== null || configuracao.idGtm !== null;
+const csp = montarCsp(hashes, comMedicao);
 mkdirSync(join(raiz, 'build', 'nginx'), { recursive: true });
 writeFileSync(join(raiz, 'build', 'nginx', 'csp.conf'), montarConfNginx(csp));
 
 process.stdout.write(
-  `Pós-build: ${String(paginasPublicadas.length + 1)} páginas conferidas; CSP com ${String(new Set(hashes).size)} hashes${configuracao.idGa4 ? ' e origens do GA4' : ''} em build/nginx/csp.conf\n`,
+  `Pós-build: ${String(paginasPublicadas.length + 1)} páginas conferidas; CSP com ${String(new Set(hashes).size)} hashes${comMedicao ? ' e origens do Google (GA4/GTM)' : ''} em build/nginx/csp.conf\n`,
 );
