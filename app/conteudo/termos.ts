@@ -1,5 +1,5 @@
 import { formatarDinheiro } from '~/utilitarios/dinheiro';
-import { avisoRascunhoJuridico, versaoRascunhoLegal } from './legal';
+import { contatoLegal, identificacaoEmpresa, versaoLegal } from './legal';
 import { marca } from './marca';
 import type { DocumentoLegal } from './tipos';
 import { planosLanding, recargaPix } from './valores';
@@ -15,9 +15,8 @@ export const conteudoTermos: DocumentoLegal = {
     caminho: '/termos',
   },
   titulo: 'Termos de Uso',
-  aviso: avisoRascunhoJuridico,
-  versao: versaoRascunhoLegal,
-  introducao: `Estes Termos de Uso regulam o uso do ${marca.produto}, serviço da ${marca.empresa} que vende números virtuais de WhatsApp do Brasil para receber o código de verificação. Ao criar uma conta ou usar o serviço, você concorda com estes termos.`,
+  versao: versaoLegal,
+  introducao: `Estes Termos de Uso regulam o uso do ${marca.produto}, serviço da ${identificacaoEmpresa}, que vende números virtuais de WhatsApp do Brasil para receber o código de verificação. Ao criar uma conta ou usar o serviço, você concorda com estes termos.`,
   secoes: [
     {
       titulo: '1. O serviço',
@@ -109,6 +108,10 @@ export const conteudoTermos: DocumentoLegal = {
       paragrafos: [
         'Estes termos podem ser atualizados. A data da versão vigente aparece no topo desta página.',
       ],
+    },
+    {
+      titulo: '12. Contato',
+      paragrafos: [`Dúvidas sobre estes termos ou sobre o serviço: ${contatoLegal}`],
     },
   ],
 };

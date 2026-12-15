@@ -36,7 +36,6 @@ export interface SecaoDocumento {
 export interface DocumentoLegal {
   seo: SeoPagina;
   titulo: string;
-  aviso: string;
   versao: string;
   introducao: string;
   secoes: readonly SecaoDocumento[];

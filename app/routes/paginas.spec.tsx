@@ -140,9 +140,19 @@ describe('conteúdo das páginas', () => {
     for (const item of todasPerguntas) expect(textoDaPagina()).toContain(item.pergunta);
   });
 
-  it.each(['/termos', '/privacidade'])('%s é rascunho para revisão jurídica', (caminho) => {
+  it.each(['/termos', '/privacidade'])('%s identifica a Cronn e não é rascunho', (caminho) => {
     renderizarEm(caminho);
-    expect(screen.getByRole('note')).toHaveTextContent('Rascunho para revisão jurídica');
+    const texto = textoDaPagina();
+    expect(texto).toContain('Cronn Tecnologia Ltda, CNPJ 67.080.512/0001-86');
+    expect(texto).toContain('contato.cronn@gmail.com');
+    expect(texto).not.toMatch(/rascunho/i);
+  });
+
+  it('Privacidade explica como pedir a exclusão dos dados', () => {
+    renderizarEm('/privacidade');
+    expect(
+      screen.getByRole('heading', { name: '10. Como pedir a exclusão dos seus dados' }),
+    ).toBeInTheDocument();
   });
 
   it('Termos cobrem saldo sem devolução e código entregue como venda concluída', () => {
