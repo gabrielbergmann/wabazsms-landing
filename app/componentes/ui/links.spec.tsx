@@ -35,7 +35,7 @@ describe('chamadas para o app', () => {
     window.gtag = gtag;
     render(<LinkEntrar local="cabecalho" />);
     const link = screen.getByRole('link', { name: 'Entrar' });
-    expect(link).toHaveAttribute('href', 'https://app.sms.cronn.dev/login');
+    expect(link).toHaveAttribute('href', 'https://app.sms.cronn.dev/entrar');
     link.addEventListener('click', bloquearNavegacao);
     await userEvent.click(link);
     expect(gtag).toHaveBeenCalledWith('event', 'clique_entrar', { local: 'cabecalho' });

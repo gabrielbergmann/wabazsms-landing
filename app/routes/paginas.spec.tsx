@@ -51,7 +51,7 @@ describe.each(paginas)('página %s', (caminho) => {
     );
     expect(within(cabecalho).getAllByRole('link', { name: 'Entrar' })[0]).toHaveAttribute(
       'href',
-      'https://app.sms.cronn.dev/login',
+      'https://app.sms.cronn.dev/entrar',
     );
   });
 });
