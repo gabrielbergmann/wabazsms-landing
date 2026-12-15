@@ -86,12 +86,12 @@ export const conteudoComoFunciona = {
       lancamentos: [
         { descricao: 'Recarga Pix', valor: `+ ${formatarDinheiro(20000)}`, tipo: 'credito' },
         {
-          descricao: 'Pedido Gold · reserva',
+          descricao: 'Pedido · reserva',
           valor: `− ${formatarDinheiro(precoNiveisCentavos.gold)}`,
           tipo: 'reserva',
         },
         {
-          descricao: 'Pedido Silver · devolvido',
+          descricao: 'Pedido · devolvido',
           valor: `+ ${formatarDinheiro(precoNiveisCentavos.silver)}`,
           tipo: 'credito',
         },

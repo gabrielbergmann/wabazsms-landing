@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 describe('DemoPedido', () => {
-  it('abre no quadro final e depois percorre as cinco etapas em ordem', () => {
+  it('abre no quadro final e depois percorre as seis etapas em ordem', () => {
     render(<DemoPedido {...demo} />);
     expect(etapaAtual()).toBe('concluido');
     expect(screen.getByText(demo.concluido)).toBeInTheDocument();
@@ -40,7 +40,11 @@ describe('DemoPedido', () => {
     avancar(4);
     expect(etapaAtual()).toBe('codigo');
     avancar(2);
+    expect(etapaAtual()).toBe('ativando');
+    expect(screen.getByText(demo.ativacao.ativando)).toBeInTheDocument();
+    avancar(2);
     expect(etapaAtual()).toBe('concluido');
+    expect(screen.getByText(demo.ativacao.sucesso)).toBeInTheDocument();
     avancar(5);
     expect(etapaAtual()).toBe('nivel');
   });

@@ -81,10 +81,12 @@ export const conteudoGestaoBms = {
   aviso: 'A decisão sobre cada número e cada conta é da Meta.',
   // Maquete com nomes e números fictícios (não são empresas reais).
   mockup: {
-    legenda: 'Exemplo ilustrativo, dados fictícios. Recurso em desenvolvimento.',
+    legenda: metaAprovada
+      ? 'Exemplo ilustrativo, dados fictícios.'
+      : 'Exemplo ilustrativo, dados fictícios. Recurso em desenvolvimento.',
     rotulo:
       'Tela de BMs conectadas no app: duas BMs com WABAs, limite de mensagens, qualidade e números, e uma terceira BM marcada para reautorizar.',
-    endereco: 'app.sms.cronn.dev/meta/bms',
+    endereco: 'app-sms.gowabaz.com/meta/bms',
     titulo: 'BMs conectadas',
     resumo: '3 BMs · 4 WABAs',
     acao: 'Conectar BM',
@@ -151,12 +153,11 @@ export const conteudoAtivacaoWaba = {
   itens: [
     'Comprar número não exige BM. A ativação é opcional, pedido a pedido.',
     'Se a Meta recusar uma etapa, você vê o motivo em português claro.',
-    'A Meta decide se aceita o número. O WabazSMS não garante a aprovação.',
   ],
   // REVISAR ANTES DE PUBLICAR: P29 — número virtual pode falhar na verificação; a Meta lista VoIP como "not recommended" para código por SMS
   // REVISAR ANTES DE PUBLICAR: P28 — operar a WABA de um cliente depende da regra da Meta; a copy não promete
   aviso:
-    'Número virtual pode falhar na verificação. O WabazSMS não é um produto da Meta nem do WhatsApp.',
+    'A Meta decide se aceita o número, e número virtual pode falhar na verificação. O WabazSMS não garante a aprovação e não é um produto da Meta nem do WhatsApp.',
 } as const;
 
 export const conteudoLandingVerificacao = {
@@ -241,7 +242,7 @@ export interface ItemSeguranca {
 }
 
 export const conteudoSeguranca = {
-  titulo: 'Uma carteira em reais para a operação.',
+  titulo: 'Carteira, equipe e segurança da conta.',
   itens: [
     {
       titulo: 'Carteira',
@@ -266,14 +267,13 @@ export const conteudoSeguranca = {
 } as const;
 
 export const conteudoChamadaFinal = {
-  sobretitulo: 'Muito mais que SMS. Do número à sua BM.',
-  // REVISAR ANTES DE PUBLICAR: P33 — versão (a) anuncia "em breve" a ativação na WABA e o status das BMs, ainda em rascunho (sem data)
+  sobretitulo: 'Do número à WABA, num painel só.',
+  // Conectar a BM é opcional (comprar não exige BM), então o título não pede a BM.
+  titulo: 'Crie a conta e faça o primeiro pedido.',
   // REVISAR ANTES DE PUBLICAR: P31 — versão (b): só depois do App Review da Meta e do ok do Gabriel
-  titulo: metaAprovada
-    ? 'Crie a conta e conecte a sua BM.'
-    : 'Crie a conta e faça o primeiro pedido.',
-  texto:
-    'Recarregue por Pix, escolha o nível e ative o número direto na WABA. Pague apenas quando o SMS chegar.',
+  texto: metaAprovada
+    ? 'Recarregue por Pix, escolha o nível e, se tiver BM, ative o número direto na WABA. Você só é cobrado quando o código chega.'
+    : 'Recarregue por Pix, escolha o nível e veja o código na tela. Você só é cobrado quando o código chega.',
   garantias: [
     'Sem código na janela, a reserva volta',
     'Saldo sem validade',

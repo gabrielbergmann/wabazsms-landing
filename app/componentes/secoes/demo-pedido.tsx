@@ -1,8 +1,13 @@
-import { Check, Copy, LoaderCircle, Pause, Play } from 'lucide-react';
+import { Check, Copy, Link2, LoaderCircle, Pause, Play } from 'lucide-react';
 import { useRef } from 'react';
 import { MolduraJanela } from '~/componentes/ui/moldura-janela';
 import type { conteudoInicio } from '~/conteudo/inicio';
-import { formatarRelogio, janelaRestante, useCicloDemo } from '~/movimento/use-ciclo-demo';
+import {
+  ETAPAS_DEMO,
+  formatarRelogio,
+  janelaRestante,
+  useCicloDemo,
+} from '~/movimento/use-ciclo-demo';
 
 type Propriedades = typeof conteudoInicio.demo;
 
@@ -22,7 +27,7 @@ function CopiarFalso({ rotulo }: { rotulo: string }) {
 
 /**
  * Demonstração do hero (spec 002, ADR-005): a tela de detalhe do pedido do app, do pedido
- * criado ao valor cobrado. Ilustrativa (P12): número, código e horários fictícios. A figura é
+ * criado ao número conectado na BM. Ilustrativa (P12): número, código e horários fictícios. A figura é
  * descrita por texto e as partes animadas ficam fora da árvore de acessibilidade. Pausa por
  * botão, fora da tela e com a aba oculta; com menos movimento, mostra o quadro final.
  */
@@ -32,7 +37,8 @@ export function DemoPedido(conteudo: Propriedades) {
   const indice = estado.indice;
   const temNumero = indice >= 1;
   const temCodigo = indice >= 3;
-  const concluido = etapa === 'concluido';
+  const ativando = etapa === 'ativando';
+  const conectado = etapa === 'concluido';
   const relogio = formatarRelogio(
     janelaRestante(estado, conteudo.janelaSegundos, conteudo.escalaAguardando),
   );
@@ -42,13 +48,11 @@ export function DemoPedido(conteudo: Propriedades) {
       <div ref={referencia} role="img" aria-label={conteudo.rotulo} data-etapa={etapa}>
         <MolduraJanela endereco={conteudo.endereco} className="claro">
           <div aria-hidden="true" className="p-5 sm:p-6">
-            {/* Cabeçalho do pedido: nível, valor e status */}
+            {/* Cabeçalho do pedido: nível e status */}
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs text-texto-2">{conteudo.rotuloPedido}</p>
-                <p className="mt-0.5 text-lg font-semibold tracking-tight">
-                  {conteudo.nivel} · <span className="dado">{conteudo.valor}</span>
-                </p>
+                <p className="mt-0.5 text-lg font-semibold tracking-tight">{conteudo.nivel}</p>
               </div>
               <span
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
@@ -117,6 +121,42 @@ export function DemoPedido(conteudo: Propriedades) {
               </div>
             </div>
 
+            {/* Ativação na WABA */}
+            <div
+              className={`mt-3 flex items-center gap-3 rounded-cartao border px-4 py-3 transition-colors duration-500 ${
+                conectado ? 'border-destaque-borda bg-destaque-suave' : 'border-borda'
+              }`}
+            >
+              <span
+                className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${
+                  conectado ? 'bg-acento text-branco' : 'bg-superficie-2 text-texto-3'
+                }`}
+              >
+                {conectado ? (
+                  <Check className="size-4" strokeWidth={3} />
+                ) : ativando ? (
+                  <LoaderCircle className="size-4 motion-safe:animate-girar" />
+                ) : (
+                  <Link2 className="size-4" />
+                )}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p
+                  className={`text-sm font-semibold ${conectado ? 'text-destaque-forte' : 'text-texto'}`}
+                >
+                  {conectado
+                    ? conteudo.ativacao.sucesso
+                    : ativando
+                      ? conteudo.ativacao.ativando
+                      : conteudo.ativacao.rotulo}
+                </p>
+                <p className="truncate text-xs text-texto-2">{conteudo.ativacao.bm}</p>
+              </div>
+              {conectado || ativando ? null : (
+                <span className="shrink-0 text-xs text-texto-3">{conteudo.ativacao.emEspera}</span>
+              )}
+            </div>
+
             {/* Janela, tentativa e valor */}
             <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <div>
@@ -130,19 +170,19 @@ export function DemoPedido(conteudo: Propriedades) {
                 </dd>
               </div>
               <div className="text-right">
-                <dt className="dado text-texto-2">{conteudo.valor}</dt>
+                <dt className="text-texto-2">{conteudo.rotuloValor}</dt>
                 <dd
-                  className={`mt-0.5 text-sm font-semibold transition-colors duration-500 ${concluido ? 'text-destaque' : 'text-texto'}`}
+                  className={`mt-0.5 text-sm font-semibold transition-colors duration-500 ${temCodigo ? 'text-destaque' : 'text-texto'}`}
                 >
-                  {concluido ? conteudo.cobrado : conteudo.reservado}
+                  {temCodigo ? conteudo.cobrado : conteudo.reservado}
                 </dd>
               </div>
             </dl>
 
             {/* Linha do tempo */}
             <ol className="mt-5 space-y-2 border-t border-borda pt-4">
-              {conteudo.linhaDoTempo.map((passo, posicao) => {
-                const feito = indice >= posicao;
+              {conteudo.linhaDoTempo.map((passo) => {
+                const feito = indice >= ETAPAS_DEMO.indexOf(passo.etapa);
                 return (
                   <li key={passo.titulo} className="flex items-center gap-3 text-[13px]">
                     <span

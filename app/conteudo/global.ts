@@ -8,21 +8,21 @@ export const conteudoGlobal = {
   inicio: `${marca.produto}, página inicial`,
   navegacao: [
     { rotulo: 'Como funciona', caminho: '/como-funciona' },
-    { rotulo: 'Níveis e preços', caminho: '/niveis' },
+    { rotulo: 'Níveis', caminho: '/niveis' },
     { rotulo: 'Perguntas', caminho: '/perguntas-frequentes' },
   ],
   menu: { abrir: 'Abrir menu', fechar: 'Fechar menu', rotuloNavegacao: 'Navegação principal' },
   avisoPreco: 'O valor exato de cada nível aparece no app antes da compra.',
   rodape: {
     descricao:
-      'Números virtuais brasileiros para WhatsApp, com ativação direta na WABA. Pague apenas quando o SMS chegar.',
+      'Números virtuais brasileiros para WhatsApp, com ativação direta na WABA. Você só é cobrado quando o código chega.',
     grupos: [
       {
         id: 'produto',
         titulo: 'Produto',
         links: [
           { rotulo: 'Como funciona', caminho: '/como-funciona' },
-          { rotulo: 'Níveis e preços', caminho: '/niveis' },
+          { rotulo: 'Níveis', caminho: '/niveis' },
           { rotulo: 'Perguntas frequentes', caminho: '/perguntas-frequentes' },
         ],
       },

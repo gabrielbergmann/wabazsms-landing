@@ -20,7 +20,7 @@ export function LandingVerificacao({
   mockup,
 }: Propriedades) {
   return (
-    <Secao rotuloId="titulo-landing" id="verificacao-bm" fundo="superficie">
+    <Secao rotuloId="titulo-landing" id="verificacao-bm">
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div data-revelar="" className="order-2 lg:order-1">
           <div aria-hidden="true">

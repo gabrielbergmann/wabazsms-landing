@@ -27,7 +27,7 @@ export const dadosNiveis: readonly Nivel[] = [
     id: 'bronze',
     nome: 'Bronze',
     frase: 'Fornecedor mais barato, uma tentativa.',
-    resumo: 'O fornecedor disponível mais barato.',
+    resumo: 'Sem troca: se falhar, a reserva volta e você pede de novo.',
     paraQuem: 'Testes, volume e contas que você pode refazer.',
     itens: ['Fornecedor disponível mais barato', tentativas('bronze')],
   },
@@ -85,7 +85,7 @@ export const conteudoNiveis = {
     caminho: '/niveis',
   } satisfies SeoPagina,
   cabecalho: {
-    sobretitulo: 'Níveis e preços',
+    sobretitulo: 'Níveis',
     titulo: 'Três níveis.',
     destaque: 'Uma regra: sem código na janela, a reserva volta.',
     introducao:

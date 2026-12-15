@@ -2,11 +2,18 @@ import { useCallback, useEffect, useState, useSyncExternalStore, type RefObject 
 import { assinarPreferenciaMovimento, prefereMenosMovimento } from './preferencia-movimento';
 
 // Ciclo da demonstração do hero (spec 002, ADR-005): nível → número → SMS → código →
-// venda concluída, com pausa manual, pausa fora da tela e quadro final com menos movimento.
+// ativação na WABA → concluído (número conectado na BM), com pausa manual, pausa fora da tela e quadro final com menos movimento.
 // O ciclo abre no quadro final (número, código e cobrança à mostra) para o HTML pré-renderizado
 // e a primeira olhada já mostrarem o resultado; depois da pausa dele, recomeça do nível.
 
-export const ETAPAS_DEMO = ['nivel', 'numero', 'aguardando', 'codigo', 'concluido'] as const;
+export const ETAPAS_DEMO = [
+  'nivel',
+  'numero',
+  'aguardando',
+  'codigo',
+  'ativando',
+  'concluido',
+] as const;
 export type EtapaDemo = (typeof ETAPAS_DEMO)[number];
 
 /** Duração de cada etapa, em segundos (um tique por segundo). */
@@ -15,6 +22,7 @@ export const DURACAO_ETAPAS: Readonly<Record<EtapaDemo, number>> = {
   numero: 2,
   aguardando: 4,
   codigo: 2,
+  ativando: 2,
   concluido: 5,
 };
 

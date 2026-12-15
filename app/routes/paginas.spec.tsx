@@ -60,8 +60,8 @@ describe('conteúdo das páginas', () => {
   it('Início abre com a integração com a WABA no h1, na ordem da copy V2.1', () => {
     renderizarEm('/');
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveTextContent('Número de WhatsApp para quem opera BMs.');
-    expect(h1).toHaveTextContent('Muito mais que SMS...');
+    expect(h1).toHaveTextContent('Compre o número e ative direto na sua WABA.');
+    expect(h1).toHaveTextContent('Sem copiar e colar código.');
     const ids = [...document.querySelectorAll('main section[aria-labelledby]')].map((secao) =>
       secao.getAttribute('aria-labelledby'),
     );
@@ -71,12 +71,12 @@ describe('conteúdo das páginas', () => {
       'titulo-jeito-antigo',
       'titulo-ativacao-waba',
       'titulo-bms',
-      'titulo-landing',
-      'titulo-regras',
       'titulo-niveis',
       'titulo-valor',
+      'titulo-regras',
       'titulo-carteira-acesso',
       'titulo-perguntas',
+      'titulo-landing',
       'titulo-chamada-final',
     ]);
     const hero = document.querySelector('section[aria-labelledby="titulo-hero"]');
@@ -88,8 +88,8 @@ describe('conteúdo das páginas', () => {
   it('Início não cita preço, mostra BMs, regras e perguntas de objeção', () => {
     renderizarEm('/');
     const texto = textoDaPagina().replace(/\s/g, ' ');
-    // Só as ilustrações (demonstração e carteira de exemplo) trazem valor; os níveis e a landing não.
-    for (const preco of ['R$ 13,00', 'R$ 15,00', 'R$ 20,00', 'R$ 25,00']) {
+    // Nenhum preço por nível, nem na demonstração do pedido.
+    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) {
       expect(texto).not.toContain(preco);
     }
     expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
@@ -193,9 +193,7 @@ describe('menu móvel', () => {
     const menu = document.getElementById(fechar.getAttribute('aria-controls') ?? '');
     expect(menu).toBeVisible();
 
-    await usuario.click(
-      within(menu ?? document.body).getByRole('link', { name: 'Níveis e preços' }),
-    );
+    await usuario.click(within(menu ?? document.body).getByRole('link', { name: 'Níveis' }));
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute(
       'aria-expanded',
       'false',

@@ -35,10 +35,9 @@ export const meta: Route.MetaFunction = () => [
 
 const niveis = conteudoSecaoNiveis;
 
-// Ordem da Início na copy V2.1 (copy2.md): a promessa e a demonstração, o fluxo manual que o
-// produto substitui, as duas frentes de quem opera BM (ativação na WABA e BMs conectadas), o site
-// de verificação, as regras de cobrança, os níveis, o valor, a carteira e o acesso, as objeções e a
-// chamada final.
+// Ordem da Início: a promessa e a demonstração, o fluxo manual que o produto substitui, as duas
+// frentes de quem opera BM (ativação na WABA e BMs conectadas), os níveis, o valor, as regras de
+// cobrança, a carteira e o acesso, as objeções, o site de verificação e a chamada final.
 export default function PaginaInicio() {
   return (
     <>
@@ -47,8 +46,6 @@ export default function PaginaInicio() {
       <JeitoAntigo {...conteudoInicio.jeitoAntigo} />
       <AtivacaoWaba {...conteudoAtivacaoWaba} />
       <GestaoBms {...conteudoGestaoBms} />
-      <LandingVerificacao {...conteudoLandingVerificacao} />
-      <RegrasSeguranca regras={conteudoRegras} />
       <Secao rotuloId="titulo-niveis" id="niveis">
         <CabecalhoSecao
           id="titulo-niveis"
@@ -71,8 +68,10 @@ export default function PaginaInicio() {
         </p>
       </Secao>
       <ValorOperacao {...conteudoInicio.valor} />
+      <RegrasSeguranca regras={conteudoRegras} />
       <CarteiraAcesso {...conteudoSeguranca} />
       <PerguntasObjecoes {...conteudoInicio.perguntas} perguntas={perguntasResumo} />
+      <LandingVerificacao {...conteudoLandingVerificacao} />
       <ChamadaFinal />
     </>
   );
