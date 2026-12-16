@@ -13,6 +13,7 @@ export const conteudoTermos: DocumentoLegal = {
     titulo: 'Termos de Uso',
     descricao: `Termos de Uso do ${marca.produto}: conta, carteira, pedidos de número, cobrança, ativação na WABA, landing de verificação e regras de uso.`,
     caminho: '/termos',
+    trilha: 'Termos de Uso',
   },
   titulo: 'Termos de Uso',
   versao: versaoLegal,

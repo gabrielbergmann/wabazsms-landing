@@ -72,7 +72,7 @@ export const conteudoGestaoBms = {
   // REVISAR ANTES DE PUBLICAR: P33 — versão (a) anuncia "em breve" um recurso em rascunho (sem data)
   // REVISAR ANTES DE PUBLICAR: P32 — versão (b): status, qualidade e limite das BMs; só depois do App Review da Meta e do ok do Gabriel
   selo: metaAprovada ? null : 'Em breve · depende da aprovação da Meta',
-  titulo: 'Cada BM, WABA e número num painel só.',
+  titulo: 'Painel das suas BMs: cada WABA e número num lugar só.',
   texto: metaAprovada
     ? 'Você conecta cada BM pelo cadastro oficial da Meta, sem compartilhar senha. O WabazSMS traz as WABAs, os números, a qualidade e o limite de mensagens de cada uma, e avisa quando uma BM pede reautorização.'
     : 'Você vai conectar cada BM pelo cadastro oficial da Meta, sem compartilhar senha. O WabazSMS vai trazer as WABAs, os números, a qualidade e o limite de mensagens de cada uma, e avisar quando uma BM pedir reautorização.',
@@ -298,7 +298,7 @@ export const conteudoChamadaFinal = {
 export const conteudoCompraLote = {
   // REVISAR ANTES DE PUBLICAR: P41 — compra em lote: N números de uma vez, distribuídos entre WABAs, cada um com status próprio; recurso em lançamento
   selo: 'Novo · compra em lote',
-  titulo: 'Dez números ao mesmo tempo. Um pedido só.',
+  titulo: 'Números virtuais em lote: dez de uma vez, num pedido só.',
   // REVISAR ANTES DE PUBLICAR: P31 — versão (b): ativação direta na WABA, só depois do App Review da Meta e do ok do Gabriel
   texto: metaAprovada
     ? 'Escolha quantos números quer, o DDD e as WABAs de destino. O WabazSMS faz o processo de sempre em todos ao mesmo tempo: busca os números, espera os códigos e ativa cada um na sua WABA.'

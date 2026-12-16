@@ -1,24 +1,18 @@
 import { describe, expect, it } from 'vitest';
+import { configSite } from './config';
 import { montarMeta } from './metadados';
 
-const config = {
-  urlBase: 'https://sms.exemplo.dev',
-  nome: 'WabazSMS',
-  empresa: 'Cronn',
-  imagemSocialPadrao: '/imagem-social.png',
-  imagemSocialLargura: 1200,
-  imagemSocialAltura: 630,
-} as const;
+const config = { ...configSite, urlBase: 'https://sms.exemplo.dev' };
 
 describe('montarMeta', () => {
   const meta = montarMeta(
-    { titulo: 'Níveis', descricao: 'Compare os níveis.', caminho: '/precos' },
+    { titulo: 'Preços', descricao: 'Compare os preços.', caminho: '/precos' },
     config,
   );
 
   it('gera título com o nome do site e descrição', () => {
-    expect(meta).toContainEqual({ title: 'Níveis | WabazSMS' });
-    expect(meta).toContainEqual({ name: 'description', content: 'Compare os níveis.' });
+    expect(meta).toContainEqual({ title: 'Preços | WabazSMS' });
+    expect(meta).toContainEqual({ name: 'description', content: 'Compare os preços.' });
   });
 
   it('gera canônica absoluta e Open Graph completo', () => {
@@ -30,7 +24,7 @@ describe('montarMeta', () => {
     expect(meta).toContainEqual({ property: 'og:url', content: 'https://sms.exemplo.dev/precos' });
     expect(meta).toContainEqual({
       property: 'og:image',
-      content: 'https://sms.exemplo.dev/imagem-social.png',
+      content: 'https://sms.exemplo.dev/og-inicio.png',
     });
     expect(meta).toContainEqual({ property: 'og:locale', content: 'pt_BR' });
     expect(meta).toContainEqual({ name: 'twitter:card', content: 'summary_large_image' });

@@ -5,7 +5,9 @@ export const configSite = {
   urlBase: configuracao.urlSite,
   nome: marca.produto,
   empresa: marca.empresa,
-  imagemSocialPadrao: '/imagem-social.png',
+  imagemSocialPadrao: '/og-inicio.png',
+  /** Logo da organização no JSON-LD: PNG quadrado (o Google não usa o SVG como logo). */
+  logo: '/icone-512.png',
   imagemSocialLargura: 1200,
   imagemSocialAltura: 630,
 } as const;

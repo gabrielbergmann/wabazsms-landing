@@ -101,10 +101,12 @@ export const conteudoPrecos = {
     titulo: 'Preços: número virtual para WhatsApp por DDD',
     descricao: `${precoAleatorio} por número com DDD aleatório e ${precoFixo} com DDD fixo. Bônus por depósito, ${valorBoasVindas} no primeiro Pix e cobrança só com o código.`,
     caminho: '/precos',
+    trilha: 'Preços',
+    imagem: '/og-precos.png',
   } satisfies SeoPagina,
   cabecalho: {
     sobretitulo: 'Preços',
-    titulo: 'Um preço por número.',
+    titulo: 'Preço do número virtual para WhatsApp.',
     destaque: 'Você só é cobrado quando o código chega.',
     introducao: `Escolha entre DDD aleatório e DDD fixo, recarregue a partir de ${minimoRecarga} e ganhe bônus em cada depósito. O valor aparece antes de você confirmar o pedido.`,
   },

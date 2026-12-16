@@ -266,6 +266,7 @@ export const conteudoPerguntasFrequentes = {
     descricao:
       'Preço por DDD, bônus, indicação, número já na BM, status das BMs, código que não chega, regras da Meta e carteira por Pix. Respostas com os limites.',
     caminho: '/perguntas-frequentes',
+    trilha: 'Perguntas frequentes',
   } satisfies SeoPagina,
   cabecalho: {
     sobretitulo: 'Perguntas frequentes',

@@ -14,14 +14,15 @@ export const conteudoInicio = {
     // REVISAR ANTES DE PUBLICAR: P32 — versão (b): status, qualidade e limite das BMs; só depois do App Review da Meta
     titulo: 'Número virtual para WhatsApp, ativado na sua WABA',
     // REVISAR ANTES DE PUBLICAR: P21 — afirma a ativação direta na WABA (em rascunho; depende do App Review da Meta) sem "em breve", por decisão do time em 07/12/2026
-    // REVISAR ANTES DE PUBLICAR: P08 — "você só é cobrado quando o código chega": regra de cobrança do RF-PED-05; revisar a redação com o jurídico
-    descricao:
-      'Números brasileiros para WhatsApp que entram direto na sua WABA, sem copiar código. Você só é cobrado quando o código chega.',
+    // REVISAR ANTES DE PUBLICAR: P08 — "você só paga quando o código chega": regra de cobrança do RF-PED-05; revisar a redação com o jurídico
+    // REVISAR ANTES DE PUBLICAR: P35 — preço por número por DDD (decisão do Miguel, 16/12/2026)
+    // REVISAR ANTES DE PUBLICAR: P41 — compra em lote; recurso em lançamento
+    descricao: `Número virtual brasileiro para WhatsApp a ${formatarDinheiro(precoDddCentavos.aleatorio).replace(',00', '')}, ativado direto na sua WABA, também em lote. Você só paga quando o código chega.`,
     caminho: '/',
   } satisfies SeoPagina,
   hero: {
-    assinatura: 'NÚMEROS VIRTUAIS BRASILEIROS PARA WHATSAPP',
-    titulo: 'Compre o número e ative direto na sua WABA.',
+    assinatura: 'PARA QUEM OPERA BM E WABA',
+    titulo: 'Número virtual para WhatsApp, ativado direto na sua WABA.',
     destaque: 'Sem copiar e colar código.',
     // REVISAR ANTES DE PUBLICAR: P21 — afirma a ativação direta na WABA (em rascunho; depende do App Review da Meta) sem "em breve", por decisão do time em 07/12/2026
     // REVISAR ANTES DE PUBLICAR: P08 — "você só é cobrado quando o código chega": regra de cobrança do RF-PED-05; revisar a redação com o jurídico

@@ -10,6 +10,7 @@ export const conteudoComoFunciona = {
     descricao:
       'Do Pix ao código: você escolhe o DDD, o código aparece na tela e a reserva volta se ele não chegar. Carteira, equipe e API.',
     caminho: '/como-funciona',
+    trilha: 'Como funciona',
   } satisfies SeoPagina,
   cabecalho: {
     sobretitulo: 'Como funciona',

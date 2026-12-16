@@ -11,7 +11,7 @@ describe('gerarSitemap', () => {
         pagina.caminho === '/'
           ? 'https://sms.cronn.dev/'
           : `https://sms.cronn.dev${pagina.caminho}`;
-      expect(xml).toContain(`<loc>${url}</loc>`);
+      expect(xml).toContain(`<loc>${url}</loc><lastmod>${pagina.atualizadoEm}</lastmod>`);
     }
     expect(xml.match(/<url>/g)).toHaveLength(paginasPublicadas.length);
   });

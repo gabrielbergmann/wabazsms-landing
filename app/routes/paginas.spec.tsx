@@ -60,7 +60,7 @@ describe('conteúdo das páginas', () => {
   it('Início abre com a integração com a WABA no h1, na ordem da copy V2.1', () => {
     renderizarEm('/');
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveTextContent('Compre o número e ative direto na sua WABA.');
+    expect(h1).toHaveTextContent('Número virtual para WhatsApp, ativado direto na sua WABA.');
     expect(h1).toHaveTextContent('Sem copiar e colar código.');
     const ids = [...document.querySelectorAll('main section[aria-labelledby]')].map((secao) =>
       secao.getAttribute('aria-labelledby'),
@@ -101,7 +101,7 @@ describe('conteúdo das páginas', () => {
     expect(screen.getByText('Em breve · verificação da empresa')).toBeInTheDocument();
     expect(screen.queryByText(/depende da aprovação da Meta/)).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Cada BM, WABA e número num painel só/ }),
+      screen.getByRole('heading', { level: 2, name: /Painel das suas BMs/ }),
     ).toBeInTheDocument();
     expect(texto).toContain(conteudoGlobal.avisoPreco.replace(/\s/g, ' '));
     expect(texto).toContain('Código entregue é venda concluída.');
@@ -232,7 +232,9 @@ describe('menu móvel', () => {
       'aria-expanded',
       'false',
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Um preço por número.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Preço do número virtual para WhatsApp.',
+    );
   });
 
   it('fecha com Esc', async () => {

@@ -8,12 +8,13 @@ import { PerguntasObjecoes } from '~/componentes/secoes/perguntas-objecoes';
 import { TabelaBonus } from '~/componentes/secoes/tabela-bonus';
 import { perguntasPrecos } from '~/conteudo/perguntas-frequentes';
 import { conteudoPrecos as conteudo, conteudoSecaoPrecos, dadosOpcoesDdd } from '~/conteudo/precos';
-import { dadosEstruturadosBase } from '~/seo/dados-estruturados';
+import { dadosEstruturadosBase, montarServicoNumero } from '~/seo/dados-estruturados';
 import { montarMeta } from '~/seo/metadados';
 
 export const meta: Route.MetaFunction = () => [
   ...montarMeta(conteudo.seo),
   ...dadosEstruturadosBase(),
+  { 'script:ld+json': montarServicoNumero() },
 ];
 
 // Fundos alternados: cartões (fundo), bônus (superfície), escolha (fundo), indicação (fundo

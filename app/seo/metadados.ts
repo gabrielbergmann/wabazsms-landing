@@ -1,11 +1,12 @@
 import type { MetaDescriptor } from 'react-router';
 import type { SeoPagina } from '~/conteudo/tipos';
 import { configSite, montarUrlAbsoluta } from './config';
+import { montarTrilha } from './dados-estruturados';
 
 /** Conjunto completo de metadados de uma página (a rota substitui o meta inteiro do pai). */
 export function montarMeta(seo: SeoPagina, config = configSite): MetaDescriptor[] {
   const url = montarUrlAbsoluta(seo.caminho, config.urlBase);
-  const imagem = montarUrlAbsoluta(config.imagemSocialPadrao, config.urlBase);
+  const imagem = montarUrlAbsoluta(seo.imagem ?? config.imagemSocialPadrao, config.urlBase);
   const titulo = `${seo.titulo} | ${config.nome}`;
   const meta: MetaDescriptor[] = [
     { title: titulo },
@@ -27,6 +28,9 @@ export function montarMeta(seo: SeoPagina, config = configSite): MetaDescriptor[
   ];
   if (seo.indexar === false) {
     meta.push({ name: 'robots', content: 'noindex' });
+  }
+  if (seo.trilha !== undefined) {
+    meta.push({ 'script:ld+json': montarTrilha(seo.trilha, seo.caminho, config) });
   }
   return meta;
 }

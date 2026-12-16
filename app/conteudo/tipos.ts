@@ -5,6 +5,10 @@ export interface SeoPagina {
   descricao: string;
   caminho: CaminhoPublicado | '/404';
   indexar?: boolean;
+  /** Imagem social da página (1200×630); sem ela, vale a padrão. */
+  imagem?: string;
+  /** Nome curto da página na trilha de navegação (BreadcrumbList); a Início não tem. */
+  trilha?: string;
 }
 
 export type IdOpcaoDdd = 'aleatorio' | 'fixo';

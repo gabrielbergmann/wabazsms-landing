@@ -7,6 +7,7 @@ export const conteudoPrivacidade: DocumentoLegal = {
     titulo: 'Política de Privacidade',
     descricao: `Como o ${marca.produto} trata dados pessoais conforme a LGPD: dados coletados, finalidades, compartilhamento, retenção, cookies e direitos do titular.`,
     caminho: '/privacidade',
+    trilha: 'Política de Privacidade',
   },
   titulo: 'Política de Privacidade',
   versao: versaoLegal,

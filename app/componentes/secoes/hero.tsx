@@ -32,10 +32,10 @@ export function Hero({
           <div>
             <h1
               id="titulo-hero"
-              className="display text-[2.4rem] text-texto sm:text-6xl lg:text-[4.2rem] xl:text-[4.6rem]"
+              className="display text-[2.15rem] text-texto sm:text-5xl lg:text-[3.4rem] xl:text-[3.7rem]"
             >
               {titulo}{' '}
-              <span className="mt-3 block text-[1.55rem] leading-[1.08] text-destaque sm:text-4xl lg:text-[2.6rem]">
+              <span className="mt-3 block text-[1.5rem] leading-[1.08] text-destaque sm:text-3xl lg:text-[2.3rem]">
                 {destaque}
               </span>
             </h1>
