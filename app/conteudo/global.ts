@@ -12,7 +12,9 @@ export const conteudoGlobal = {
     { rotulo: 'Como funciona', caminho: '/como-funciona' },
     { rotulo: 'Preços', caminho: '/precos' },
     { rotulo: 'Perguntas', caminho: '/perguntas-frequentes' },
-  ],
+    // REVISAR ANTES DE PUBLICAR: P38 — indicação: 10% de cada depósito do indicado por 90 dias
+    { rotulo: 'Indique e ganhe', caminho: '/#indicacao', selo: '10%' },
+  ] satisfies readonly { rotulo: string; caminho: string; selo?: string }[],
   menu: { abrir: 'Abrir menu', fechar: 'Fechar menu', rotuloNavegacao: 'Navegação principal' },
   // REVISAR ANTES DE PUBLICAR: P35 — preço por número por DDD (decisão do Miguel, 16/12/2026)
   avisoPreco: `${formatarDinheiro(precoDddCentavos.aleatorio)} por número com DDD aleatório e ${formatarDinheiro(precoDddCentavos.fixo)} com DDD fixo.`,

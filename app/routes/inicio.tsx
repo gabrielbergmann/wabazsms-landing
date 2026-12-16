@@ -5,8 +5,10 @@ import { AtivacaoWaba } from '~/componentes/secoes/ativacao-waba';
 import { CarteiraAcesso } from '~/componentes/secoes/carteira-acesso';
 import { CartoesPrecos } from '~/componentes/secoes/cartoes-precos';
 import { ChamadaFinal } from '~/componentes/secoes/chamada-final';
+import { CompraLote } from '~/componentes/secoes/compra-lote';
 import { FaixaFatos } from '~/componentes/secoes/faixa-fatos';
 import { GestaoBms } from '~/componentes/secoes/gestao-bms';
+import { IndicacaoDestaque } from '~/componentes/secoes/indicacao-destaque';
 import { Hero } from '~/componentes/secoes/hero';
 import { JeitoAntigo } from '~/componentes/secoes/jeito-antigo';
 import { LandingVerificacao } from '~/componentes/secoes/landing-verificacao';
@@ -20,6 +22,7 @@ import { perguntasResumo } from '~/conteudo/perguntas-frequentes';
 import { conteudoSecaoPrecos, dadosOpcoesDdd } from '~/conteudo/precos';
 import {
   conteudoAtivacaoWaba,
+  conteudoCompraLote,
   conteudoGestaoBms,
   conteudoLandingVerificacao,
   conteudoRegras,
@@ -36,7 +39,7 @@ export const meta: Route.MetaFunction = () => [
 const precos = conteudoSecaoPrecos;
 
 // Ordem da Início: a promessa e a demonstração, o fluxo manual que o produto substitui, as duas
-// frentes de quem opera BM (ativação na WABA e BMs conectadas), os preços, o valor, as regras de
+// frentes de quem opera BM (ativação na WABA, compra em lote e BMs conectadas), os preços, a indicação, o valor, as regras de
 // cobrança, a carteira e o acesso, as objeções, o site de verificação e a chamada final.
 export default function PaginaInicio() {
   return (
@@ -45,6 +48,7 @@ export default function PaginaInicio() {
       <FaixaFatos {...conteudoInicio.fatos} />
       <JeitoAntigo {...conteudoInicio.jeitoAntigo} />
       <AtivacaoWaba {...conteudoAtivacaoWaba} />
+      <CompraLote {...conteudoCompraLote} />
       <GestaoBms {...conteudoGestaoBms} />
       {/* O id "niveis" fica para não quebrar âncoras antigas; a seção agora mostra os preços. */}
       <Secao rotuloId="titulo-precos" id="niveis">
@@ -71,6 +75,7 @@ export default function PaginaInicio() {
           </Link>
         </p>
       </Secao>
+      <IndicacaoDestaque />
       <ValorOperacao {...conteudoInicio.valor} />
       <RegrasSeguranca regras={conteudoRegras} />
       <CarteiraAcesso {...conteudoSeguranca} />

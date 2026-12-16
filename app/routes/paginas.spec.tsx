@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentType } from 'react';
 import { createRoutesStub } from 'react-router';
@@ -70,8 +70,10 @@ describe('conteúdo das páginas', () => {
       'titulo-fatos',
       'titulo-jeito-antigo',
       'titulo-ativacao-waba',
+      'titulo-lote',
       'titulo-bms',
       'titulo-precos',
+      'titulo-indicacao',
       'titulo-valor',
       'titulo-regras',
       'titulo-carteira-acesso',
@@ -111,6 +113,23 @@ describe('conteúdo das páginas', () => {
     expect(screen.getByRole('link', { name: 'Ver preços, bônus e indicação' })).toHaveAttribute(
       'href',
       '/precos',
+    );
+  });
+
+  it('Início mostra a indicação com o simulador, que recalcula o crédito', () => {
+    renderizarEm('/');
+    const secao = screen.getByRole('region', { name: /Indique quem opera BM/ });
+    const textoSecao = () => secao.textContent.replace(/\s/g, ' ');
+    // 10 pessoas × R$ 500,00 × 10% × 3 meses.
+    expect(textoSecao()).toContain('R$ 1.500,00');
+    expect(textoSecao()).toContain('75 números');
+    const pessoas = within(secao).getByLabelText('Pessoas que você indica');
+    // O jsdom não move controle deslizante pelo teclado: o valor muda pelo evento de mudança.
+    fireEvent.change(pessoas, { target: { value: '11' } });
+    expect(textoSecao()).toContain('R$ 1.650,00');
+    expect(within(secao).getByRole('link', { name: /Ver as regras da indicação/ })).toHaveAttribute(
+      'href',
+      '/precos#indicacao',
     );
   });
 

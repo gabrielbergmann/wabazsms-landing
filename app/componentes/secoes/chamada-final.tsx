@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react';
+import { Check, Gift } from 'lucide-react';
+import { Link } from 'react-router';
 import { ChamadaCriarConta } from '~/componentes/ui/chamada-criar-conta';
 import { ChipSim } from '~/componentes/ui/chip-sim';
 import { LinkEntrar } from '~/componentes/ui/link-entrar';
@@ -8,8 +9,17 @@ import { conteudoChamadaFinal } from '~/conteudo/produto';
 
 /** Chamada final (RF14): o verso do cartão do chip, com "Criar conta" e "Entrar". */
 export function ChamadaFinal() {
-  const { sobretitulo, titulo, texto, garantias, observacao, microcopia, empresa, duvida } =
-    conteudoChamadaFinal;
+  const {
+    sobretitulo,
+    titulo,
+    texto,
+    garantias,
+    observacao,
+    microcopia,
+    indicacao,
+    empresa,
+    duvida,
+  } = conteudoChamadaFinal;
   const whatsapp = linkWhatsapp();
   return (
     <section aria-labelledby="titulo-chamada-final" className="px-3 py-16 sm:px-5 sm:py-24">
@@ -30,6 +40,15 @@ export function ChamadaFinal() {
               <LinkEntrar local="chamada_final" variante="secundario" tamanho="xl" />
             </div>
             <p className="mt-4 text-sm text-texto-2">{microcopia}</p>
+            <p className="mt-6">
+              <Link
+                to={indicacao.caminho}
+                className="inline-flex items-center gap-2 rounded-full border border-texto/25 px-4 py-2 text-sm font-semibold transition-colors hover:border-acento"
+              >
+                <Gift aria-hidden="true" className="size-4 text-destaque" />
+                {indicacao.texto}
+              </Link>
+            </p>
           </div>
           <div className="lg:pb-1">
             <ChipSim className="w-24" />

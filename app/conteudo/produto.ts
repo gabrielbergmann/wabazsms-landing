@@ -2,7 +2,13 @@ import { formatarDinheiro } from '~/utilitarios/dinheiro';
 import { metaAprovada } from './estado-meta';
 import { conteudoGlobal } from './global';
 import { marca } from './marca';
-import { janelaMinutos, planosLanding, precoDddCentavos, recargaPix } from './valores';
+import {
+  janelaMinutos,
+  pedidosSimultaneos,
+  planosLanding,
+  precoDddCentavos,
+  recargaPix,
+} from './valores';
 
 // Seções usadas em mais de uma página (copy V2.1, copy2.md). Fatos do PRD; promessas e números vêm
 // de valores.ts. Onde há duas versões, `metaAprovada` escolhe: false = (a) "em breve", true = (b).
@@ -282,6 +288,64 @@ export const conteudoChamadaFinal = {
   ],
   observacao: conteudoGlobal.avisoPreco,
   microcopia: 'Você vê o valor antes de confirmar cada pedido.',
+  // REVISAR ANTES DE PUBLICAR: P38 — indicação: 10% de cada depósito do indicado por 90 dias
+  indicacao: { texto: 'Já usa? Indique e ganhe 10% de cada depósito.', caminho: '/#indicacao' },
   empresa: `O ${marca.produto} é da ${marca.empresa} e não é um produto da Meta nem do WhatsApp.`,
   duvida: 'Dúvida antes de recarregar?',
+} as const;
+
+// Compra em lote (lançamento, 16/12/2026): o mesmo pedido de sempre, para N números de uma vez.
+export const conteudoCompraLote = {
+  // REVISAR ANTES DE PUBLICAR: P41 — compra em lote: N números de uma vez, distribuídos entre WABAs, cada um com status próprio; recurso em lançamento
+  selo: 'Novo · compra em lote',
+  titulo: 'Dez números ao mesmo tempo. Um pedido só.',
+  // REVISAR ANTES DE PUBLICAR: P31 — versão (b): ativação direta na WABA, só depois do App Review da Meta e do ok do Gabriel
+  texto: metaAprovada
+    ? 'Escolha quantos números quer, o DDD e as WABAs de destino. O WabazSMS faz o processo de sempre em todos ao mesmo tempo: busca os números, espera os códigos e ativa cada um na sua WABA.'
+    : 'Escolha quantos números quer e o DDD. O WabazSMS faz o processo de sempre em todos ao mesmo tempo: busca os números e mostra cada código assim que ele chega.',
+  itens: [
+    'Escolha a quantidade e o DDD, aleatório ou fixo, numa tela só',
+    metaAprovada
+      ? 'Distribua os números entre as WABAs das suas BMs'
+      : 'Em breve: distribua os números entre as WABAs das suas BMs',
+    'Cada número com status próprio: um atraso não trava o lote',
+    // REVISAR ANTES DE PUBLICAR: P15 — sem código na janela, a reserva daquele número volta (RF-PED-05)
+    `Sem código em ${String(janelaMinutos)} min, a reserva daquele número volta sozinha`,
+  ],
+  // REVISAR ANTES DE PUBLICAR: P26 — até 30 pedidos em andamento por organização (RF-PED-10); pode mudar
+  limite: `Até ${String(pedidosSimultaneos)} números em andamento ao mesmo tempo, por organização.`,
+  // REVISAR ANTES DE PUBLICAR: P12 — números, WABAs e horários ilustrativos
+  mockup: {
+    legenda: 'Exemplo ilustrativo, dados fictícios.',
+    rotulo:
+      'Animação de uma compra em lote no app: dez números com DDD aleatório, distribuídos entre três WABAs; cada linha passa sozinha por busca do número, espera do código, código recebido e ativação na WABA, e uma delas termina com a reserva devolvida.',
+    endereco: 'app-sms.gowabaz.com/pedidos/lote/208',
+    titulo: 'Lote #208',
+    resumo: '10 números · DDD aleatório · 3 WABAs',
+    rotuloProgresso: 'concluídos',
+    colunas: { numero: 'Número', waba: 'WABA', status: 'Status' },
+    status: {
+      buscando: 'Buscando número',
+      aguardando: 'Aguardando código',
+      codigo: 'Código recebido',
+      ativando: metaAprovada ? 'Ativando na WABA' : 'Confirmando',
+      conectado: metaAprovada ? 'Conectado' : 'Concluído',
+      devolvido: 'Reserva devolvida',
+    },
+    // Ritmos diferentes por linha: o lote anda junto, mas cada número no seu tempo.
+    linhas: [
+      { numero: '+55 11 9●●●●-2048', waba: 'Atendimento', inicio: 0, espera: 2 },
+      { numero: '+55 21 9●●●●-7731', waba: 'Atendimento', inicio: 0, espera: 4 },
+      { numero: '+55 31 9●●●●-0954', waba: 'Campanhas', inicio: 1, espera: 3 },
+      { numero: '+55 41 9●●●●-6612', waba: 'Campanhas', inicio: 1, espera: 6 },
+      { numero: '+55 51 9●●●●-3307', waba: 'Vendas', inicio: 1, espera: 2 },
+      { numero: '+55 61 9●●●●-8840', waba: 'Vendas', inicio: 2, espera: 9, semCodigo: true },
+      { numero: '+55 71 9●●●●-1275', waba: 'Atendimento', inicio: 2, espera: 5 },
+      { numero: '+55 81 9●●●●-4419', waba: 'Campanhas', inicio: 2, espera: 3 },
+      { numero: '+55 85 9●●●●-5096', waba: 'Vendas', inicio: 3, espera: 7 },
+      { numero: '+55 19 9●●●●-2263', waba: 'Atendimento', inicio: 3, espera: 4 },
+    ],
+    pausar: 'Pausar demonstração',
+    retomar: 'Retomar demonstração',
+  },
 } as const;

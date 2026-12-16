@@ -159,8 +159,9 @@ export const conteudoInicio = {
     recursos: [
       {
         icone: 'numero',
-        titulo: 'Número brasileiro na hora',
-        texto: `DDD aleatório ou o DDD que você escolher. O código aparece na tela e, sem código em ${String(janelaMinutos)} min, a reserva volta.`,
+        titulo: 'Um número ou um lote inteiro',
+        // REVISAR ANTES DE PUBLICAR: P41 — compra em lote; recurso em lançamento
+        texto: `Um número ou dezenas de uma vez, com DDD aleatório ou fixo. O código aparece na tela e, sem código em ${String(janelaMinutos)} min, a reserva volta.`,
         link: { rotulo: 'Ver preços', caminho: '/precos' },
       },
       {

@@ -43,6 +43,13 @@ export const gruposPerguntas: readonly GrupoPerguntas[] = [
           : 'Em breve. Quando a Meta aprovar, o painel vai mostrar as WABAs, os números, a qualidade e o limite de mensagens de cada BM, e avisar quando uma pedir reautorização. Hoje essa visão não está disponível.',
       },
       {
+        id: 'compra-lote',
+        pergunta: 'Dá para comprar e ativar vários números de uma vez?',
+        // REVISAR ANTES DE PUBLICAR: P41 — compra em lote: N números de uma vez, entre WABAs, status por número; recurso em lançamento
+        // REVISAR ANTES DE PUBLICAR: P26 — até 30 pedidos em andamento por organização (RF-PED-10)
+        resposta: `Sim. Na compra em lote você escolhe a quantidade, o DDD e as WABAs de destino, e o processo corre em todos os números ao mesmo tempo, cada um com o seu status. O número que não receber o código tem a reserva devolvida sozinho, sem travar os outros. São até ${String(pedidosSimultaneos)} números em andamento por organização.`,
+      },
+      {
         id: 'precisa-bm',
         pergunta: 'Preciso conectar a BM para comprar um número?',
         resposta:

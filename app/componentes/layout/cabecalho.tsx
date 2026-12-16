@@ -44,9 +44,22 @@ export function Cabecalho() {
           <ul className="flex items-center gap-2">
             {conteudoGlobal.navegacao.map((item) => (
               <li key={item.caminho}>
-                <NavLink to={item.caminho} className={classeLinkNavegacao}>
-                  {item.rotulo}
-                </NavLink>
+                {'selo' in item ? (
+                  // Âncora da Início: link comum (NavLink marcaria "ativo" em toda a Início).
+                  <Link
+                    to={item.caminho}
+                    className="inline-flex items-center gap-1.5 rounded-padrao px-3 py-1.5 text-sm font-semibold text-texto-2 transition-colors hover:text-texto"
+                  >
+                    {item.rotulo}
+                    <span className="rounded-full bg-acento px-1.5 py-0.5 text-[10px] font-bold text-branco">
+                      {item.selo}
+                    </span>
+                  </Link>
+                ) : (
+                  <NavLink to={item.caminho} className={classeLinkNavegacao}>
+                    {item.rotulo}
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>
@@ -84,9 +97,22 @@ export function Cabecalho() {
           <ul className="space-y-1">
             {conteudoGlobal.navegacao.map((item) => (
               <li key={item.caminho}>
-                <NavLink to={item.caminho} className={classeLinkMovel} onClick={fecharMenu}>
-                  {item.rotulo}
-                </NavLink>
+                {'selo' in item ? (
+                  <Link
+                    to={item.caminho}
+                    className="flex items-center gap-2 rounded-padrao px-3 py-2.5 text-base font-medium text-texto-2 hover:bg-superficie-3"
+                    onClick={fecharMenu}
+                  >
+                    {item.rotulo}
+                    <span className="rounded-full bg-acento px-2 py-0.5 text-xs font-bold text-branco">
+                      {item.selo}
+                    </span>
+                  </Link>
+                ) : (
+                  <NavLink to={item.caminho} className={classeLinkMovel} onClick={fecharMenu}>
+                    {item.rotulo}
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>

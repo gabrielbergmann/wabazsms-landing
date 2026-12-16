@@ -84,8 +84,9 @@ export const condicoesPreco = `Recarga mínima de ${minimoRecarga} por Pix · sa
 
 export const conteudoSecaoPrecos = {
   sobretitulo: 'Preços',
-  titulo: 'Um preço por número, sem pacote.',
-  subtitulo: `${precoAleatorio} com DDD aleatório ou ${precoFixo} com o DDD que você escolher. O valor fica reservado no pedido e só vira cobrança quando o código chega.`,
+  // REVISAR ANTES DE PUBLICAR: P08 — "pague só quando o código chegar": regra de cobrança do RF-PED-05; revisar a redação com o jurídico
+  titulo: 'Escolha o DDD. Pague só quando o código chegar.',
+  subtitulo: `${precoAleatorio} por número com DDD aleatório ou ${precoFixo} com o DDD que você quiser. O valor fica reservado no pedido e volta para a carteira se o código não chegar.`,
   aviso: condicoesPreco,
   // REVISAR ANTES DE PUBLICAR: P37 — bônus de boas-vindas de R$ 10 no primeiro depósito, válido por 7 dias
   boasVindas: `Ganhe ${valorBoasVindas} de bônus no primeiro depósito.`,
@@ -230,4 +231,53 @@ export const conteudoPrecos = {
       'Linha do tempo do pedido, com o horário de cada etapa.',
     ],
   },
+} as const;
+
+/** Crédito de indicação na simulação: pessoas × depósito mensal × percentual × meses do prazo. */
+export function creditoSimulado(pessoas: number, depositoMensalCentavos: number): number {
+  const meses = indicacao.prazoDias / 30;
+  return Math.round((pessoas * depositoMensalCentavos * indicacao.percentual * meses) / 100);
+}
+
+// Bloco de indicação da Início: chamada visual com simulador; as regras completas ficam em /precos.
+export const conteudoIndicacaoInicio = {
+  sobretitulo: 'Indique e ganhe',
+  // REVISAR ANTES DE PUBLICAR: P38 — indicação: 10% de cada depósito do indicado por 90 dias, crédito sem saque e sem teto
+  titulo: `Indique quem opera BM. Ganhe ${String(indicacao.percentual)}% de cada depósito.`,
+  subtitulo: `Quem entra pelo seu link ganha ${valorBoasVindas} no primeiro Pix. Você ganha ${String(indicacao.percentual)}% de tudo o que essa pessoa depositar nos primeiros ${String(indicacao.prazoDias)} dias, sem teto, em crédito para comprar números.`,
+  passos: [
+    { icone: 'link', titulo: 'Copie o seu link', texto: 'Ele fica no painel da conta.' },
+    {
+      icone: 'presente',
+      titulo: `A pessoa ganha ${valorBoasVindas}`,
+      texto: `No primeiro Pix a partir de ${minimoRecarga}.`,
+    },
+    {
+      icone: 'carteira',
+      titulo: `Você ganha ${String(indicacao.percentual)}%`,
+      texto: `De cada depósito dela, por ${String(indicacao.prazoDias)} dias.`,
+    },
+  ],
+  simulador: {
+    titulo: 'Simule o seu crédito',
+    rotuloPessoas: 'Pessoas que você indica',
+    rotuloDeposito: 'Depósito de cada uma por mês',
+    pessoas: { minimo: 1, maximo: 30, passo: 1, inicial: 10 },
+    depositoCentavos: { minimo: 2000, maximo: 200000, passo: 1000, inicial: 50000 },
+    precoNumeroCentavos: precoDddCentavos.aleatorio,
+    aviso:
+      'Simulação. O crédito fica na carteira, serve só para comprar números e não pode ser sacado.',
+  },
+  conversa: {
+    chamada: 'A mensagem já vem pronta.',
+    apoio:
+      'Copie e mande nos grupos e para os colegas que compram número. O link leva direto para o cadastro, com o bônus de boas-vindas.',
+    rotulo: 'Mensagem pronta para mandar no WhatsApp',
+    contato: 'Grupo dos operadores',
+    hora: '10:42',
+    texto: conteudoPrecos.indicacao.mensagem.texto,
+    link: conteudoPrecos.indicacao.mensagem.link,
+    legenda: 'Exemplo ilustrativo. O link de cada conta aparece no painel.',
+  },
+  linkRegras: { rotulo: 'Ver as regras da indicação', caminho: '/precos#indicacao' },
 } as const;
