@@ -2,7 +2,7 @@ import { formatarDinheiro } from '~/utilitarios/dinheiro';
 import { metaAprovada } from './estado-meta';
 import { marca } from './marca';
 import type { SeoPagina } from './tipos';
-import { janelaMinutos, recargaPix, tentativasPorNivel } from './valores';
+import { bonusBoasVindas, janelaMinutos, precoDddCentavos, recargaPix } from './valores';
 
 // Copy V2.1 (copy2.md). Onde há duas versões, `metaAprovada` escolhe: false = (a) "em breve",
 // true = (b) direta. Cada bloco dos textos de WABA e BMs tem a mesma marcação nas duas.
@@ -29,7 +29,10 @@ export const conteudoInicio = {
       'Para quem opera várias BMs: número, código, ativação e status de cada BM num painel só. Você só é cobrado quando o código chega.',
     chamadaSecundaria: { rotulo: 'Ver como funciona', caminho: '/como-funciona' },
     garantias: [
-      `Pix pelo Mercado Pago, a partir de ${formatarDinheiro(recargaPix.minimoCentavos)}`,
+      // REVISAR ANTES DE PUBLICAR: P35 — preço por número por DDD (decisão do Miguel, 16/12/2026)
+      `${formatarDinheiro(precoDddCentavos.aleatorio)} por número, ${formatarDinheiro(precoDddCentavos.fixo)} com DDD fixo`,
+      // REVISAR ANTES DE PUBLICAR: P37 — bônus de boas-vindas de R$ 10 no primeiro depósito
+      `${formatarDinheiro(bonusBoasVindas.valorCentavos).replace(',00', '')} de bônus no primeiro depósito`,
       'Código na tela, sem instalar nada',
       // REVISAR ANTES DE PUBLICAR: P15 — janela de 20 minutos e reserva devolvida sem código (RF-PED-05)
       `Sem código em ${String(janelaMinutos)} min, a reserva volta`,
@@ -41,9 +44,8 @@ export const conteudoInicio = {
     legenda: 'Um pedido no app, do número à BM. Dados fictícios.',
     endereco: 'app-sms.gowabaz.com/pedidos/4821',
     rotuloPedido: 'Pedido #4821',
-    nivel: 'Gold',
-    // Sem preço: a página não cita valor por nível (P03); o valor aparece no app antes da compra.
-    rotuloValor: 'Valor do nível',
+    nivel: 'DDD aleatório',
+    rotuloValor: `Valor · ${formatarDinheiro(precoDddCentavos.aleatorio)}`,
     etapas: [
       'Criado',
       'Número obtido',
@@ -64,7 +66,7 @@ export const conteudoInicio = {
     janelaSegundos: janelaMinutos * 60,
     // A espera pelo SMS anda 37,5 vezes mais rápido: 4 s de demo = 2 min 30 s de janela, como na linha do tempo.
     escalaAguardando: 37.5,
-    tentativa: `Tentativa 1 de ${String(tentativasPorNivel.gold)}`,
+    notaJanela: 'até o código chegar',
     reservado: 'reservado na carteira',
     cobrado: 'cobrado da reserva',
     // REVISAR ANTES DE PUBLICAR: P21 — ativação na WABA mostrada como concluída na demonstração (BM e WABA fictícias)
@@ -89,39 +91,39 @@ export const conteudoInicio = {
   fatos: {
     titulo: `O ${marca.produto} em quatro fatos`,
     itens: [
-      // REVISAR ANTES DE PUBLICAR: P15 — janela de 20 minutos e "R$ 0" sem código (RF-PED-05); confirmar que vale para todos os níveis e fornecedores
+      // REVISAR ANTES DE PUBLICAR: P15 — janela de 20 minutos e "R$ 0" sem código (RF-PED-05); confirmar que vale para DDD aleatório e DDD fixo
       { valor: `${String(janelaMinutos)} min`, rotulo: 'de janela para o código chegar' },
       { valor: 'R$ 0', rotulo: 'cobrado quando o código não chega' },
       {
         valor: formatarDinheiro(recargaPix.minimoCentavos).replace(',00', ''),
         rotulo: 'de recarga mínima por Pix, com saldo sem validade',
       },
-      // REVISAR ANTES DE PUBLICAR: P04 — até 3 tentativas no Gold, com troca automática de fornecedor
+      // REVISAR ANTES DE PUBLICAR: P37 — bônus de boas-vindas de R$ 10 no primeiro depósito, válido por 7 dias
       {
-        valor: `até ${String(tentativasPorNivel.gold)}`,
-        rotulo: 'tentativas no Gold, com troca automática de fornecedor',
+        valor: formatarDinheiro(bonusBoasVindas.valorCentavos).replace(',00', ''),
+        rotulo: 'de bônus no primeiro depósito',
       },
     ],
   },
   jeitoAntigo: {
     sobretitulo: 'O jeito antigo',
-    titulo: 'Um site por fornecedor. Um código copiado à mão. Uma aba por BM.',
+    titulo: 'Um login por site. Um código copiado à mão. Uma aba por BM.',
     subtitulo:
       'Quem opera várias BMs conhece a rotina: saldo preso em cada painel, número que não recebe o SMS e o código colado na Meta, BM por BM.',
     antes: {
       titulo: 'Antes',
       abas: [
-        { nome: 'Fornecedor A', alerta: 'Saldo: US$ 3,17' },
-        { nome: 'Fornecedor B', alerta: 'Sem número disponível' },
-        { nome: 'Fornecedor C', alerta: 'SMS não chegou' },
-        { nome: 'Fornecedor D', alerta: 'Sessão expirada' },
+        { nome: 'Site A', alerta: 'Saldo: US$ 3,17' },
+        { nome: 'Site B', alerta: 'Sem número disponível' },
+        { nome: 'Site C', alerta: 'SMS não chegou' },
+        { nome: 'Site D', alerta: 'Sessão expirada' },
       ],
       itens: [
-        'Comprar o número em um fornecedor, com um login e um saldo por site',
+        'Comprar o número em vários sites, com um login e um saldo em cada um',
         'Número que não recebe o código, e o saldo fica preso lá',
         'Copiar o código do painel e colar na Meta, BM por BM',
         'Abrir cada BM numa aba para ver status, qualidade e limite',
-        'Voltar ao fornecedor sempre que o número não funciona',
+        'Voltar ao site sempre que o número não funciona',
       ],
     },
     depois: {
@@ -129,9 +131,9 @@ export const conteudoInicio = {
       resumo: '1 painel · BMs, números e carteira',
       // REVISAR ANTES DE PUBLICAR: P12 — pedidos, números e código ilustrativos
       pedidos: [
-        { nivel: 'Gold', numero: '9●●●●-2048', estado: 'Código 318 462', tom: 'entregue' },
-        { nivel: 'Silver', numero: '9●●●●-7731', estado: 'Aguardando SMS', tom: 'aguardando' },
-        { nivel: 'Bronze', numero: '9●●●●-0954', estado: 'Reserva devolvida', tom: 'devolvido' },
+        { nivel: 'DDD 11', numero: '9●●●●-2048', estado: 'Código 318 462', tom: 'entregue' },
+        { nivel: 'DDD 31', numero: '9●●●●-7731', estado: 'Aguardando SMS', tom: 'aguardando' },
+        { nivel: 'DDD 21', numero: '9●●●●-0954', estado: 'Reserva devolvida', tom: 'devolvido' },
       ],
       itens: metaAprovada
         ? [
@@ -141,7 +143,7 @@ export const conteudoInicio = {
             'Sem código na janela, a reserva volta inteira',
           ]
         : [
-            'Um login, uma carteira e o número escolhido entre vários fornecedores',
+            'Um login, uma carteira e o DDD que você escolher',
             'Sem código na janela, a reserva volta inteira',
             'Em breve: número cadastrado direto na WABA, sem copiar e colar',
             'Em breve: status, qualidade e limite de cada BM no mesmo painel',
@@ -150,17 +152,67 @@ export const conteudoInicio = {
   },
   valor: {
     sobretitulo: 'Por que não um número avulso',
-    titulo: 'O que vem junto com cada número.',
-    // REVISAR ANTES DE PUBLICAR: P25 — justificativa de valor sem citar preço; hipótese de posicionamento (copy2.md)
+    titulo: 'Não é só o número. É a operação inteira num painel.',
+    // REVISAR ANTES DE PUBLICAR: P25 — justificativa de valor sem citar preço de terceiros; hipótese de posicionamento (copy2.md)
     texto:
-      'Um site avulso entrega um código. Aqui, cada pedido também traz a escolha automática do fornecedor, a carteira com extrato, a reserva devolvida e a ligação com as suas BMs.',
-    itens: [
-      'O fornecedor é escolhido pelo nível, sem você trocar de site',
-      'Uma carteira em reais, com extrato dos pedidos exportável',
-      'Login com duas etapas e acesso por perfis',
-      'Reserva devolvida quando o código não chega',
-    ],
-    aviso: 'Se você só precisa de um código de vez em quando, um número avulso pode servir.',
+      'Num site avulso, você compra o número e resolve o resto em outras abas. No WabazSMS, a compra, a ativação, as BMs e a verificação da empresa ficam no mesmo lugar.',
+    recursos: [
+      {
+        icone: 'numero',
+        titulo: 'Número brasileiro na hora',
+        texto: `DDD aleatório ou o DDD que você escolher. O código aparece na tela e, sem código em ${String(janelaMinutos)} min, a reserva volta.`,
+        link: { rotulo: 'Ver preços', caminho: '/precos' },
+      },
+      {
+        icone: 'waba',
+        titulo: 'Ativação direta na WABA',
+        // REVISAR ANTES DE PUBLICAR: P31 — versão (b): ativação direta na WABA, só depois do App Review da Meta e do ok do Gabriel
+        texto: metaAprovada
+          ? 'O número comprado entra na sua WABA e o código é confirmado na Meta, sem copiar e colar.'
+          : 'Em breve: o número comprado vai entrar na sua WABA com o código confirmado na Meta, sem copiar e colar.',
+        link: { rotulo: 'Como a ativação funciona', caminho: '#ativacao-waba' },
+      },
+      {
+        icone: 'bms',
+        titulo: 'Visão geral das suas BMs',
+        // REVISAR ANTES DE PUBLICAR: P32 — versão (b): BMs, WABAs, números, limite e qualidade vindos da Meta; só depois do App Review
+        texto: metaAprovada
+          ? 'Conectado à Meta: cada BM, WABA e número num painel só, com o limite de disparo e a qualidade de cada um.'
+          : 'Em breve, conectado à Meta: cada BM, WABA e número num painel só, com o limite de disparo e a qualidade de cada um.',
+        link: { rotulo: 'Ver o painel de BMs', caminho: '#bms' },
+      },
+      {
+        icone: 'restricao',
+        titulo: 'BM com restrição em destaque',
+        // REVISAR ANTES DE PUBLICAR: P40 — BM com restrição da Meta marcada no painel; depende dos dados que a API da Meta expõe e do App Review
+        texto:
+          'BM com restrição da Meta ou pedindo reautorização aparece marcada, antes de você tentar ativar um número nela.',
+        link: { rotulo: 'Ver o painel de BMs', caminho: '#bms' },
+      },
+      {
+        icone: 'landing',
+        titulo: 'Landing para verificar a BM',
+        // REVISAR ANTES DE PUBLICAR: P23 — landing de verificação; recurso em rascunho, "apoia, não garante"
+        selo: 'Em breve',
+        texto:
+          'Uma página institucional da empresa, com Política de Privacidade e Termos, montada por um formulário guiado para a verificação na Meta.',
+        link: { rotulo: 'Ver a landing de verificação', caminho: '#verificacao-bm' },
+      },
+      {
+        icone: 'carteira',
+        titulo: 'Carteira para a equipe',
+        // REVISAR ANTES DE PUBLICAR: P36 — bônus por depósito; o app ainda não aplica
+        texto:
+          'Pix com bônus por depósito, extrato de cada pedido e acesso por perfis para quem opera com você.',
+        link: { rotulo: 'Ver carteira e acesso', caminho: '#carteira-acesso' },
+      },
+    ] satisfies readonly {
+      icone: 'numero' | 'waba' | 'bms' | 'restricao' | 'landing' | 'carteira';
+      titulo: string;
+      texto: string;
+      selo?: string;
+      link: { rotulo: string; caminho: string };
+    }[],
   },
   perguntas: {
     sobretitulo: 'Antes de criar a conta',

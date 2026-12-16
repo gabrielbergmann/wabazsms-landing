@@ -2,7 +2,7 @@ import { formatarDinheiro } from '~/utilitarios/dinheiro';
 import { metaAprovada } from './estado-meta';
 import { conteudoGlobal } from './global';
 import { marca } from './marca';
-import { janelaMinutos, planosLanding, recargaPix } from './valores';
+import { janelaMinutos, planosLanding, precoDddCentavos, recargaPix } from './valores';
 
 // Seções usadas em mais de uma página (copy V2.1, copy2.md). Fatos do PRD; promessas e números vêm
 // de valores.ts. Onde há duas versões, `metaAprovada` escolhe: false = (a) "em breve", true = (b).
@@ -19,26 +19,24 @@ export const conteudoPassos = {
     {
       id: 'recarga',
       titulo: 'Recarregue por Pix',
-      // REVISAR ANTES DE PUBLICAR: P19 — carteira: Pix a partir de R$ 10,00, saldo sem validade e sem devolução em dinheiro
+      // REVISAR ANTES DE PUBLICAR: P19 — carteira: Pix a partir de R$ 20,00, saldo sem validade e sem devolução em dinheiro
       texto: `Pelo Mercado Pago, a partir de ${minimo}. O saldo entra quando o pagamento é confirmado e não expira.`,
     },
     {
-      id: 'nivel',
-      titulo: 'Escolha o nível',
-      texto:
-        'Bronze, Silver ou Gold. Você vê o valor antes de confirmar, e o valor fica só reservado.',
+      id: 'ddd',
+      titulo: 'Escolha o DDD',
+      // REVISAR ANTES DE PUBLICAR: P35 — preço por número por DDD (decisão do Miguel, 16/12/2026)
+      texto: `Aleatório por ${formatarDinheiro(precoDddCentavos.aleatorio)} ou o DDD que você quiser por ${formatarDinheiro(precoDddCentavos.fixo)}. O valor fica só reservado.`,
     },
     {
       id: 'numero',
       titulo: 'Receba o número',
-      // REVISAR ANTES DE PUBLICAR: P16 — o pedido escolhe o fornecedor pela regra do nível; roteamento pronto, pedidos ainda em rascunho
-      texto:
-        'O pedido escolhe o fornecedor pela regra do nível e o número brasileiro aparece na tela.',
+      texto: 'O número brasileiro aparece na tela, pronto para copiar no WhatsApp.',
     },
     {
       id: 'codigo',
       titulo: 'Veja o código',
-      // REVISAR ANTES DE PUBLICAR: P18 — código na tela assim que chega; o tempo real depende do fornecedor, sem prazo na copy
+      // REVISAR ANTES DE PUBLICAR: P18 — código na tela assim que chega; o tempo real não é medido, sem prazo na copy
       // REVISAR ANTES DE PUBLICAR: P15 — sem código na janela, a reserva volta inteira (RF-PED-05)
       texto:
         'O SMS chega e o código aparece na tela. Sem código na janela, a reserva volta inteira.',
@@ -55,7 +53,7 @@ export const conteudoPassos = {
   },
   miniaturas: {
     pix: { rotulo: 'Recarga Pix', valor: formatarDinheiro(10000), status: 'Confirmado' },
-    niveis: ['Bronze', 'Silver', 'Gold'],
+    ddds: ['Aleatório', 'DDD 11'],
     numero: { rotulo: 'Seu número', valor: '+55 11 9●●●●-2048' },
     codigo: { rotulo: 'Código', digitos: ['3', '1', '8', '4', '6', '2'], status: 'Recebido' },
   },
@@ -76,6 +74,8 @@ export const conteudoGestaoBms = {
     'Sem número para terminar o Embedded Signup? Compre um no WabazSMS e veja o código na tela durante o fluxo.',
     'Sincronização com a Meta a cada 6 horas e sempre que você pedir.',
     'BM que pede reautorização fica marcada e não recebe ativações até ser reautorizada.',
+    // REVISAR ANTES DE PUBLICAR: P40 — BM com restrição da Meta marcada no painel; depende dos dados que a API da Meta expõe
+    'BM com restrição da Meta aparece marcada, com o aviso no painel.',
     'Os dados de qualidade e limite vêm da Meta e podem mudar.',
   ],
   aviso: 'A decisão sobre cada número e cada conta é da Meta.',
@@ -146,7 +146,7 @@ export const conteudoAtivacaoWaba = {
   fluxo: [
     { titulo: 'Número adicionado na WABA', detalhe: 'com o nome de exibição que você informou' },
     { titulo: 'SMS pedido à Meta', detalhe: 'direto pela API da Meta' },
-    { titulo: 'Código capturado', detalhe: 'assim que o fornecedor recebe o SMS' },
+    { titulo: 'Código capturado', detalhe: 'assim que o SMS chega' },
     { titulo: 'Código confirmado na Meta', detalhe: 'sem copiar, sem colar' },
     { titulo: 'Número registrado', detalhe: 'com PIN de verificação em duas etapas' },
   ],
@@ -219,7 +219,7 @@ export const conteudoRegras = {
       // REVISAR ANTES DE PUBLICAR: P27 — "código entregue é venda concluída", mesmo que a Meta recuse o número depois; regra de cobrança que consta nos Termos
       titulo: 'Código entregue é venda concluída.',
       texto:
-        'Depois que o código chega, a compra está fechada, mesmo que a Meta recuse o número depois. O fornecedor também não devolve.',
+        'Depois que o código chega, a compra está fechada, mesmo que a Meta recuse o número depois.',
     },
     {
       numero: '03',
@@ -272,12 +272,13 @@ export const conteudoChamadaFinal = {
   titulo: 'Crie a conta e faça o primeiro pedido.',
   // REVISAR ANTES DE PUBLICAR: P31 — versão (b): só depois do App Review da Meta e do ok do Gabriel
   texto: metaAprovada
-    ? 'Recarregue por Pix, escolha o nível e, se tiver BM, ative o número direto na WABA. Você só é cobrado quando o código chega.'
-    : 'Recarregue por Pix, escolha o nível e veja o código na tela. Você só é cobrado quando o código chega.',
+    ? 'Recarregue por Pix, escolha o DDD e, se tiver BM, ative o número direto na WABA. Você só é cobrado quando o código chega.'
+    : 'Recarregue por Pix, escolha o DDD e veja o código na tela. Você só é cobrado quando o código chega.',
   garantias: [
+    // REVISAR ANTES DE PUBLICAR: P37 — bônus de boas-vindas de R$ 10 no primeiro depósito
+    'R$ 10 de bônus no primeiro depósito',
     'Sem código na janela, a reserva volta',
     'Saldo sem validade',
-    'Só WhatsApp, só números do Brasil',
   ],
   observacao: conteudoGlobal.avisoPreco,
   microcopia: 'Você vê o valor antes de confirmar cada pedido.',

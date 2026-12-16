@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import type { Route } from './+types/inicio';
 import { AtivacaoWaba } from '~/componentes/secoes/ativacao-waba';
 import { CarteiraAcesso } from '~/componentes/secoes/carteira-acesso';
-import { CartoesNiveis } from '~/componentes/secoes/cartoes-niveis';
+import { CartoesPrecos } from '~/componentes/secoes/cartoes-precos';
 import { ChamadaFinal } from '~/componentes/secoes/chamada-final';
 import { FaixaFatos } from '~/componentes/secoes/faixa-fatos';
 import { GestaoBms } from '~/componentes/secoes/gestao-bms';
@@ -16,8 +16,8 @@ import { ValorOperacao } from '~/componentes/secoes/valor-operacao';
 import { CabecalhoSecao } from '~/componentes/ui/cabecalho-secao';
 import { Secao } from '~/componentes/ui/secao';
 import { conteudoInicio } from '~/conteudo/inicio';
-import { conteudoSecaoNiveis, dadosNiveis } from '~/conteudo/niveis';
 import { perguntasResumo } from '~/conteudo/perguntas-frequentes';
+import { conteudoSecaoPrecos, dadosOpcoesDdd } from '~/conteudo/precos';
 import {
   conteudoAtivacaoWaba,
   conteudoGestaoBms,
@@ -33,10 +33,10 @@ export const meta: Route.MetaFunction = () => [
   ...dadosEstruturadosBase(),
 ];
 
-const niveis = conteudoSecaoNiveis;
+const precos = conteudoSecaoPrecos;
 
 // Ordem da Início: a promessa e a demonstração, o fluxo manual que o produto substitui, as duas
-// frentes de quem opera BM (ativação na WABA e BMs conectadas), os níveis, o valor, as regras de
+// frentes de quem opera BM (ativação na WABA e BMs conectadas), os preços, o valor, as regras de
 // cobrança, a carteira e o acesso, as objeções, o site de verificação e a chamada final.
 export default function PaginaInicio() {
   return (
@@ -46,20 +46,24 @@ export default function PaginaInicio() {
       <JeitoAntigo {...conteudoInicio.jeitoAntigo} />
       <AtivacaoWaba {...conteudoAtivacaoWaba} />
       <GestaoBms {...conteudoGestaoBms} />
-      <Secao rotuloId="titulo-niveis" id="niveis">
+      {/* O id "niveis" fica para não quebrar âncoras antigas; a seção agora mostra os preços. */}
+      <Secao rotuloId="titulo-precos" id="niveis">
         <CabecalhoSecao
-          id="titulo-niveis"
-          sobretitulo={niveis.sobretitulo}
-          titulo={niveis.titulo}
-          subtitulo={niveis.subtitulo}
+          id="titulo-precos"
+          sobretitulo={precos.sobretitulo}
+          titulo={precos.titulo}
+          subtitulo={precos.subtitulo}
         />
-        <CartoesNiveis niveis={dadosNiveis} aviso={niveis.aviso} localChamada="niveis" />
+        <p className="mx-auto mt-6 w-fit rounded-full bg-destaque-suave px-4 py-1.5 text-center text-sm font-semibold text-destaque-forte">
+          {precos.boasVindas}
+        </p>
+        <CartoesPrecos opcoes={dadosOpcoesDdd} aviso={precos.aviso} localChamada="precos" />
         <p className="mt-3 text-center">
           <Link
-            to={niveis.linkComparar.caminho}
+            to={precos.linkPrecos.caminho}
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-destaque"
           >
-            {niveis.linkComparar.rotulo}
+            {precos.linkPrecos.rotulo}
             <ArrowRight
               aria-hidden="true"
               className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"

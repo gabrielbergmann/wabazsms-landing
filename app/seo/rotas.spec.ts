@@ -38,7 +38,7 @@ describe('lista única de rotas', () => {
     expect(caminhosPreRenderizados).toEqual([
       '/',
       '/como-funciona',
-      '/niveis',
+      '/precos',
       '/perguntas-frequentes',
       '/termos',
       '/privacidade',

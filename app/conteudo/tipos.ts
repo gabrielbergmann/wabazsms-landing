@@ -7,7 +7,7 @@ export interface SeoPagina {
   indexar?: boolean;
 }
 
-export type IdNivel = 'bronze' | 'silver' | 'gold';
+export type IdOpcaoDdd = 'aleatorio' | 'fixo';
 
 export interface CabecalhoDePagina {
   sobretitulo: string;

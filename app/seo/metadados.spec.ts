@@ -12,7 +12,7 @@ const config = {
 
 describe('montarMeta', () => {
   const meta = montarMeta(
-    { titulo: 'Níveis', descricao: 'Compare os níveis.', caminho: '/niveis' },
+    { titulo: 'Níveis', descricao: 'Compare os níveis.', caminho: '/precos' },
     config,
   );
 
@@ -25,9 +25,9 @@ describe('montarMeta', () => {
     expect(meta).toContainEqual({
       tagName: 'link',
       rel: 'canonical',
-      href: 'https://sms.exemplo.dev/niveis',
+      href: 'https://sms.exemplo.dev/precos',
     });
-    expect(meta).toContainEqual({ property: 'og:url', content: 'https://sms.exemplo.dev/niveis' });
+    expect(meta).toContainEqual({ property: 'og:url', content: 'https://sms.exemplo.dev/precos' });
     expect(meta).toContainEqual({
       property: 'og:image',
       content: 'https://sms.exemplo.dev/imagem-social.png',

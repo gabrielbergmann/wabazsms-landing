@@ -9,8 +9,8 @@ import { perguntasResumo, todasPerguntas } from '~/conteudo/perguntas-frequentes
 import PaginaComoFunciona from './como-funciona';
 import PaginaInicio from './inicio';
 import PaginaNaoEncontrada from './nao-encontrada';
-import PaginaNiveis from './niveis';
 import PaginaPerguntasFrequentes from './perguntas-frequentes';
+import PaginaPrecos from './precos';
 import PaginaPrivacidade from './privacidade';
 import PaginaQualquerOutra from './qualquer-outra';
 import PaginaTermos from './termos';
@@ -18,7 +18,7 @@ import PaginaTermos from './termos';
 const paginas: [string, ComponentType][] = [
   ['/', PaginaInicio],
   ['/como-funciona', PaginaComoFunciona],
-  ['/niveis', PaginaNiveis],
+  ['/precos', PaginaPrecos],
   ['/perguntas-frequentes', PaginaPerguntasFrequentes],
   ['/termos', PaginaTermos],
   ['/privacidade', PaginaPrivacidade],
@@ -71,7 +71,7 @@ describe('conteúdo das páginas', () => {
       'titulo-jeito-antigo',
       'titulo-ativacao-waba',
       'titulo-bms',
-      'titulo-niveis',
+      'titulo-precos',
       'titulo-valor',
       'titulo-regras',
       'titulo-carteira-acesso',
@@ -85,13 +85,15 @@ describe('conteúdo das páginas', () => {
     ).toHaveAttribute('href', '/como-funciona');
   });
 
-  it('Início não cita preço, mostra BMs, regras e perguntas de objeção', () => {
+  it('Início mostra os preços por DDD, BMs, regras e perguntas de objeção', () => {
     renderizarEm('/');
     const texto = textoDaPagina().replace(/\s/g, ' ');
-    // Nenhum preço por nível, nem na demonstração do pedido.
+    // Os preços provisórios antigos por nível não aparecem mais.
     for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) {
       expect(texto).not.toContain(preco);
     }
+    expect(texto).toContain('R$ 20,00');
+    expect(texto).toContain('R$ 22,00');
     expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
     // Landing de verificação e API seguem como "em breve"; a ativação na WABA e as BMs não.
     expect(screen.getByText('Em breve · verificação da empresa')).toBeInTheDocument();
@@ -99,13 +101,17 @@ describe('conteúdo das páginas', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: /Cada BM, WABA e número num painel só/ }),
     ).toBeInTheDocument();
-    expect(texto).toContain(conteudoGlobal.avisoPreco);
+    expect(texto).toContain(conteudoGlobal.avisoPreco.replace(/\s/g, ' '));
     expect(texto).toContain('Código entregue é venda concluída.');
     expect(texto).toContain('não é devolvido em dinheiro');
     for (const pergunta of perguntasResumo) expect(texto).toContain(pergunta.pergunta);
-    for (const nivel of ['Bronze', 'Silver', 'Gold']) {
-      expect(screen.getByRole('heading', { level: 3, name: nivel })).toBeInTheDocument();
+    for (const opcao of ['DDD aleatório', 'DDD fixo']) {
+      expect(screen.getByRole('heading', { level: 3, name: opcao })).toBeInTheDocument();
     }
+    expect(screen.getByRole('link', { name: 'Ver preços, bônus e indicação' })).toHaveAttribute(
+      'href',
+      '/precos',
+    );
   });
 
   it('Como funciona mostra a landing de verificação com prazos e o aviso da Meta', () => {
@@ -115,15 +121,24 @@ describe('conteúdo das páginas', () => {
     expect(texto).toContain('A aprovação é decisão da Meta e não é garantida.');
   });
 
-  it('Níveis mostra tentativas e a tabela de comparação, sem preço por nível', () => {
-    renderizarEm('/niveis');
+  it('Preços mostra as duas opções, a tabela de bônus, o exemplo e a indicação', () => {
+    renderizarEm('/precos');
     const texto = textoDaPagina().replace(/\s/g, ' ');
-    for (const preco of ['R$ 9,00', 'R$ 13,00', 'R$ 19,00']) expect(texto).not.toContain(preco);
-    expect(texto).toContain('Aparece no app antes da compra');
-    expect(texto).toContain('Até 3 tentativas');
-    expect(
-      screen.getByRole('table', { name: 'Comparação dos níveis Bronze, Silver e Gold' }),
-    ).toBeInTheDocument();
+    expect(texto).toContain('R$ 20,00');
+    expect(texto).toContain('R$ 22,00');
+    expect(texto).toContain('Recarga mínima de R$ 20,00 por Pix');
+    expect(texto).toContain('saldo sem validade');
+    const tabela = screen.getByRole('table', {
+      name: 'Bônus por faixa de depósito e preço real de cada número com o bônus',
+    });
+    expect(within(tabela).getAllByRole('row')).toHaveLength(5);
+    expect(texto).toContain('R$ 1.000,00 viram R$ 1.330,00');
+    expect(texto).toContain('R$ 15,04');
+    expect(texto).toContain('10 × DDD aleatório');
+    expect(texto).toContain('R$ 200,00');
+    expect(document.getElementById('indicacao')).not.toBeNull();
+    expect(texto).toContain('Não pode ser sacado');
+    expect(texto).not.toContain('[PLACEHOLDER]');
   });
 
   it('cada "Criar conta" fora do cabeçalho aponta para o cadastro', () => {
@@ -193,12 +208,12 @@ describe('menu móvel', () => {
     const menu = document.getElementById(fechar.getAttribute('aria-controls') ?? '');
     expect(menu).toBeVisible();
 
-    await usuario.click(within(menu ?? document.body).getByRole('link', { name: 'Níveis' }));
+    await usuario.click(within(menu ?? document.body).getByRole('link', { name: 'Preços' }));
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Três níveis.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Um preço por número.');
   });
 
   it('fecha com Esc', async () => {

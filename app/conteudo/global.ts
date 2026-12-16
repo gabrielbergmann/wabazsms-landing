@@ -1,5 +1,7 @@
+import { formatarDinheiro } from '~/utilitarios/dinheiro';
 import { metaAprovada } from './estado-meta';
 import { marca } from './marca';
+import { precoDddCentavos } from './valores';
 
 export const conteudoGlobal = {
   chamadaCriarConta: 'Criar conta',
@@ -8,11 +10,12 @@ export const conteudoGlobal = {
   inicio: `${marca.produto}, página inicial`,
   navegacao: [
     { rotulo: 'Como funciona', caminho: '/como-funciona' },
-    { rotulo: 'Níveis', caminho: '/niveis' },
+    { rotulo: 'Preços', caminho: '/precos' },
     { rotulo: 'Perguntas', caminho: '/perguntas-frequentes' },
   ],
   menu: { abrir: 'Abrir menu', fechar: 'Fechar menu', rotuloNavegacao: 'Navegação principal' },
-  avisoPreco: 'O valor exato de cada nível aparece no app antes da compra.',
+  // REVISAR ANTES DE PUBLICAR: P35 — preço por número por DDD (decisão do Miguel, 16/12/2026)
+  avisoPreco: `${formatarDinheiro(precoDddCentavos.aleatorio)} por número com DDD aleatório e ${formatarDinheiro(precoDddCentavos.fixo)} com DDD fixo.`,
   rodape: {
     descricao:
       'Números virtuais brasileiros para WhatsApp, com ativação direta na WABA. Você só é cobrado quando o código chega.',
@@ -22,7 +25,8 @@ export const conteudoGlobal = {
         titulo: 'Produto',
         links: [
           { rotulo: 'Como funciona', caminho: '/como-funciona' },
-          { rotulo: 'Níveis', caminho: '/niveis' },
+          { rotulo: 'Preços', caminho: '/precos' },
+          { rotulo: 'Indique e ganhe', caminho: '/precos#indicacao' },
           { rotulo: 'Perguntas frequentes', caminho: '/perguntas-frequentes' },
         ],
       },

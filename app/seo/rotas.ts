@@ -2,7 +2,7 @@
 export const paginasPublicadas = [
   { caminho: '/', arquivo: 'routes/inicio.tsx' },
   { caminho: '/como-funciona', arquivo: 'routes/como-funciona.tsx' },
-  { caminho: '/niveis', arquivo: 'routes/niveis.tsx' },
+  { caminho: '/precos', arquivo: 'routes/precos.tsx' },
   { caminho: '/perguntas-frequentes', arquivo: 'routes/perguntas-frequentes.tsx' },
   { caminho: '/termos', arquivo: 'routes/termos.tsx' },
   { caminho: '/privacidade', arquivo: 'routes/privacidade.tsx' },

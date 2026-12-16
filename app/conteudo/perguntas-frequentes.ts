@@ -2,7 +2,20 @@ import { formatarDinheiro } from '~/utilitarios/dinheiro';
 import { metaAprovada } from './estado-meta';
 import { marca } from './marca';
 import type { GrupoPerguntas, Pergunta, SeoPagina } from './tipos';
-import { janelaMinutos, pedidosSimultaneos, recargaPix } from './valores';
+import {
+  bonusBoasVindas,
+  faixasBonusDeposito,
+  indicacao,
+  janelaMinutos,
+  pedidosSimultaneos,
+  precoDddCentavos,
+  recargaPix,
+} from './valores';
+
+const reais = formatarDinheiro;
+const maiorFaixa = faixasBonusDeposito.reduce((maior, faixa) =>
+  faixa.percentual > maior.percentual ? faixa : maior,
+);
 
 // Copy V2.1 (copy2.md). A ordem dos grupos segue o foco do hero: WABA e BM primeiro. Onde há duas
 // versões, `metaAprovada` escolhe: false = (a) "em breve", true = (b) direta.
@@ -80,13 +93,13 @@ export const gruposPerguntas: readonly GrupoPerguntas[] = [
         pergunta: 'Por que pagar mais que um número avulso?',
         // REVISAR ANTES DE PUBLICAR: P25 — justificativa de valor sem citar preço nem comparar com terceiros; hipótese de posicionamento
         resposta:
-          'Um número avulso entrega um código. No WabazSMS você paga também pela escolha entre fornecedores, pela carteira com extrato dos pedidos e pela reserva devolvida; o cadastro na WABA e o status das BMs também entram no preço. Se você só precisa de um código de vez em quando, um site avulso pode servir.',
+          'Um número avulso entrega um código. No WabazSMS você paga também pela escolha do DDD, pela carteira com extrato dos pedidos e pela reserva devolvida; o cadastro na WABA e o status das BMs também entram no preço. Se você só precisa de um código de vez em quando, um site avulso pode servir.',
       },
       {
         id: 'codigo-nao-chegou',
         pergunta: 'E se o código não chegar?',
-        // REVISAR ANTES DE PUBLICAR: P15 — janela de 20 minutos e reserva devolvida; novo SMS depende do fornecedor
-        resposta: `A reserva volta inteira para a carteira. Se o código não chegar em ${String(janelaMinutos)} minutos, o pedido é cancelado no fornecedor e você não paga. Enquanto a janela estiver aberta e o fornecedor permitir, você pede um novo SMS no mesmo número. Dá também para cancelar depois do tempo mínimo do fornecedor.`,
+        // REVISAR ANTES DE PUBLICAR: P15 — janela de 20 minutos e reserva devolvida; novo SMS depende do número
+        resposta: `A reserva volta inteira para a carteira. Se o código não chegar em ${String(janelaMinutos)} minutos, o pedido é cancelado e você não paga. Enquanto a janela estiver aberta, você pede um novo SMS no mesmo número quando ele permitir. Dá também para cancelar depois de um tempo mínimo.`,
       },
       {
         id: 'dinheiro-preso',
@@ -128,12 +141,42 @@ export const gruposPerguntas: readonly GrupoPerguntas[] = [
         resposta:
           'Não. Só WhatsApp e só números do Brasil. Telegram, bancos e gov.br não são atendidos.',
       },
+    ],
+  },
+  {
+    titulo: 'Preços, bônus e indicação',
+    perguntas: [
       {
-        id: 'diferenca-niveis',
-        pergunta: 'Qual a diferença entre Bronze, Silver e Gold?',
-        // REVISAR ANTES DE PUBLICAR: P17 — "maior taxa de entrega medida" exige medição publicável; sem o dado, cortar a frase
+        id: 'quanto-custa',
+        pergunta: 'Quanto custa um número?',
+        // REVISAR ANTES DE PUBLICAR: P35 — preço por número por DDD (decisão do Miguel, 16/12/2026); o app ainda vende por nível
+        resposta: `${reais(precoDddCentavos.aleatorio)} com DDD aleatório e ${reais(precoDddCentavos.fixo)} com o DDD que você escolher. O valor aparece antes de você confirmar, fica reservado no pedido e só vira cobrança quando o código chega. Sem plano e sem pacote.`,
+      },
+      {
+        id: 'ddd-aleatorio-fixo',
+        pergunta: 'Qual a diferença entre DDD aleatório e DDD fixo?',
         resposta:
-          'Bronze usa o fornecedor mais barato, uma tentativa. Silver troca de fornecedor se o primeiro falhar, até 2 tentativas. Gold vai ao fornecedor com a maior taxa de entrega medida e tenta até 3 vezes.',
+          'No DDD aleatório você recebe o primeiro número brasileiro disponível, de qualquer DDD, pelo menor preço. No DDD fixo você escolhe o DDD antes de confirmar o pedido. O resto é igual: a mesma janela, o código na tela e a reserva devolvida.',
+      },
+      {
+        id: 'ddd-sem-numero',
+        pergunta: 'E se não houver número no DDD que eu escolher?',
+        // REVISAR ANTES DE PUBLICAR: P39 — sem número no DDD escolhido, o pedido não é cobrado; o app ainda não deixa escolher o DDD
+        resposta:
+          'Você não paga. O app avisa que não há número naquele DDD no momento, e você pode tentar outro DDD ou pedir um DDD aleatório.',
+      },
+      {
+        id: 'bonus-deposito',
+        pergunta: 'Como funciona o bônus por depósito?',
+        // REVISAR ANTES DE PUBLICAR: P36 — faixas de bônus por depósito; o app ainda não aplica
+        // REVISAR ANTES DE PUBLICAR: P37 — bônus de boas-vindas de R$ 10, válido por 7 dias, não acumula com a faixa
+        resposta: `Cada Pix ganha bônus pela faixa do valor, até ${String(maiorFaixa.percentual)}% a partir de ${reais(maiorFaixa.minimoCentavos)}. O bônus entra na carteira e compra números como o saldo, mas não é devolvido em dinheiro. No primeiro depósito, toda conta nova ganha ${reais(bonusBoasVindas.valorCentavos)}, para usar em ${String(bonusBoasVindas.validadeDias)} dias; não soma com a faixa, vale o maior.`,
+      },
+      {
+        id: 'indicacao',
+        pergunta: 'Como funciona a indicação?',
+        // REVISAR ANTES DE PUBLICAR: P38 — indicação: 10% de cada depósito por 90 dias, crédito sem saque, sem teto, regras contra autoindicação
+        resposta: `Você compartilha o seu link. Quem cria a conta por ele ganha ${reais(bonusBoasVindas.valorCentavos)} no primeiro depósito, e você ganha ${String(indicacao.percentual)}% de cada Pix que essa pessoa fizer nos primeiros ${String(indicacao.prazoDias)} dias, sem teto. O crédito fica na carteira, só para comprar números, e não pode ser sacado. Indicar a si mesmo não vale.`,
       },
     ],
   },
@@ -143,6 +186,7 @@ export const gruposPerguntas: readonly GrupoPerguntas[] = [
       {
         id: 'recarga',
         pergunta: 'Como recarrego?',
+        // REVISAR ANTES DE PUBLICAR: P34 — recarga mínima de R$ 20; o app ainda aceita a partir de R$ 10
         resposta: `Por Pix pelo Mercado Pago, a partir de ${formatarDinheiro(recargaPix.minimoCentavos)}. O app mostra o QR Code e o Pix Copia e Cola, e o saldo entra depois da confirmação.`,
       },
       {
@@ -200,18 +244,20 @@ export const perguntasResumo: readonly Pergunta[] = [
   'banimento',
 ].map(buscarPergunta);
 
-/** Seleção exibida na página Níveis (perguntas 1, 5 e a diferença entre os níveis, como no copy2.md). */
-export const perguntasNiveis: readonly Pergunta[] = [
-  'numero-na-bm',
-  'landing-verificacao',
-  'diferenca-niveis',
+/** Seleção exibida na página Preços. */
+export const perguntasPrecos: readonly Pergunta[] = [
+  'quanto-custa',
+  'ddd-sem-numero',
+  'bonus-deposito',
+  'indicacao',
+  'dinheiro-preso',
 ].map(buscarPergunta);
 
 export const conteudoPerguntasFrequentes = {
   seo: {
     titulo: 'Perguntas frequentes sobre o WabazSMS',
     descricao:
-      'Número já na BM, WABA, status das BMs, código que não chega, número virtual, regras da Meta, carteira por Pix e API. Respostas com os limites.',
+      'Preço por DDD, bônus, indicação, número já na BM, status das BMs, código que não chega, regras da Meta e carteira por Pix. Respostas com os limites.',
     caminho: '/perguntas-frequentes',
   } satisfies SeoPagina,
   cabecalho: {

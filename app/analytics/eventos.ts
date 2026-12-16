@@ -6,8 +6,9 @@ export type LocalCriarConta =
   | 'cabecalho'
   | 'menu_movel'
   | 'hero'
-  | 'niveis'
-  | 'pagina_niveis'
+  | 'precos'
+  | 'pagina_precos'
+  | 'indicacao'
   | 'como_funciona'
   | 'chamada_final'
   | 'rodape';

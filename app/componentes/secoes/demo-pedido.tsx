@@ -157,7 +157,7 @@ export function DemoPedido(conteudo: Propriedades) {
               )}
             </div>
 
-            {/* Janela, tentativa e valor */}
+            {/* Janela e valor */}
             <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <div>
                 <dt className="text-texto-2">{conteudo.rotuloJanela}</dt>
@@ -165,7 +165,7 @@ export function DemoPedido(conteudo: Propriedades) {
                   <span className="dado text-base font-semibold">{relogio}</span>{' '}
                   <span className="block whitespace-nowrap text-texto-2 sm:inline">
                     <span className="hidden sm:inline">· </span>
-                    {conteudo.tentativa}
+                    {conteudo.notaJanela}
                   </span>
                 </dd>
               </div>

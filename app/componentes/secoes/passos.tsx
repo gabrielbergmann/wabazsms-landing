@@ -37,19 +37,19 @@ function MiniaturaPasso({ id, miniaturas }: { id: IdPasso; miniaturas: Miniatura
       </div>
     );
   }
-  if (id === 'nivel') {
+  if (id === 'ddd') {
     return (
       <div className="flex gap-1.5">
-        {miniaturas.niveis.map((nivel, posicao) => (
+        {miniaturas.ddds.map((ddd, posicao) => (
           <span
-            key={nivel}
+            key={ddd}
             className={
-              posicao === miniaturas.niveis.length - 1
+              posicao === miniaturas.ddds.length - 1
                 ? 'flex-1 rounded-padrao border border-texto bg-texto px-2 py-3 text-center text-xs font-semibold text-branco'
                 : 'flex-1 rounded-padrao border border-borda bg-superficie px-2 py-3 text-center text-xs font-medium text-texto-2'
             }
           >
-            {nivel}
+            {ddd}
           </span>
         ))}
       </div>

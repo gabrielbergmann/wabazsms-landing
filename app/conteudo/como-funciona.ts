@@ -1,15 +1,14 @@
 import { formatarDinheiro } from '~/utilitarios/dinheiro';
 import { metaAprovada } from './estado-meta';
 import type { SeoPagina } from './tipos';
-import { pedidosSimultaneos, precoNiveisCentavos } from './valores';
+import { pedidosSimultaneos, precoDddCentavos } from './valores';
 
 // Copy V2.1 (copy2.md). Onde há duas versões, `metaAprovada` escolhe: false = (a), true = (b).
 export const conteudoComoFunciona = {
   seo: {
-    // REVISAR ANTES DE PUBLICAR: P16 — o pedido escolhe o fornecedor; roteamento pronto, pedidos ainda em rascunho
     titulo: 'Como funciona o pedido de número no WabazSMS',
     descricao:
-      'Do Pix ao código: um pedido escolhe o fornecedor, o código aparece na tela e a reserva volta se ele não chegar. Carteira, equipe e API.',
+      'Do Pix ao código: você escolhe o DDD, o código aparece na tela e a reserva volta se ele não chegar. Carteira, equipe e API.',
     caminho: '/como-funciona',
   } satisfies SeoPagina,
   cabecalho: {
@@ -27,7 +26,11 @@ export const conteudoComoFunciona = {
       'As etapas aparecem ao vivo. Você não precisa atualizar a página para saber se o código chegou.',
     // REVISAR ANTES DE PUBLICAR: P12 — horários ilustrativos; o tempo até o código não é medido
     etapas: [
-      { hora: '14:03:40', titulo: 'Criado', texto: 'O valor do nível fica reservado na carteira.' },
+      {
+        hora: '14:03:40',
+        titulo: 'Criado',
+        texto: 'O valor do número fica reservado na carteira.',
+      },
       {
         hora: '14:03:42',
         titulo: 'Número obtido',
@@ -37,7 +40,7 @@ export const conteudoComoFunciona = {
         hora: '14:03:42',
         titulo: 'Aguardando código',
         texto:
-          'Use o número no WhatsApp. Enquanto a janela estiver aberta e o fornecedor permitir, dá para pedir um novo SMS.',
+          'Use o número no WhatsApp. Enquanto a janela estiver aberta, dá para pedir um novo SMS quando o número permitir.',
       },
       {
         hora: '14:06:12',
@@ -47,7 +50,7 @@ export const conteudoComoFunciona = {
       {
         hora: '14:06:12',
         titulo: 'Concluído',
-        texto: 'O pedido vai para o histórico, com filtros por status, nível, período e pessoa.',
+        texto: 'O pedido vai para o histórico, com filtros por status, DDD, período e pessoa.',
       },
     ],
     finais: {
@@ -55,13 +58,12 @@ export const conteudoComoFunciona = {
       itens: [
         {
           titulo: 'Expirado',
-          texto:
-            'A janela fechou sem código: o pedido é cancelado no fornecedor e a reserva volta inteira.',
+          texto: 'A janela fechou sem código: o pedido é cancelado e a reserva volta inteira.',
         },
         {
           titulo: 'Cancelado',
           texto:
-            'Você cancela um pedido sem código depois do tempo mínimo do fornecedor, também com a reserva de volta.',
+            'Você cancela um pedido sem código depois de um tempo mínimo, também com a reserva de volta.',
         },
       ],
     },
@@ -82,17 +84,17 @@ export const conteudoComoFunciona = {
       rotuloDisponivel: 'Disponível',
       disponivel: formatarDinheiro(48100),
       rotuloReservado: 'Reservado',
-      reservado: formatarDinheiro(precoNiveisCentavos.gold),
+      reservado: formatarDinheiro(precoDddCentavos.aleatorio),
       lancamentos: [
         { descricao: 'Recarga Pix', valor: `+ ${formatarDinheiro(20000)}`, tipo: 'credito' },
         {
           descricao: 'Pedido · reserva',
-          valor: `− ${formatarDinheiro(precoNiveisCentavos.gold)}`,
+          valor: `− ${formatarDinheiro(precoDddCentavos.aleatorio)}`,
           tipo: 'reserva',
         },
         {
           descricao: 'Pedido · devolvido',
-          valor: `+ ${formatarDinheiro(precoNiveisCentavos.silver)}`,
+          valor: `+ ${formatarDinheiro(precoDddCentavos.fixo)}`,
           tipo: 'credito',
         },
       ],
@@ -128,7 +130,7 @@ export const conteudoComoFunciona = {
         'Authorization: Bearer <sua-chave>',
         'Idempotency-Key: 0193b3c2-…',
         '',
-        '{ "nivel": "gold" }',
+        '{ "ddd": "11" }',
       ],
       evento: 'webhook → pedido.atualizado · código recebido',
     },

@@ -7,7 +7,6 @@ import { conteudoGlobal } from './global';
 import { conteudoInicio } from './inicio';
 import { marca } from './marca';
 import { conteudoNaoEncontrada } from './nao-encontrada';
-import { conteudoNiveis, conteudoSecaoNiveis, dadosNiveis } from './niveis';
 import {
   conteudoPerguntasFrequentes,
   gruposPerguntas,
@@ -16,6 +15,7 @@ import {
 } from './perguntas-frequentes';
 import { conteudoPrivacidade } from './privacidade';
 import * as produto from './produto';
+import { conteudoPrecos, conteudoSecaoPrecos, dadosOpcoesDdd } from './precos';
 import { promessas } from './promessas';
 import { conteudoTermos } from './termos';
 import { extrairIdsListados, extrairIdsMarcados } from '~/utilitarios/marcacao-revisao';
@@ -29,9 +29,9 @@ const todoConteudo = JSON.stringify([
   conteudoInicio,
   marca,
   conteudoNaoEncontrada,
-  conteudoNiveis,
-  conteudoSecaoNiveis,
-  dadosNiveis,
+  conteudoPrecos,
+  conteudoSecaoPrecos,
+  dadosOpcoesDdd,
   conteudoPerguntasFrequentes,
   gruposPerguntas,
   conteudoPrivacidade,
@@ -58,6 +58,24 @@ describe('conteúdo do site', () => {
     expect(todoConteudo).not.toMatch(/sms24h|chipsms|onlinesim|sms-verification|\bSVN\b/i);
   });
 
+  it('não expõe como o número é obtido nem promete entrega (ajuste1.md)', () => {
+    // Termos e Privacidade ficam de fora: texto jurídico, revisado à parte.
+    const conteudoComercial = JSON.stringify([
+      conteudoComoFunciona,
+      conteudoGlobal,
+      conteudoInicio,
+      conteudoPrecos,
+      conteudoSecaoPrecos,
+      dadosOpcoesDdd,
+      gruposPerguntas,
+      produto,
+      promessas,
+    ]);
+    expect(conteudoComercial).not.toMatch(
+      /fornecedores|troca (automática )?de fornecedor|tentativas?|que mais entrega|taxa de entrega|Bronze|Silver|Gold|sem banimento/i,
+    );
+  });
+
   it('não fabrica prova social nem promete o que é falso por natureza', () => {
     expect(todoConteudo).not.toMatch(
       /depoimento|avalia[çc][ãa]o|estrelas|★|\+\s?\d[\d.]*\s*(clientes|empresas|usu[áa]rios)|nossos clientes|clientes satisfeitos|\d+\s*%\s*de entrega|aprovação garantida|garantimos a aprovação|parceiro oficial|sem risco|número permanente|100\s*%/i,
@@ -81,7 +99,7 @@ describe('conteúdo do site', () => {
     const seos = [
       conteudoInicio.seo,
       conteudoComoFunciona.seo,
-      conteudoNiveis.seo,
+      conteudoPrecos.seo,
       conteudoPerguntasFrequentes.seo,
       conteudoTermos.seo,
       conteudoPrivacidade.seo,

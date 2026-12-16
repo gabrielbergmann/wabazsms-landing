@@ -1,17 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { lerPoliticaCsp, resolverCaminho } from './previa-como-nginx.ts';
 
-const arquivos = new Set(['/index.html', '/niveis/index.html', '/404/index.html', '/robots.txt']);
+const arquivos = new Set(['/index.html', '/precos/index.html', '/404/index.html', '/robots.txt']);
 const ehArquivo = (caminho: string) => arquivos.has(caminho);
 
 describe('resolverCaminho', () => {
   it.each([
     ['/', '/index.html'],
-    ['/niveis', '/niveis/index.html'],
-    ['/niveis/', '/niveis/index.html'],
+    ['/precos', '/precos/index.html'],
+    ['/precos/', '/precos/index.html'],
     ['/robots.txt', '/robots.txt'],
   ])('%s serve %s', (caminho, url) => {
     expect(resolverCaminho(caminho, ehArquivo)).toEqual({ url, status: 200 });
+  });
+
+  it.each(['/niveis', '/niveis/'])('%s redireciona para /precos, como o nginx', (caminho) => {
+    expect(resolverCaminho(caminho, ehArquivo)).toEqual({ url: '/precos', status: 301 });
   });
 
   it.each(['/nao-existe', '/__spa-fallback.html'])(
