@@ -45,7 +45,7 @@ export function CompraLote({ selo, titulo, texto, itens, limite, mockup }: Propr
             {titulo}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-pretty text-texto-2">{texto}</p>
-          <ul className="mt-8 space-y-3">
+          <ul data-cascata="" className="mt-8 space-y-3">
             {itens.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] text-texto">
                 <Check
@@ -94,7 +94,7 @@ export function CompraLote({ selo, titulo, texto, itens, limite, mockup }: Propr
                   <span className="hidden sm:block">{mockup.colunas.waba}</span>
                   <span className="text-right sm:text-left">{mockup.colunas.status}</span>
                 </div>
-                <ul className="divide-y divide-borda">
+                <ul data-cascata="" className="divide-y divide-borda">
                   {mockup.linhas.map((linha, posicao) => {
                     const atual = status[posicao] ?? 'buscando';
                     return (
@@ -109,7 +109,8 @@ export function CompraLote({ selo, titulo, texto, itens, limite, mockup }: Propr
                         </span>
                         <span className="hidden truncate text-texto-2 sm:block">{linha.waba}</span>
                         <span
-                          className={`inline-flex w-fit items-center gap-1 justify-self-end rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors duration-500 sm:justify-self-start ${classesStatus[atual]}`}
+                          key={atual}
+                          className={`pulso inline-flex w-fit items-center gap-1 justify-self-end rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors duration-500 sm:justify-self-start ${classesStatus[atual]}`}
                         >
                           <IconeStatus status={atual} />
                           {mockup.status[atual]}

@@ -21,7 +21,6 @@ export const conteudoInicio = {
     caminho: '/',
   } satisfies SeoPagina,
   hero: {
-    assinatura: 'PARA QUEM OPERA BM E WABA',
     titulo: 'Número virtual para WhatsApp, ativado direto na sua WABA.',
     destaque: 'Sem copiar e colar código.',
     // REVISAR ANTES DE PUBLICAR: P21 — afirma a ativação direta na WABA (em rascunho; depende do App Review da Meta) sem "em breve", por decisão do time em 07/12/2026

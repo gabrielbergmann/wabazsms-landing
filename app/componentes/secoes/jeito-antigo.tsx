@@ -48,7 +48,7 @@ export function JeitoAntigo({ sobretitulo, titulo, subtitulo, antes, depois }: P
               </div>
             ))}
           </div>
-          <ul className="mt-8 space-y-3.5">
+          <ul data-cascata="" className="mt-8 space-y-3.5">
             {antes.itens.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] text-texto-2">
                 <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-texto/25 text-texto-2">
@@ -82,7 +82,7 @@ export function JeitoAntigo({ sobretitulo, titulo, subtitulo, antes, depois }: P
                 {depois.resumo}
               </span>
             </div>
-            <ul className="divide-y divide-borda text-[13px]">
+            <ul data-cascata="" className="divide-y divide-borda text-[13px]">
               {depois.pedidos.map((pedido) => (
                 <li key={pedido.numero} className="flex items-center gap-3 px-1 py-2.5">
                   <span className="flex-1 font-medium sm:w-14 sm:flex-none">{pedido.nivel}</span>
@@ -94,7 +94,7 @@ export function JeitoAntigo({ sobretitulo, titulo, subtitulo, antes, depois }: P
               ))}
             </ul>
           </div>
-          <ul className="mt-8 space-y-3.5">
+          <ul data-cascata="" className="mt-8 space-y-3.5">
             {depois.itens.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] font-medium text-texto">
                 <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-acento text-branco">

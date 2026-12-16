@@ -22,7 +22,7 @@ export function TabelaBonus({ bonus, exemplo }: Propriedades) {
       />
       {/* Celular: um cartão por faixa. A tabela entra a partir do tablet (display: none tira a
           versão escondida da leitura de tela, então o conteúdo não se repete). */}
-      <ul className="mt-12 space-y-3 sm:hidden">
+      <ul data-revelar="" data-cascata="" className="mt-12 space-y-3 sm:hidden">
         {bonus.faixas.map((faixa, posicao) => {
           const maior = posicao === bonus.faixas.length - 1;
           return (
@@ -77,7 +77,7 @@ export function TabelaBonus({ bonus, exemplo }: Propriedades) {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody data-cascata="">
             {bonus.faixas.map((faixa, posicao) => {
               const maior = posicao === bonus.faixas.length - 1;
               return (

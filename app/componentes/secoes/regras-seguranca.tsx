@@ -18,6 +18,7 @@ export function RegrasSeguranca({ regras }: Propriedades) {
       />
       <ol
         data-revelar=""
+        data-cascata=""
         className="escuro recorte-chip mt-16 grid grid-cols-1 overflow-hidden rounded-bloco bg-noite px-2 sm:grid-cols-2 sm:px-4 [&>li]:border-texto/20 max-sm:[&>li+li]:border-t sm:[&>li:nth-child(n+3)]:border-t sm:[&>li:nth-child(even)]:border-l"
       >
         {regras.regras.map((regra) => (

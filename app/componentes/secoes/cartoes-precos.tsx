@@ -57,7 +57,7 @@ export function CartoesPrecos({ opcoes, aviso, localChamada }: Propriedades) {
                 >
                   {opcao.resumo}
                 </p>
-                <ul className="mt-5 flex-1 space-y-3">
+                <ul data-cascata="" className="mt-5 flex-1 space-y-3">
                   {opcao.itens.map((item) => (
                     <li key={item} className="flex gap-2.5 text-[15px]">
                       <Check

@@ -14,7 +14,7 @@ export function CarteiraAcesso({ titulo, itens }: Propriedades) {
         <h2 id="titulo-carteira-acesso" className="titulo-secao max-w-md text-[2.1rem] sm:text-5xl">
           {titulo}
         </h2>
-        <dl className="border-t border-borda">
+        <dl data-cascata="" className="border-t border-borda">
           {itens.map((item) => (
             <div
               key={item.titulo}

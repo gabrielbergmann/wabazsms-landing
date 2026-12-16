@@ -38,7 +38,7 @@ export function EscolhaDdd({ escolha, emTodos }: Propriedades) {
         className="mx-auto mt-10 max-w-5xl rounded-bloco border-2 border-texto p-7 sm:p-9"
       >
         <h3 className="text-lg font-semibold">{emTodos.titulo}</h3>
-        <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
+        <ul data-cascata="" className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
           {emTodos.itens.map((item) => (
             <li key={item} className="flex gap-3 text-[15px]">
               <Check

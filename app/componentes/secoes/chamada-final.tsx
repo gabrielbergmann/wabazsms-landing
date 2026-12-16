@@ -55,7 +55,7 @@ export function ChamadaFinal() {
             <p className="mt-6 text-xl font-extrabold tracking-[-0.02em] [font-stretch:115%]">
               {sobretitulo}
             </p>
-            <ul className="mt-4 space-y-2">
+            <ul data-cascata="" className="mt-4 space-y-2">
               {garantias.map((garantia) => (
                 <li key={garantia} className="flex items-center gap-2 text-sm font-medium">
                   <Check aria-hidden="true" className="size-4" strokeWidth={2.75} />

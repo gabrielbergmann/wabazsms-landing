@@ -72,7 +72,10 @@ function Simulador({ simulador }: { simulador: Conteudo['simulador'] }) {
         />
       </div>
       <div className="mt-7 rounded-padrao bg-destaque-suave p-5" aria-live="polite">
-        <p className="dado text-4xl font-bold tracking-tight text-texto sm:text-5xl">
+        <p
+          key={credito}
+          className="pulso dado text-4xl font-bold tracking-tight text-texto sm:text-5xl"
+        >
           {formatarDinheiro(credito)}
         </p>
         <p className="mt-1 text-sm text-texto-2">
@@ -87,7 +90,7 @@ function Simulador({ simulador }: { simulador: Conteudo['simulador'] }) {
 /** Conversa de WhatsApp desenhada (decorativa no visual, legível como texto). */
 function Conversa({ conversa }: { conversa: Conteudo['conversa'] }) {
   return (
-    <figure>
+    <figure data-revelar="">
       <div className="claro mx-auto max-w-sm overflow-hidden rounded-[2rem] border-[6px] border-texto/80 bg-fundo shadow-elevada">
         <div className="flex items-center gap-3 bg-destaque-forte px-4 py-3 text-branco">
           <span className="inline-flex size-8 items-center justify-center rounded-full bg-branco/20 text-xs font-bold">
@@ -97,7 +100,7 @@ function Conversa({ conversa }: { conversa: Conteudo['conversa'] }) {
         </div>
         <div className="space-y-2 bg-superficie-3 px-3 py-5">
           <p className="text-center text-[11px] font-medium text-texto-2">{conversa.rotulo}</p>
-          <div className="ml-auto max-w-[90%] rounded-padrao rounded-tr-none bg-destaque-suave p-3 text-[13px] leading-relaxed text-texto shadow-cartao">
+          <div className="bolha-mensagem ml-auto max-w-[90%] rounded-padrao rounded-tr-none bg-destaque-suave p-3 text-[13px] leading-relaxed text-texto shadow-cartao">
             <p>{conversa.texto}</p>
             <p className="mt-1.5 font-mono text-xs font-semibold break-all text-destaque-forte underline">
               {conversa.link}
@@ -142,7 +145,10 @@ export function IndicacaoDestaque() {
               {passos.map((passo) => {
                 const Icone = icones[passo.icone];
                 return (
-                  <li key={passo.titulo} className="rounded-padrao border border-texto/20 p-4">
+                  <li
+                    key={passo.titulo}
+                    className="rounded-padrao border border-texto/20 p-4 transition-colors duration-300 hover:border-acento"
+                  >
                     <Icone aria-hidden="true" className="size-5 text-destaque" />
                     <p className="mt-3 font-semibold">{passo.titulo}</p>
                     <p className="mt-1 text-sm text-texto-2">{passo.texto}</p>

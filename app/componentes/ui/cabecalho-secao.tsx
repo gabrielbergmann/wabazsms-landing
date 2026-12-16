@@ -27,7 +27,7 @@ export function CabecalhoSecao({
   tom = 'claro',
 }: Propriedades) {
   return (
-    <div className={classesAlinhamento[alinhamento]}>
+    <div data-revelar="" className={classesAlinhamento[alinhamento]}>
       <h2 id={id} className={`titulo-secao text-[2.1rem] sm:text-5xl ${classesTom[tom].titulo}`}>
         {titulo}
       </h2>

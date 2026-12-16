@@ -29,7 +29,7 @@ export function AtivacaoWaba({
             {titulo}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-pretty text-texto-2">{texto}</p>
-          <ul className="mt-8 space-y-3">
+          <ul data-cascata="" className="mt-8 space-y-3">
             {itens.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] text-texto">
                 <Check
@@ -67,7 +67,7 @@ export function AtivacaoWaba({
           </div>
 
           <h3 className="mt-8 text-sm font-bold text-texto">{rotuloFluxo}</h3>
-          <ol className="mt-4">
+          <ol data-cascata="" className="mt-4">
             {fluxo.map((etapa, indice) => (
               <li key={etapa.titulo} className="relative flex gap-4 pb-5 last:pb-0">
                 {indice < fluxo.length - 1 ? (

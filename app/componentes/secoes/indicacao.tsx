@@ -45,7 +45,7 @@ export function Indicacao({
       <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div data-revelar="" className="rounded-bloco border-2 border-texto p-7 sm:p-9">
           <h3 className="text-lg font-semibold">{tituloRegras}</h3>
-          <ul className="mt-5 space-y-3">
+          <ul data-cascata="" className="mt-5 space-y-3">
             {regras.map((regra) => (
               <li key={regra} className="flex gap-3 text-[15px] leading-relaxed">
                 <Check

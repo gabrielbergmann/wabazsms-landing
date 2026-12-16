@@ -29,7 +29,7 @@ export function GestaoBms({ selo, titulo, texto, itens, aviso, mockup }: Proprie
             {titulo}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-pretty text-texto-2">{texto}</p>
-          <ul className="mt-8 space-y-3">
+          <ul data-cascata="" className="mt-8 space-y-3">
             {itens.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] text-texto">
                 <Check
@@ -68,7 +68,7 @@ export function GestaoBms({ selo, titulo, texto, itens, aviso, mockup }: Proprie
                   <span className="hidden text-right sm:block">{mockup.colunas.numeros}</span>
                 </div>
 
-                <ul className="mt-2 space-y-3">
+                <ul data-cascata="" className="mt-2 space-y-3">
                   {mockup.bms.map((bm) => (
                     <li
                       key={bm.nome}
