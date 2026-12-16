@@ -75,10 +75,10 @@ describe('conteúdo das páginas', () => {
       'titulo-precos',
       'titulo-indicacao',
       'titulo-valor',
+      'titulo-landing',
       'titulo-regras',
       'titulo-carteira-acesso',
       'titulo-perguntas',
-      'titulo-landing',
       'titulo-chamada-final',
     ]);
     const hero = document.querySelector('section[aria-labelledby="titulo-hero"]');

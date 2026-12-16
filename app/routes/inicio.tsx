@@ -38,9 +38,10 @@ export const meta: Route.MetaFunction = () => [
 
 const precos = conteudoSecaoPrecos;
 
-// Ordem da Início: a promessa e a demonstração, o fluxo manual que o produto substitui, as duas
-// frentes de quem opera BM (ativação na WABA, compra em lote e BMs conectadas), os preços, a indicação, o valor, as regras de
-// cobrança, a carteira e o acesso, as objeções, o site de verificação e a chamada final.
+// Ordem da Início: a promessa e a demonstração, o fluxo manual que o produto substitui, as
+// frentes de quem opera BM (ativação na WABA, compra em lote e BMs conectadas), os preços, a
+// indicação, os recursos e, logo abaixo deles, o site de verificação (detalhe de um dos
+// cartões), as regras de cobrança, a carteira e o acesso, as objeções e a chamada final.
 export default function PaginaInicio() {
   return (
     <>
@@ -77,10 +78,10 @@ export default function PaginaInicio() {
       </Secao>
       <IndicacaoDestaque />
       <ValorOperacao {...conteudoInicio.valor} />
+      <LandingVerificacao {...conteudoLandingVerificacao} />
       <RegrasSeguranca regras={conteudoRegras} />
       <CarteiraAcesso {...conteudoSeguranca} />
       <PerguntasObjecoes {...conteudoInicio.perguntas} perguntas={perguntasResumo} />
-      <LandingVerificacao {...conteudoLandingVerificacao} />
       <ChamadaFinal />
     </>
   );
